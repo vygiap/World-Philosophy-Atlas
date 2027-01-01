@@ -206,7 +206,7 @@ const people = [
           doubt: "Berkeley hỏi: nếu ta chỉ biết các ý niệm trong đầu, sao dám chắc hình dạng thì giống vật còn màu sắc thì không? Ông bỏ luôn vật chất. Hume sẽ đi xa hơn nữa." },
         { h: "Chính quyền là người được uỷ thác", p: "Ông cũng bắt đầu từ trạng thái tự nhiên như Hobbes, nhưng thấy ở đó một luật chung mà lý trí nào cũng đọc được.",
           steps: ["Mọi người bình đẳng và tự do, không ai được hại mạng sống, sức khoẻ, tự do hay của cải của người khác.", "Ai bỏ công vào một vật chưa có chủ thì vật ấy thành của mình, miễn là còn đủ cho người khác.", "Người ta lập chính quyền bằng sự đồng ý, để có một trọng tài bảo vệ các quyền ấy.", "Chính quyền phản bội sự uỷ thác thì dân có quyền lấy lại và lập chính quyền mới."],
-          why: "Các câu chữ này vang lên gần như nguyên vẹn trong Tuyên ngôn Độc lập của Mỹ năm 1776, và qua đó, trong lời mở đầu Tuyên ngôn Độc lập của Việt Nam năm 1945.",
+          why: "Các ý này vang lại rất rõ trong Tuyên ngôn Độc lập của Mỹ năm 1776, và qua đó, trong lời mở đầu Tuyên ngôn Độc lập của Việt Nam năm 1945.",
           doubt: "Ông viết về tự do, nhưng có cổ phần trong công ty buôn nô lệ và từng làm thư ký cho những người chủ thuộc địa Carolina. Ông góp phần tới đâu vào bản hiến pháp công nhận chế độ nô lệ ở đó thì vẫn còn tranh cãi. Lý lẽ “đất bỏ không” của ông cũng được dùng để lấy đất của người bản địa." },
         { h: "Đức tin không ép được", p: "Ở Hà Lan, ông viết một bức thư về sự khoan dung, trong lúc nước Pháp đang đuổi người Tin Lành.",
           steps: ["Nhà nước làm việc bằng sức mạnh.", "Nhưng niềm tin nằm bên trong, không roi vọt nào tạo ra được.", "Vậy ép đạo chỉ sinh ra kẻ đạo đức giả.", "Nhà nước lo việc đời này, giáo hội là hội đoàn tự nguyện lo việc đời sau."],
@@ -269,7 +269,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-17", fresh: true, art: "oil", scene: "baroque", night: true, title: "Thế kỷ 17",
+  id: "the-ky-17", art: "oil", scene: "baroque", night: true, title: "Thế kỷ 17",
   lede: "Ta có thể biết chắc điều gì? Trong một thế kỷ của chiến tranh, kính thiên văn và nghi ngờ, sáu người thử xây lại hiểu biết từ nền móng.",
   people, min: 1555, max: 1720,
   events: [

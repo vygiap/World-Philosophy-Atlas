@@ -141,7 +141,7 @@ const people = [
       ctx: {
         h: "Từ góc xa nhất của trái đất",
         p: [
-          "Suốt mười bốn thế kỷ, thiên văn học châu Âu và Hồi giáo dựa vào Ptolemy. Trái đất đứng yên ở giữa. Mô hình ấy tính khá đúng, nhưng phải dùng những điểm lệch tâm mà nhiều nhà thiên văn thấy gượng ép. Các học giả Hồi giáo ở Maragha và Damascus đã tìm cách sửa từ thế kỷ 13.",
+          "Suốt mười bốn thế kỷ, thiên văn học châu Âu và Hồi giáo dựa vào Ptolemy. Trái đất đứng yên ở giữa. Mô hình ấy tính khá đúng, nhưng phải dùng một điểm giả định nằm lệch tâm (equant), mà nhìn từ đó hành tinh mới có vẻ chạy đều. Nhiều nhà thiên văn thấy như vậy là gượng ép. Các học giả Hồi giáo ở Maragha và Damascus đã tìm cách sửa từ thế kỷ 13.",
           "Copernicus học ở Kraków rồi sang Ý, đúng lúc người ta say mê các bản văn cổ. Ông biết rằng vài người Hy Lạp xưa từng nghĩ trái đất chuyển động. Về Frombork, nơi ông gọi là góc xa nhất của trái đất, ông làm việc gần ba mươi năm mà chần chừ không in. Một học trò trẻ tên Rheticus tới thuyết phục ông.",
         ],
         ev: [[1492, "Columbus tới châu Mỹ. Bản đồ trái đất của Ptolemy hoá ra thiếu cả một lục địa."], [1514, "Bản phác thảo đầu tiên về mô hình mặt trời ở giữa đã được chuyền tay, muộn nhất là năm này."], [1517, "Cuộc Cải cách Tin Lành bắt đầu."], [1539, "Rheticus tới Frombork và ở lại học ông."], [1543, "Sách được in. Người ta kể ông nhận được cuốn sách đúng ngày qua đời."]],
@@ -210,7 +210,7 @@ const people = [
 ];
 
 export const era = {
-  id: "phuc-hung", fresh: true, art: "print", scene: "florence", night: true, title: "Phục hưng",
+  id: "phuc-hung", art: "print", scene: "florence", night: true, title: "Phục hưng",
   lede: "Con người là gì, khi tự nhìn lại chính mình? Sách cổ sống lại, máy in chạy suốt ngày, bản đồ phải vẽ lại, và châu Âu vỡ làm đôi vì đức tin.",
   people, min: 1440, max: 1605,
   events: [
@@ -223,7 +223,7 @@ export const era = {
     { y: 1517, t: "Luther đưa ra 95 luận đề", d: "Cuộc Cải cách bắt đầu. Ai có quyền giải thích sự thật trở thành câu hỏi của mọi người." },
     { y: 1527, t: "Quân hoàng đế cướp phá Rome", d: "Nhiều người coi đây là dấu chấm hết cho thời Phục hưng rực rỡ ở Ý." },
     { y: 1543, t: "Sách của Copernicus được in", d: "Cùng năm, Vesalius xuất bản cuốn giải phẫu cơ thể người." },
-    { y: 1550, t: "Tranh luận ở Valladolid", d: "Bartolomé de las Casas bênh vực người bản địa châu Mỹ trước triều đình Tây Ban Nha. Aristotle được dẫn ra cho cả hai phía." },
+    { y: 1550, t: "Tranh luận ở Valladolid", d: "Bartolomé de las Casas bênh vực người bản địa châu Mỹ trước hội đồng do nhà vua Tây Ban Nha triệu tập. Aristotle được dẫn ra cho cả hai phía." },
     { y: 1562, t: "Nội chiến tôn giáo ở Pháp bắt đầu", d: "Kéo dài hơn ba mươi năm. Cùng năm, sách của Sextus Empiricus được in." },
     { y: 1572, t: "Thảm sát ngày lễ Thánh Bartholomew", d: "Hàng nghìn người Tin Lành Pháp bị giết." },
     { y: 1600, t: "Giordano Bruno bị thiêu ở Rome", d: "Một thế kỷ mới mở ra, với kính thiên văn sắp xuất hiện." },

@@ -8,7 +8,7 @@ const people = philosophers.map((p) => {
 });
 
 export const era = {
-  id: "hy-lap", fresh: true, art: "greek", scene: "hero", title: "Hy Lạp cổ đại",
+  id: "hy-lap", art: "greek", scene: "hero", title: "Hy Lạp cổ đại",
   lede: "Thế giới làm từ gì, và ta nên sống thế nào? Trong khoảng ba thế kỷ, tám con người này đặt ra những câu hỏi mà triết học phương Tây còn theo đuổi tới nay.",
   people, links, min: -630, max: -318,
   events: events.map((e) => ({ ...e, y: -e.y })),

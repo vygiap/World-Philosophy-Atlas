@@ -152,7 +152,7 @@ const people = [
       },
       ideas: [
         { h: "Nhìn từ trên cao", p: "Ông tập một bài tập tinh thần: lùi ra xa, xa mãi, cho tới khi nhìn thấy đời mình trong toàn thể.",
-          steps: ["Cả châu Âu chỉ là một góc của thế giới, đại dương là một giọt nước.", "Đời một người là một chớp mắt giữa hai khoảng thời gian vô tận.", "Alexander và người giữ ngựa của ông ta nay cũng như nhau.", "Vậy danh vọng, oán giận và phần lớn nỗi lo không đáng cỡ ta tưởng."],
+          steps: ["Cả châu Âu chỉ là một góc của thế giới, đại dương là một giọt nước.", "Đời một người là một chớp mắt giữa hai khoảng thời gian vô tận.", "Alexander và người giữ la của ông ta nay cũng như nhau.", "Vậy danh vọng, oán giận và phần lớn nỗi lo không đáng cỡ ta tưởng."],
           why: "Nhìn xa không làm ông bỏ cuộc mà làm ông nhẹ đi. Khi cái tôi nhỏ lại, việc trước mắt lại rõ ra: làm điều đúng ngay bây giờ.",
           doubt: "Nhìn từ đủ xa thì điều tốt cũng nhỏ như điều xấu. Vì sao công bằng vẫn quan trọng mà danh tiếng thì không? Ông phải dựa vào niềm tin rằng vũ trụ có trật tự và lý trí. Không có niềm tin ấy, cái nhìn này dễ thành hư vô." },
         { h: "Ta sinh ra để làm việc cùng nhau", p: "Buổi sáng, ông tự dặn: hôm nay mình sẽ gặp kẻ tọc mạch, vô ơn, ngạo mạn. Rồi ông giải thích cho mình vì sao không nên giận họ.",
@@ -231,12 +231,12 @@ const people = [
       ideas: [
         { h: "Cái đơn giản nhất có trước", p: "Mọi vật ta gặp đều là một khối có nhiều phần: một ngôi nhà, một đàn cừu, cả chính bạn. Điều gì làm cho chúng là *một*?",
           steps: ["Cái gì có nhiều phần thì cần có điều gì đó giữ các phần lại với nhau.", "Điều giữ chúng lại phải đơn giản hơn chúng.", "Cứ đi ngược lên, ta phải tới một nguồn hoàn toàn đơn giản, không có phần nào.", "Ông gọi nguồn ấy là cái Một. Từ nó tràn ra Trí tuệ, từ Trí tuệ tràn ra Linh hồn, rồi tới thế giới ta thấy."],
-          why: "Ông nối mọi tầng của thực tại thành một dòng chảy duy nhất. Thế giới vật chất không xấu xa. Nó là gợn sóng ngoài cùng của cái Thiện.",
+          why: "Ông nối mọi tầng của thực tại thành một dòng chảy duy nhất. Thế giới ta thấy không xấu xa. Nó là gợn sóng ngoài cùng của cái Thiện.",
           doubt: "Nếu cái Một hoàn toàn đơn giản thì vì sao từ nó lại sinh ra cái nhiều? Hình ảnh ánh sáng và dòng suối rất đẹp, nhưng đó là hình ảnh, chưa phải lời giải thích. Ông biết điều này, và nói cái Một vượt quá mọi ngôn từ." },
         { h: "Cái ác là một chỗ trống", p: "Nếu mọi thứ đều đến từ cái Thiện, cái ác từ đâu ra?",
           steps: ["Ánh sáng càng đi xa nguồn thì càng yếu.", "Bóng tối không phải một thứ có thật đối chọi với ánh sáng. Nó chỉ là chỗ không có ánh sáng.", "Cái ác cũng thế: không phải một sức mạnh, mà là sự thiếu vắng điều tốt.", "Linh hồn lầm lỗi khi nó mải nhìn bóng mà quên nguồn sáng."],
           why: "Nhờ ý này, Augustine thoát khỏi niềm tin rằng thế giới là chiến trường của hai vị thần thiện và ác. Nó thành câu trả lời chính của Kitô giáo cho câu hỏi về cái ác suốt nhiều thế kỷ.",
-          doubt: "Hãy nói với người đang đau rằng cơn đau chỉ là một sự thiếu vắng. Nhiều người thấy cái ác có sức mạnh và ý chí hẳn hoi, không giống một chỗ trống chút nào." },
+          doubt: "Plotinus có lúc gọi chính vật chất là cái ác, vì nó thiếu hẳn mọi hình thức. Điều đó khó đi cùng lời ông khen thế giới này đẹp. Và hãy thử nói với người đang đau rằng cơn đau chỉ là một sự thiếu vắng. Nhiều người thấy cái ác có sức mạnh và ý chí hẳn hoi, không giống một chỗ trống chút nào." },
         { h: "Đi vào trong là đi lên", p: "Tầng cao nhất của thực tại không ở đâu xa. Linh hồn bạn chưa bao giờ rời hẳn khỏi nó.",
           steps: ["Một cảnh đẹp làm ta xao động, vì ta nhận ra điều gì quen thuộc.", "Từ vật đẹp, ta đi tới việc làm đẹp, rồi tâm hồn đẹp, rồi chính cái Đẹp.", "Cứ gạt bỏ dần những gì không phải là mình.", "Cuối cùng, người nhìn và điều được nhìn không còn là hai."],
           why: "Ông mô tả thế giới bên trong kỹ hơn bất cứ ai trước đó. Ý rằng muốn gặp điều cao nhất phải quay vào chính mình sẽ đi rất xa, từ Augustine tới các nhà thần bí của Kitô giáo và Hồi giáo.",
@@ -252,7 +252,7 @@ const people = [
 ];
 
 export const era = {
-  id: "la-ma", fresh: true, art: "roman", scene: "rome", title: "Hy Lạp hoá và La Mã",
+  id: "la-ma", art: "roman", scene: "rome", title: "Hy Lạp hoá và La Mã",
   lede: "Làm sao sống bình an giữa thời loạn? Từ một khu vườn ở Athens tới lều trại của hoàng đế La Mã, sáu con người này biến triết học thành nghệ thuật sống.",
   people, max: 275, min: -345,
   events: [

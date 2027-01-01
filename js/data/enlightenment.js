@@ -59,7 +59,7 @@ const people = [
       ctx: {
         h: "Edinburgh, thành phố nhỏ nhiều ý tưởng",
         p: [
-          "Năm 1707 Scotland nhập với Anh. Thành phố Edinburgh mất nghị viện, nhưng có trường học tốt, câu lạc bộ tranh luận và rất nhiều người giỏi ở rất gần nhau. Adam Smith, bạn thân của Hume, sẽ viết *Của cải của các quốc gia* ở đây.",
+          "Năm 1707 Scotland nhập với Anh. Thành phố Edinburgh mất nghị viện, nhưng có trường học tốt, câu lạc bộ tranh luận và rất nhiều người giỏi ở rất gần nhau. Adam Smith, bạn thân của Hume và sau này là tác giả *Của cải của các quốc gia*, từng giảng bài ở đây.",
           "Nhưng mới năm 1697, một sinh viên Edinburgh bị treo cổ vì nói báng bổ. Hume hai lần xin làm giáo sư và hai lần bị từ chối vì mang tiếng vô thần. Ông làm thủ thư, viết bộ *Lịch sử nước Anh* bán rất chạy, và sang Paris được các phòng khách yêu mến. Khi ông hấp hối, James Boswell tới xem người không tin có đời sau chết ra sao, và thấy ông vui vẻ.",
         ],
         ev: [[1734, "Ông sang Pháp, ở La Flèche, nơi Descartes từng học, để viết cuốn sách đầu tiên."], [1739, "Hai quyển đầu của *Khảo luận về bản tính con người* được in."], [1745, "Edinburgh từ chối cho ông ghế giáo sư."], [1748, "Ông viết lại ý chính cho dễ đọc trong *Khảo sát về sự hiểu biết*."], [1766, "Ông đưa Rousseau sang Anh lánh nạn. Vài tháng sau hai người cắt đứt ầm ĩ."], [1776, "Ông mất ở Edinburgh. *Đối thoại về tôn giáo tự nhiên* được in ba năm sau đó."]],
@@ -94,7 +94,7 @@ const people = [
     id: "rousseau", name: "Jean-Jacques Rousseau", short: "Rousseau", native: "Jean-Jacques Rousseau", lang: "fr", born: 1712, died: 1778, fuzzy: "",
     dates: "1712 – 1778", place: "Geneva, Paris, đảo Saint-Pierre", school: "Khế ước xã hội, tiền Lãng mạn",
     tag: "Sinh ra tự do, sống trong xiềng xích",
-    lead: "Con một người thợ đồng hồ, bỏ nhà đi từ năm mười sáu tuổi, ông viết những trang làm vua chúa giận dữ và người đọc bật khóc.",
+    lead: "Con một người thợ đồng hồ, bỏ nhà đi khi chưa tròn mười sáu tuổi, ông viết những trang làm vua chúa giận dữ và người đọc bật khóc.",
     quote: { text: "Con người sinh ra tự do, và ở đâu cũng bị xiềng xích.", note: "Câu mở đầu chương 1, *Khế ước xã hội* (1762)." },
     think: { q: "Một mình trên đảo hoang, không ai nhìn. Bạn còn muốn chiếc xe đẹp nữa không?", a: [
       ["Không, xe đẹp để làm gì khi không có ai", "Vậy thì ham muốn ấy không thật là của bạn. Rousseau gọi nó là *amour propre*: yêu mình qua con mắt người khác. Theo ông, phần lớn bất hạnh của người văn minh nằm ở đó."],
@@ -127,7 +127,7 @@ const people = [
       ],
       impact: {
         before: "Văn minh đi lên thì con người tốt lên.", after: "Văn minh có cái giá của nó, và tiến bộ phải được hỏi: tiến bộ cho ai?",
-        ripples: [["1785", "Immanuel Kant", "nói Rousseau dạy mình kính trọng con người bình thường. Tự do là vâng theo luật mình tự đặt trở thành trung tâm của đạo đức học Kant."], ["1789", "Cách mạng Pháp", "viết vào Tuyên ngôn Nhân quyền rằng luật là biểu hiện của ý chí chung."], ["Khoảng 1800", "Các nhà thơ Lãng mạn", "học từ ông cách yêu thiên nhiên, cô đơn và cảm xúc."], ["1971", "John Rawls", "đọc lại khế ước của ông cho thời hiện đại."]],
+        ripples: [["Khoảng 1765", "Immanuel Kant", "ghi trong sổ tay rằng Rousseau đã dạy mình kính trọng con người bình thường. Hai mươi năm sau, ý “tự do là vâng theo luật mình tự đặt” thành trung tâm của đạo đức học Kant."], ["1789", "Cách mạng Pháp", "viết vào Tuyên ngôn Nhân quyền rằng luật là biểu hiện của ý chí chung."], ["Khoảng 1800", "Các nhà thơ Lãng mạn", "học từ ông cách yêu thiên nhiên, cô đơn và cảm xúc."], ["1971", "John Rawls", "đọc lại khế ước của ông cho thời hiện đại."]],
       },
       src: [],
     },
@@ -223,7 +223,7 @@ const people = [
 ];
 
 export const era = {
-  id: "khai-sang", fresh: true, art: "jasper", scene: "enlight", title: "Khai sáng",
+  id: "khai-sang", art: "jasper", scene: "enlight", title: "Khai sáng",
   lede: "Lý trí và tự do có giới hạn nào? Thế kỷ 18 tin rằng con người có thể tự đứng bằng chân mình. Rồi chính những người tin nhất đã hỏi: đứng được tới đâu?",
   people, min: 1690, max: 1810,
   events: [

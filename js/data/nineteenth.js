@@ -210,7 +210,7 @@ const people = [
           doubt: "Max Weber chỉ ra ý tưởng cũng có thể đẩy kinh tế, như đạo đức Tin Lành với chủ nghĩa tư bản. Engels lúc già cũng thừa nhận hai ông đã nhấn mạnh kinh tế hơi quá." },
         { h: "Lợi nhuận từ đâu ra", p: "Nếu mọi thứ trên chợ đều trao đổi đúng giá, thì tiền lời ở đâu chui ra? Đó là câu đố của bộ *Tư bản*.",
           steps: ["Giá trị của hàng hoá là lượng lao động xã hội cần thiết để làm ra nó.", "Sức lao động cũng là hàng hoá, và giá của nó là đủ để người thợ sống và làm tiếp.", "Nhưng đây là món hàng đặc biệt: khi được dùng, nó làm ra nhiều hơn giá của chính nó.", "Phần thừa ấy là giá trị thặng dư, nguồn của lợi nhuận. Không ai ăn cắp, mà vẫn có bóc lột."],
-          why: "Ông là người đầu tiên mô tả chủ nghĩa tư bản như một hệ thống có quy luật riêng: luôn phải lớn lên, luôn đổi mới, luôn có khủng hoảng. Nhiều nhà kinh tế không theo ông vẫn khen phần này.",
+          why: "Ít ai trước ông mô tả chủ nghĩa tư bản trọn vẹn như vậy, như một hệ thống có quy luật riêng: luôn phải lớn lên, luôn đổi mới, luôn có khủng hoảng. Nhiều nhà kinh tế không theo ông vẫn khen phần này.",
           doubt: "Phần lớn kinh tế gia ngày nay không dùng thuyết giá trị lao động. Triết gia như John Roemer thử giữ lại ý bóc lột mà không cần nó. Các khủng hoảng thì có thật, nhưng sự sụp đổ ông chờ đợi đã không đến như ông nghĩ." },
         { h: "Sau xiềng xích là gì?", p: "Ông nói nhiều về chủ nghĩa tư bản, và rất ít về chủ nghĩa cộng sản.",
           steps: ["Ông chế giễu những người vẽ sẵn bản thiết kế cho tương lai.", "Ông chỉ nêu vài nét: không còn giai cấp, sự phát triển tự do của mỗi người là điều kiện cho sự phát triển tự do của tất cả.", "Và một nguyên tắc: làm theo năng lực, hưởng theo nhu cầu.", "Con đường đi tới đó là cuộc đấu tranh của chính giai cấp công nhân, không phải quà tặng của ai."],
@@ -259,7 +259,7 @@ const people = [
           why: "Ý này đi trước nhiều tranh luận về khoa học, văn hoá và truyền thông của chúng ta.",
           doubt: "Nếu tất cả chỉ là góc nhìn, thì câu “tất cả chỉ là góc nhìn” cũng vậy sao? Các nhà nghiên cứu vẫn cãi nhau xem ông thật sự nói mạnh tới đâu." },
         { h: "Trở thành người mình là", p: "Ông không chỉ phá. Ông tìm một cách nói vâng với đời mà không cần thế giới bên kia.",
-          steps: ["Mọi sự sống đều muốn vượt qua trở lực, không chỉ muốn sống sót. Ông gọi đó là ý chí quyền lực (will to power).", "Dạng cao nhất của nó là tự thắng mình và sáng tạo, không phải là thống trị người khác.", "Zarathustra nói về người vượt lên trên con người (*Übermensch*): kẻ tạo ra giá trị mới thay vì than khóc giá trị cũ.", "Phép thử là sự quay về mãi mãi: sống sao cho bạn muốn sống lại đúng đời này."],
+          steps: ["Mọi sự sống đều muốn vượt qua trở lực, không chỉ muốn sống sót. Ông gọi đó là ý chí quyền lực (will to power).", "Nhiều người đọc ông cho rằng dạng cao nhất của nó là tự thắng mình và sáng tạo, hơn là thống trị người khác.", "Zarathustra nói về người vượt lên trên con người (*Übermensch*): kẻ tạo ra giá trị mới thay vì than khóc giá trị cũ.", "Phép thử là sự quay về mãi mãi: sống sao cho bạn muốn sống lại đúng đời này."],
           why: "Ông biến câu hỏi “điều gì đúng?” thành “bạn có dám muốn điều mình đang sống không?”. Nghệ sĩ, nhà văn và những người đi tìm lối sống riêng vẫn đọc ông vì thế.",
           doubt: "Em gái ông ghép các ghi chép thành cuốn *Ý chí quyền lực* và tặng ông cho Đức Quốc xã. Ông thì ghét chủ nghĩa dân tộc Đức và những kẻ bài Do Thái. Nhưng ông cũng thật sự khinh dân chủ, coi thường bình đẳng và viết những câu tàn nhẫn. Không nên tẩy trắng ông." },
       ],
@@ -273,7 +273,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-19", fresh: true, art: "litho", scene: "industry", night: true, title: "Thế kỷ 19",
+  id: "the-ky-19", art: "litho", scene: "industry", night: true, title: "Thế kỷ 19",
   lede: "Lịch sử, xã hội và cá nhân đi về đâu? Đường sắt chạy, ống khói nhả khói, các đế quốc phình ra, và triết học thôi tin rằng mọi sự sẽ tự tốt đẹp.",
   people, min: 1765, max: 1905,
   events: [

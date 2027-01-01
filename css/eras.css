@@ -97,3 +97,15 @@
   [data-art=greek] .windows { justify-content: flex-start; height: 300px; padding-inline: 14px; } [data-art=greek] .windows button { width: 130px; flex: none; } [data-art=greek] .windows [aria-pressed=true] { width: 260px; flex: none; }
   .belly { overflow-x: auto; scroll-snap-type: x mandatory; } .belly article { flex: 0 0 calc(46vw + var(--n) * 24vw); scroll-snap-align: start; } .belly article:nth-child(2) { flex-basis: 74vw; } .belly::after { display: none; } .belly article > .clay + div { position: sticky; left: 0; width: 100vw; box-sizing: border-box; }
 }
+
+/* ---------- Cốt lõi: ba điều về mỗi người, và tóm lược thời kỳ ---------- */
+.core ol { list-style: none; counter-reset: c; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: clamp(1.2rem, 3vw, 3rem); }
+.core li { counter-increment: c; display: grid; grid-template-rows: auto 1fr; gap: .9rem; } .core li::before { content: counter(c); font: 800 clamp(3rem, 5vw, 4.6rem)/.8 Alegreya, serif; font-variant-numeric: lining-nums; color: var(--accent); }
+.core p { margin: 0; font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; } .core li:first-child p { font: 700 clamp(1.5rem, 2.300vw, 2rem)/1.28 Alegreya, serif; }
+.gist .ask-big { font: 800 clamp(1.8rem, 3.600vw, 3.100rem)/1.16 Alegreya, serif; max-width: 24ch; margin: .8rem 0 1.2rem; text-wrap: balance; } .gist .in > .lede { max-width: 62ch; }
+.gist ul { list-style: none; margin: 2.400rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 1.800rem clamp(1.6rem, 4vw, 3.600rem); }
+.gist li { display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.1rem; align-items: start; } .gist li a { display: contents; } .gist li b { font: 800 1.400rem/1.2 Alegreya, serif; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; } .gist li a:hover b { text-decoration-thickness: 3px; }
+.gist li .bust, .gist li a > :first-child { width: 84px; height: auto; grid-row: span 2; } .gist li p { margin: .25rem 0 0; line-height: 1.45; grid-column: 2; }
+@media (min-width: 861px) { .gist .open { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 4vw, 4rem); align-items: end; } .gist .open > * { margin: .8rem 0 0; } .gist .left { display: grid; grid-template-columns: 1fr 3fr; gap: 1.400rem; } }
+.gist .left { background: var(--dark); color: var(--white); padding: clamp(1.3rem, 2.600vw, 2.200rem); } .gist .left h3 { margin: 0 0 .5rem; color: var(--accent); } .gist .left p { margin: 0; max-width: 62ch; }
+@media (max-width: 860px) { .core ol { grid-template-columns: 1fr; } .core li { grid-template-columns: 3rem 1fr; grid-template-rows: auto; } .gist li { grid-template-columns: 64px minmax(0, 1fr); } .gist li .bust, .gist li a > :first-child { width: 64px; } }

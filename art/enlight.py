@@ -216,7 +216,7 @@ def wollstonecraft():
                 if i: k=2*i;Fq.append((k-2,k-1,k+1,k))
             os.append(obj('ca',mesh('ca',V,Fq,m)))
         for o in os: o.parent=e
-    bird((2.15,1.9,4.15),(rad(18),rad(-24),rad(70)),1.05,'#c9502c',.62)
+    bird((2.1,1.9,4.1),(rad(-48),rad(-20),rad(162)),1.25,'#b8381a',.5)
     for i,(x,y,z) in enumerate([(5,40,15),(9,46,18),(1.5,52,20),(12,60,16)]): bird((x,y,z),(0,rad(-8),rad(50+i*12)),3,'#40485a',.5+.1*i)
     codex((1.35,.75,1.79),.2,.85);books((5.35,1.1,1.79),4,.75,1.0,11);quillpen((4.45,.55,1.79),.2,.85);pp=mat('giay','#f2e8cf',.9);[box(.62,.85,.008,pp,(4.55+i*.05,1.3,1.795+i*.009),(0,0,-.2+i*.12),0) for i in range(4)]
     # phong cảnh ngoài cửa sổ

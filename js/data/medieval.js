@@ -151,7 +151,7 @@ const people = [
       ideas: [
         { h: "Một sự thật, nhiều con đường", p: "Al-Ghazali kết tội triết gia là lạc đạo. Ibn Rushd trả lời như một luật gia.",
           steps: ["Kinh Qur'an kêu gọi con người suy ngẫm về thế giới.", "Cách suy ngẫm chắc chắn nhất là chứng minh bằng lý lẽ, tức là triết học.", "Sự thật không thể chống lại sự thật.", "Vậy nếu câu chữ trong kinh có vẻ trái với điều đã chứng minh, phải hiểu câu ấy theo nghĩa bóng."],
-          why: "Ông bảo vệ quyền suy nghĩ độc lập từ *bên trong* truyền thống tôn giáo. Ông cũng nói không cần ngại học từ người Hy Lạp, như khi dùng một con dao tốt ta không hỏi người rèn nó theo đạo nào.",
+          why: "Ông bảo vệ quyền suy nghĩ độc lập từ *bên trong* truyền thống tôn giáo. Ông cũng nói không cần ngại học từ người Hy Lạp, như khi dùng một con dao tốt để hiến tế, ta không hỏi nó là của người theo đạo nào.",
           doubt: "Ai được quyền nói đâu là điều “đã chứng minh”? Ông cho rằng người bình thường chỉ nên nghe lời khuyên và hình ảnh, còn cách hiểu sâu thì để người học rộng bàn với nhau. Ngày nay nhiều người thấy điều đó là coi thường công chúng." },
         { h: "Lửa có thật sự đốt cháy bông không?", p: "Al-Ghazali nói: ta chỉ thấy bông cháy *khi* chạm lửa, không thấy nó cháy *vì* lửa. Chính Thiên Chúa làm ra từng việc.",
           steps: ["Nếu lửa không có khả năng đốt, thì gọi nó là lửa để làm gì?", "Vật là thứ nó là nhờ những gì nó làm được.", "Bỏ nguyên nhân đi thì không còn bản chất của sự vật.", "Không còn bản chất thì cũng không còn hiểu biết, kể cả hiểu biết về Thiên Chúa."],
@@ -199,7 +199,7 @@ const people = [
           steps: ["Mọi suy nghĩ về việc làm đều bắt đầu từ một nguyên tắc: nên làm điều tốt, tránh điều xấu.", "Con người có những khuynh hướng tự nhiên: giữ mạng sống, nuôi con, tìm sự thật, sống cùng nhau.", "Lý trí nhận ra những điều ấy là tốt.", "Đó là luật tự nhiên. Ai có lý trí cũng biết được phần cơ bản, không cần Kinh Thánh."],
           why: "Có một thước đo cao hơn luật của vua. Ý này nuôi dưỡng luật quốc tế và truyền thống nhân quyền về sau.",
           doubt: "Khuynh hướng nào là “tự nhiên”? Người ta từng viện tự nhiên để biện hộ cho cả chế độ nô lệ. Hume thì hỏi: từ chỗ con người *vốn* như thế, sao lại suy ra họ *nên* như thế?" },
-        { h: "Bạn không phải là một linh hồn ngồi trong thân xác", p: "Plato coi linh hồn như người thuỷ thủ trên thuyền. Aquinas theo Aristotle mà phản đối.",
+        { h: "Bạn không phải là một linh hồn ngồi trong thân xác", p: "Theo cách Aquinas hiểu, Plato coi linh hồn như người thuỷ thủ trên thuyền. Ông theo Aristotle mà phản đối.",
           steps: ["Linh hồn là điều làm cho một thân thể *sống* và là thân thể *này*.", "Khi tôi cảm thấy lạnh, chính tôi lạnh, không phải thân xác tôi lạnh còn tôi ngồi nhìn.", "Vậy con người là một khối thống nhất, không phải hai vật ghép lại.", "Nhưng trí tuệ nắm được điều phổ quát nên không phụ thuộc hẳn vào thân thể, và linh hồn còn lại sau cái chết."],
           why: "Thân thể được trả lại phẩm giá. Học qua giác quan, ăn uống, cảm xúc đều là một phần của đời người tốt đẹp.",
           doubt: "Ông muốn có cả hai: linh hồn gắn chặt với thân thể, mà vẫn sống khi thân thể mất. Nhiều người hỏi liệu có giữ được cả hai cùng lúc không. Bản thân ông viết rằng linh hồn tôi chưa phải là tôi." },
@@ -257,7 +257,7 @@ const people = [
 ];
 
 export const era = {
-  id: "trung-co", fresh: true, art: "gothic", scene: "gothic", night: true, title: "Trung cổ",
+  id: "trung-co", art: "gothic", scene: "gothic", night: true, title: "Trung cổ",
   lede: "Đức tin và lý trí có đi cùng nhau được không? Trong một nghìn năm, những người theo đạo Kitô, đạo Hồi và đạo Do Thái cùng đọc Plato và Aristotle để trả lời.",
   people, min: 340, max: 1360,
   events: [

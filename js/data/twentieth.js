@@ -44,7 +44,7 @@ const people = [
       impact: {
         before: "Trải nghiệm là chuyện riêng tư, mơ hồ. Muốn nghiêm túc thì phải đo từ bên ngoài.",
         after: "Trải nghiệm có cấu trúc, và mô tả được một cách kỷ luật. Cái nhìn của người đang sống có chỗ trong tri thức.",
-        ripples: [["1927", "Heidegger", "nhận phương pháp của thầy, rồi đổi câu hỏi từ ý thức sang hiện hữu."], ["1943", "Sartre", "nghe bạn nói có thể làm triết học từ một ly cocktail, và lập tức đi Berlin đọc Husserl."], ["1945", "Merleau-Ponty", "đưa thân thể vào giữa hiện tượng học."], ["Ngày nay", "Khoa học nhận thức và y học", "hỏi người bệnh sống với căn bệnh ra sao, bên cạnh việc đo căn bệnh."]],
+        ripples: [["1927", "Heidegger", "nhận phương pháp của thầy, rồi đổi câu hỏi từ ý thức sang hiện hữu."], ["1933", "Sartre", "nghe bạn kể rằng có thể làm triết học từ một ly cocktail, rồi sang Berlin đọc Husserl. Mười năm sau ông viết *Tồn tại và hư vô*."], ["1945", "Merleau-Ponty", "đưa thân thể vào giữa hiện tượng học."], ["Ngày nay", "Khoa học nhận thức và y học", "hỏi người bệnh sống với căn bệnh ra sao, bên cạnh việc đo căn bệnh."]],
       },
       src: [],
     },
@@ -52,7 +52,7 @@ const people = [
   {
     id: "russell", name: "Bertrand Russell", short: "Russell", native: "Bertrand Russell", lang: "en", born: 1872, died: 1970, fuzzy: "",
     dates: "1872 – 1970", place: "Wales, Cambridge, London", school: "Triết học phân tích (Analytic philosophy)",
-    tag: "Nghĩ rõ từng chữ, sống hết một trăm năm",
+    tag: "Nghĩ rõ từng chữ, sống gần trọn một trăm năm",
     lead: "Ông tìm sự chắc chắn trong toán học, gặp một nghịch lý làm rung cả nền móng, rồi dùng phần đời còn lại để tập cho người ta nghĩ rõ.",
     quote: { text: "Ba nỗi đam mê, đơn giản mà mạnh ghê gớm, đã cai quản đời tôi: khao khát tình yêu, tìm kiếm tri thức, và lòng thương không chịu nổi trước nỗi khổ của loài người.", note: "Mở đầu *Tự truyện* (1967)." },
     think: { q: "Một người nói có ấm trà sứ bay quanh Mặt Trời, nhỏ tới mức không kính nào thấy. Ai phải chứng minh?", a: [
@@ -64,7 +64,7 @@ const people = [
       ctx: {
         h: "Cháu một thủ tướng, khách của nhà tù",
         p: [
-          "Ông nội ông hai lần làm thủ tướng Anh. Cha đỡ đầu ngoài đời của ông là John Stuart Mill. Cha mẹ mất sớm, ông lớn lên cô độc trong ngôi nhà của bà nội nghiêm khắc, và năm mười một tuổi gặp hình học Euclid. Ông kể nó rực rỡ như mối tình đầu, chỉ buồn là các tiên đề phải chấp nhận mà không được chứng minh.",
+          "Ông nội ông hai lần làm thủ tướng Anh. Cha đỡ đầu của ông, không theo nghi thức tôn giáo, là John Stuart Mill. Cha mẹ mất sớm, ông lớn lên cô độc trong ngôi nhà của bà nội nghiêm khắc, và năm mười một tuổi gặp hình học Euclid. Ông kể nó rực rỡ như mối tình đầu, chỉ buồn là các tiên đề phải chấp nhận mà không được chứng minh.",
           "Thế chiến thứ nhất kéo ông ra khỏi toán học. Ông chống chiến tranh, mất việc ở Cambridge, rồi ngồi tù năm tháng. Gần nửa thế kỷ sau, ở tuổi tám mươi chín, ông lại vào tù một tuần vì biểu tình chống bom hạt nhân. Giữa hai lần ấy là một giải Nobel Văn học.",
         ],
         ev: [[1901, "Ông phát hiện nghịch lý mang tên mình."], [1905, "*Bàn về cách biểu thị* ra đời."], [1910, "Tập đầu *Principia Mathematica*, viết cùng Whitehead."], [1916, "Trinity College đuổi ông vì hoạt động chống chiến tranh."], [1918, "Năm tháng tù. Trong tù ông viết sách về triết học toán."], [1950, "Nobel Văn học."], [1955, "Tuyên ngôn Russell và Einstein kêu gọi thế giới từ bỏ chiến tranh hạt nhân."], [1961, "Ông bị tù một tuần ở tuổi tám mươi chín."]],
@@ -426,7 +426,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-20", fresh: true, art: "poster", scene: "modern", night: true, title: "Thế kỷ 20 đến nay",
+  id: "the-ky-20", art: "poster", scene: "modern", night: true, title: "Thế kỷ 20 đến nay",
   lede: "Ý nghĩa nằm ở đâu: trong ngôn ngữ, trong sự hiện hữu, hay trong quyền lực? Hai cuộc thế chiến, những trại tử thần và một thế giới nối mạng buộc triết học hỏi lại từ đầu.",
   people, min: 1855, max: 2030,
   events: [
