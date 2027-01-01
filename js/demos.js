@@ -63,6 +63,18 @@ const weights = [
   ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
 ];
 export const demos = {
+  games: sorter({
+    h: "Đang chơi trò gì?", p: "Cùng là lời nói, nhưng việc nó làm thì khác. Với mỗi câu, hãy nghĩ xem nó đang làm gì, đừng chỉ xem nó nói về gì.",
+    bins: ["Mô tả", "Làm một việc", "Chạm vào nhau"],
+    items: [["Nước sôi ở 100 độ, ở ngang mực nước biển", 0, "Câu này vẽ một sự việc và có thể đúng hoặc sai. Cuốn sách đầu của Wittgenstein nghĩ rằng mọi câu có nghĩa đều như vậy."], ["Tôi hứa mai sẽ tới", 1, "Câu này không mô tả lời hứa. Nói ra chính là hứa. Hỏi nó đúng hay sai thì hơi lạ."], ["Trời hôm nay đẹp nhỉ!", 2, "Người kia cũng thấy trời. Câu này chẳng báo tin gì, nó mở cửa cho hai người nói chuyện."], ["Tấm ván!", 1, "Người thợ xây gọi, người phụ đưa ván tới. Wittgenstein mở đầu cuốn sách sau của mình bằng một trò chơi ngôn ngữ nhỏ như thế."], ["Ui da!", 2, "Kêu đau không phải là báo cáo về một vật bên trong. Nó thay cho tiếng khóc, và gọi người khác tới."]],
+    end: "Nhiều câu xếp vào đâu cũng có lý, tuỳ lúc nói. Đó chính là điều ông muốn nói: nghĩa sống trong hoàn cảnh.",
+  }),
+  veil: sorter({
+    h: "Sau tấm màn", p: "Bạn sắp sinh ra lại trong một xã hội, chưa biết mình sẽ là ai. Luật nào bạn dám ký?",
+    bins: ["Dám ký", "Không dám ký"],
+    items: [["Chỉ con nhà có tiền được học đại học", 1, "Bạn có thể sinh vào nhà không có tiền. Cơ hội phải mở thật sự cho mọi người."], ["Bác sĩ được trả cao hơn, nhờ vậy vùng nghèo cũng có đủ bác sĩ", 0, "Chênh lệch này làm người ở đáy khá lên. Rawls cho phép, miễn là nó đúng là có tác dụng đó."], ["Cấm một tôn giáo nhỏ để đa số được yên lòng", 1, "Bạn có thể là người theo tôn giáo ấy. Tự do cơ bản không đem đổi lấy sự dễ chịu của số đông."], ["Mọi người có thu nhập bằng hệt nhau, dù vì thế ai cũng nghèo đi", 1, "Chỗ này gây cãi. Theo Rawls, từ chối một chênh lệch có lợi cho chính người nghèo nhất thì không hợp lý. Có người vẫn chọn ký, vì họ quý sự ngang hàng hơn tiền."], ["Ai cũng được chữa bệnh, kể cả người không đóng góp được", 0, "Bạn có thể sinh ra với một căn bệnh. Rawls nói ít về chuyện này, những người đi sau ông bổ sung."]],
+    end: "Bạn vừa nghĩ về công bằng mà không cần biết ai tốt ai xấu. Chỉ cần không biết mình sẽ là ai.",
+  }),
   harm: sorter({
     h: "Có được cấm không?", p: "Theo Mill, chỉ được ép buộc ai đó khi họ gây hại cho người khác. Bạn thử làm người ra luật.",
     bins: ["Được can thiệp", "Chỉ được khuyên"],

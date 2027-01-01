@@ -50,6 +50,16 @@ const alt = {
   kierkegaard: "Một người đứng bên mép vực ban đêm, bờ bên kia là nhà nguyện nhỏ có cửa sáng đèn",
   marx: "Máy hơi nước với bánh đà khổng lồ trong nhà xưởng, những người thợ nhỏ bé đứng bên cạnh",
   nietzsche: "Người lữ hành đứng trên đỉnh núi nhìn ra biển mây lúc bình minh",
+  modern: "Thành phố nhà chọc trời lên đèn bên bờ nước lúc chạng vạng, với cây cầu treo và ngọn tháp Art Deco",
+  husserl: "Chiếc tách đỏ trên bàn trắng, mỗi tấm gương phía sau cho thấy một mặt khác của nó",
+  russell: "Ấm trà sứ vẽ hoa lam bay trong vũ trụ, phía dưới là Trái Đất",
+  wittgenstein: "Hộp đồ nghề bằng gỗ trên bàn thợ, quanh đó là búa, kìm, thước, đinh và hũ keo",
+  heidegger: "Căn lều gỗ phủ tuyết trong Rừng Đen ban đêm, cửa sổ sáng đèn, một hàng dấu chân dẫn tới cửa",
+  sartre: "Quán cà phê Paris ban đêm, tách cà phê và cuốn sổ trên bàn tròn, chiếc ghế đối diện còn trống",
+  arendt: "Chiếc bàn tròn trong vùng sáng, quanh bàn là mười chiếc ghế không chiếc nào giống hẳn chiếc nào",
+  beauvoir: "Máy chữ trên bàn bên cửa sổ, ngoài kia là mái nhà Paris và tháp Eiffel lúc hoàng hôn",
+  rawls: "Chiếc bánh chưa cắt trước một tấm màn, sau màn là bóng những người cao thấp, già trẻ khác nhau",
+  foucault: "Nhà tù hình tròn nhiều tầng với tháp canh tối ở giữa, mọi phòng giam đều sáng",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 
