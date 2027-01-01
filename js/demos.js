@@ -1,4 +1,6 @@
 // Ba trò thử nhỏ, mỗi trò minh hoạ một ý của triết gia.
+import { scene as image } from "./scenes.js";
+
 let audio;
 function pluck(freq) {
   audio ??= new AudioContext();
@@ -17,8 +19,6 @@ const cave = [
   ["Quay lại", "Một người được cởi trói, quay lại và thấy ngọn lửa cùng những hình nộm tạo ra bóng. Ánh sáng làm đau mắt, và ban đầu cái bóng vẫn có vẻ thật hơn."],
   ["Ra khỏi hang", "Bên ngoài là con ngựa thật và mặt trời. Với Plato, mặt trời ứng với cái Thiện: nhờ nó mà ta thấy được mọi thứ khác."],
 ];
-const horse = `<path d="M-46 30L-40 2C-52 6 -54 18 -58 26C-62 6 -50 -10 -34 -12C-16 -16 2 -12 14 -16C20 -30 28 -42 40 -48L42 -56L48 -48C56 -44 62 -32 66 -26L60 -18L46 -24C40 -16 36 -8 34 2L40 30H32L24 6C10 10 -8 8 -22 4L-30 30H-38L-34 8L-38 30Z"/>`;
-
 export const demos = {
   strings: {
     html: `<div><h2>Nghe tỷ lệ</h2><p>Các quãng nhạc thuận tai ứng với tỷ lệ của những số nguyên nhỏ. Truyền thống Pythagoras coi đó là dấu hiệu rằng hài hoà có thể đo được. Bấm vào từng dây để nghe.</p><p class="verdict" aria-live="polite">Chưa gảy dây nào</p><p class="about"></p></div>
@@ -45,14 +45,9 @@ export const demos = {
     html: `<div><h2>Ra khỏi hang</h2><p>Dụ ngôn cái hang, <i>Cộng hoà</i>, quyển VII.</p><div class="ask">${cave.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div><p class="reply" aria-live="polite"></p></div><div class="scene"></div>`,
     run(el) {
       const btns = [...el.querySelectorAll(".ask button")], scene = el.querySelector(".scene");
-      const rock = `<path d="M0 0H600V400H0Z" fill="#2a1a12"/>`;
-      const prisoner = (x) => `<g transform="translate(${x} 400)" fill="var(--black)"><path d="M-34 0C-36 -50 -22 -66 -10 -70H10C22 -66 36 -50 34 0Z"/><circle cx="0" cy="-88" r="21"/></g>`;
-      const views = [
-        rock + `<ellipse cx="300" cy="170" rx="285" ry="165" fill="#a85526"/><ellipse cx="300" cy="170" rx="215" ry="125" fill="var(--clay)"/><g transform="translate(300 175) scale(2.3)" fill="var(--black)" opacity=".82">${horse}</g>` + prisoner(150) + prisoner(300) + prisoner(450),
-        rock + `<circle cx="420" cy="230" r="150" fill="#7a3a1a"/><circle cx="420" cy="230" r="95" fill="#a85526"/><path d="M420 320C350 300 345 235 382 190C388 215 396 222 404 222C388 165 425 130 428 90C478 130 472 175 466 200C482 194 488 178 488 165C520 225 500 300 420 320Z" fill="var(--clay)"/><path d="M425 312C392 296 392 255 412 230C420 250 428 250 430 248C430 228 436 216 444 205C468 240 465 295 425 312Z" fill="var(--white)"/><path d="M0 318H600V400H0Z" fill="var(--black)"/><path d="M195 320V205" stroke="var(--clay)" stroke-width="7"/><g transform="translate(195 165) scale(1.5)" fill="var(--clay)">${horse}</g>`,
-        `<path d="M0 0H600V400H0Z" fill="var(--clay)"/><circle cx="455" cy="105" r="58" fill="var(--white)"/>${Array.from({ length: 16 }, (_, i) => `<path d="M455 32V8" stroke="var(--white)" stroke-width="7" stroke-linecap="round" transform="rotate(${i * 22.5} 455 105)"/>`).join("")}<path d="M0 325C150 290 380 300 600 330V400H0Z" fill="var(--black)"/><g transform="translate(290 245) scale(2.1)" fill="var(--black)">${horse}</g><path d="M0 0H95C60 90 110 200 70 400H0Z" fill="#2a1a12"/>`,
-      ];
-      const show = (n) => { btns.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); el.querySelector(".reply").textContent = cave[n][1]; scene.innerHTML = `<svg viewBox="0 0 600 400" role="img" aria-label="${cave[n][0]}">${views[n]}</svg>`; };
+      const views = ["cave1", "cave2", "plato"];
+      scene.innerHTML = views.map((v) => `<div>${image(v, false, "(max-width: 860px) 100vw, 60vw")}</div>`).join("");
+      const show = (n) => { btns.forEach((b, i) => b.setAttribute("aria-pressed", i === n)); el.querySelector(".reply").textContent = cave[n][1]; [...scene.children].forEach((d, i) => d.classList.toggle("on", i === n)); };
       btns.forEach((b, i) => b.addEventListener("click", () => show(i))); show(0);
     },
   },

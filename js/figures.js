@@ -115,6 +115,7 @@ const heron = `<g transform="translate(168 300)">` +
 const scroll = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-6" y="-26" width="12" height="52" rx="3" fill="${W}" stroke="${L}" stroke-width="1.5"/><path d="M-3 -18V18M1 -18V18" stroke="${L}" stroke-width="1"/><path d="M-8 -26H8M-8 26H8" stroke="${F}" stroke-width="4" stroke-linecap="round"/></g>`;
 
 const people = {
+  sil: () => standing() + head({ tilt: 4 }) + staff(128, 92, 134, 300) + arm("M76 104C84 138 106 142 124 130", 128, 128, -20),
   thales: () => waves(2, 270, 7) + standing() + head({ tilt: -14, white: true }) + pointing("M78 104C96 116 118 108 138 74", 141, 68, -58) + star(176, 2, 22),
   pythagoras: () => seated() + head({ curls: true }) + lyre + arm("M72 104C80 138 104 146 130 134", 134, 132, -12),
   heraclitus: () => shape("M150 226H196V234H150ZM154 234H192L186 290H160ZM148 290H198V300H148Z") + line("M160 246H186M161 282H185", 1.5) + flame(172, 227, .95) + standing() + head({ tilt: 10 }) + staff(128, 92, 134, 300) + arm("M76 104C84 138 106 142 124 130", 128, 128, -20),
@@ -127,14 +128,3 @@ const people = {
 
 export const figure = (id) => `<svg class="fig" viewBox="0 -26 206 328" aria-hidden="true">${people[id]()}</svg>`;
 export const portrait = (id) => `<svg class="fig" viewBox="34 -4 92 100" aria-hidden="true">${people[id]()}</svg>`;
-
-export const emblem = (kind) => {
-  const art = {
-    water: () => waves(-84, 22, 6) + waves(-98, -8, 7) + star(0, -42, 20),
-    number: () => [0, 1, 2, 3].map((r) => Array.from({ length: r + 1 }, (_, i) => `<circle cx="${(i - r / 2) * 34}" cy="${-46 + r * 31}" r="11" fill="${r % 2 ? R : F}"/>`).join("")).join(""),
-    fire: () => flame(0, 62, 1.45),
-    one: () => sphere(0, 0, 60),
-    atom: () => atoms(-8, 20, 1.5),
-  };
-  return `<svg class="fig" viewBox="-100 -100 200 200" aria-hidden="true"><defs><clipPath id="tondo"><circle r="84"/></clipPath></defs><circle r="97" fill="none" stroke="${F}" stroke-width="3"/><circle r="88" fill="none" stroke="${F}" stroke-width="8" stroke-dasharray="7 4.5"/><g clip-path="url(#tondo)">${art[kind]()}</g></svg>`;
-};

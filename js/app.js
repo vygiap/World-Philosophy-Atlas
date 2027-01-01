@@ -1,6 +1,7 @@
 import { eras } from "./data/eras.js";
 import { philosophers as people, links, later, events, stuff } from "./data/greek.js";
-import { figure, portrait, emblem } from "./figures.js";
+import { figure, portrait } from "./figures.js";
+import { scene } from "./scenes.js";
 import { demos } from "./demos.js";
 
 const main = document.querySelector("main");
@@ -17,9 +18,9 @@ const pct = (y) => ((MAX - y) / (MAX - MIN)) * 100;
 
 function eraPage() {
   main.innerHTML = `
-  <section class="band clay hero" id="hy-lap">
-    <div class="in"><div><h1>Hy Lạp cổ đại</h1></div>
-    <p class="lede">Thế giới làm từ gì, và ta nên sống thế nào? Trong khoảng ba thế kỷ, tám con người này đặt ra những câu hỏi mà triết học phương Tây còn theo đuổi tới nay.</p></div>
+  <section class="clay hero" id="hy-lap">
+    <div class="vista">${scene("hero", true)}<div class="in"><h1>Hy Lạp cổ đại</h1>
+    <p class="lede">Thế giới làm từ gì, và ta nên sống thế nào? Trong khoảng ba thế kỷ, tám con người này đặt ra những câu hỏi mà triết học phương Tây còn theo đuổi tới nay.</p></div></div>
     <div class="frieze" role="group" aria-label="Chọn một triết gia">${people.map((p) => `<a href="#${p.id}">${figure(p.id)}<span><b>${p.name}</b>${p.tag}</span></a>`).join("")}</div>
   </section>
 
@@ -35,13 +36,13 @@ function eraPage() {
     <p class="hint">Các năm đều trước Công nguyên. Đầu thanh mờ nghĩa là năm sinh hoặc năm mất chỉ là ước đoán.</p>
   </div></section>
 
-  <section class="band clay"><div class="in stuff">
-    <div class="art"></div>
-    <div><h2>Thế giới làm từ gì?</h2>
+  <section class="clay stuff">
+    <div class="art">${stuff.map((s) => `<div data-id="${s.id}">${scene(s.who, false, "(max-width: 860px) 100vw, 55vw")}</div>`).join("")}</div>
+    <div class="side"><h2>Thế giới làm từ gì?</h2>
       <p>Trước Socrates, đây là câu hỏi lớn nhất. Chọn một câu trả lời để nghe lý lẽ.</p>
       <div class="opts">${stuff.map((s) => `<button data-id="${s.id}">${s.label}</button>`).join("")}</div>
       <div class="say" aria-live="polite"></div></div>
-  </div></section>
+  </section>
 
   <section class="band glaze"><div class="in">
     <h2>Ba bước ngoặt</h2>
@@ -94,7 +95,7 @@ function worldStuff() {
   const buttons = $$(".opts button");
   const show = (b) => {
     const s = stuff.find((x) => x.id === b.dataset.id);
-    $(".stuff .art").innerHTML = emblem(s.id);
+    $$(".stuff .art > div").forEach((d) => d.classList.toggle("on", d.dataset.id === s.id));
     $(".say").innerHTML = `<p>${s.text}</p><a class="btn" href="#${s.who}">Gặp ${by[s.who].name}</a>`;
     press(buttons, b);
   };
@@ -144,16 +145,15 @@ function personPage(p) {
   const i = people.indexOf(p), prev = people[i - 1], next = people[i + 1];
   const mine = links.filter((l) => l.from === p.id || l.to === p.id);
   main.innerHTML = `
-  <section class="band glaze who"><div class="in">
-    <div class="cup">${figure(p.id)}</div>
-    <div><a class="back" href="#hy-lap">Hy Lạp cổ đại</a>
+  <section class="glaze who">${scene(p.id, true)}<div class="in">
+    <div class="intro"><a class="back" href="#hy-lap">Hy Lạp cổ đại</a>
       <h1 tabindex="-1">${p.name}</h1><p class="gr" lang="grc">${p.greek}</p>
       <p class="lede">${md(p.lead)}</p>
       <dl class="facts"><dt>Thời gian</dt><dd>${p.dates}</dd><dt>Nơi sống</dt><dd>${p.place}</dd><dt>Trường phái</dt><dd>${p.school}</dd></dl></div>
   </div></section>
   <section class="band clay"><div class="in read">${p.body.map(([h, t]) => `<div><h3>${h}</h3><p>${md(t)}</p></div>`).join("")}</div></section>
   ${p.demo ? `<section class="band glaze"><div class="in demo">${demos[p.demo].html}</div></section>` : ""}
-  <section class="band ${p.demo ? "clay" : "glaze"}"><div class="in"><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></section>
+  <section class="band ${p.demo ? "clay" : "glaze"}"><div class="in saying"><div class="vase">${figure(p.id)}</div><div><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></div></section>
   <section class="band ${p.demo ? "glaze" : "clay"}"><div class="in two">
     <div><h2>Thử nghĩ</h2><p class="lede">${p.think.q}</p>
       <div class="ask">${p.think.a.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div>

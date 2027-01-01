@@ -18,7 +18,17 @@ rồi mở <http://localhost:8000>.
 - `js/data/eras.js`: danh sách thời kỳ. Trường `tradition` dành cho việc mở rộng sang Trung Quốc, Ấn Độ.
 - `js/data/greek.js`: toàn bộ nội dung, niên đại, mối ảnh hưởng và nguồn của thời kỳ Hy Lạp.
 - `js/figures.js`: hình minh hoạ SVG theo lối gốm Hy Lạp.
+- `img/`, `js/scenes.js`: các cảnh 3D đã dựng sẵn. Mã dựng bằng Blender nằm trong `art/`, xem bên dưới.
 - `js/demos.js`: các trò thử (dây đàn, cái hang, điểm giữa).
 - `js/app.js`: dựng trang và điều hướng.
+
+## Dựng lại cảnh 3D
+
+```
+pip install bpy
+python art/scenes.py 1800 1125 30 hero thales
+```
+
+Ảnh PNG ra ở `art/out/`. Website dùng bản WebP rộng 1800 và 900 px trong `img/`.
 
 Phông chữ Alegreya và Alegreya Sans dùng giấy phép SIL Open Font License, xem `fonts/`.
