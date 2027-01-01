@@ -46,7 +46,7 @@ export function guidePages({ by, eraBy, eras }) {
       // vị trí dọc theo thời gian: mỗi thời kỳ một khoang, người trong khoang cách đều nhau
       const spots = (t) => t.steps.map(([id], n) => {
         const e = eras.findIndex((x) => x.id === by[id].era.id), mates = t.steps.filter(([o]) => by[o].era.id === by[id].era.id).map(([o]) => o);
-        const a = from[e] + (mates.indexOf(id) + .5) / mates.length * wide[e], k = threads.indexOf(t);
+        const a = from[e] + (mates.indexOf(id) + .5) / mates.length * wide[e] - (tall ? 10 : 0), k = threads.indexOf(t);
         const mid = tall ? 235 : 300, b = mid + (n % 2 ? 1 : -1) * (tall ? 62 : 92) + Math.sin(k * 2.1 + n * .7) * 16;
         return { id, a, b };
       });
@@ -57,7 +57,7 @@ export function guidePages({ by, eraBy, eras }) {
       svg.innerHTML = `<defs><clipPath id="face" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>` +
         eras.map((e, i) => { const [x, y, w, h] = tall ? [0, from[i], H, wide[i]] : [from[i], 0, wide[i], H];
           return `<svg x="${x}" y="${y}" width="${w - (tall ? 0 : 3)}" height="${h - (tall ? 3 : 0)}" viewBox="0 0 ${w} ${h}"><image href="img/${eraBy[e.id].scene}-900.webp" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect width="${w}" height="${h}" fill="#120c0a" opacity=".62"/></svg>` +
-            (tall ? `<text class="era" x="12" y="${y + 24}">${e.name}</text>` : `<text class="era" x="${x + 14}" y="34">${e.name.replace(" và ", `<tspan x="${x + 14}" dy="25">và `)}${e.name.includes(" và ") ? "</tspan>" : ""}</text><text class="span" x="${x + 14}" y="${e.name.includes(" và ") ? 83 : 58}">${e.span}</text>`); }).join("") +
+            (tall ? `<text class="era" x="12" y="${y + 24}">${e.name}</text>` : `<text class="era" x="${x + 14}" y="34">${e.name.replace(/ (và|đến) .+/, (m) => `<tspan x="${x + 14}" dy="25">${m.trim()}</tspan>`)}</text><text class="span" x="${x + 14}" y="${/ (và|đến) /.test(e.name) ? 83 : 58}">${e.span}</text>`); }).join("") +
         threads.filter((t) => t !== on).map((t) => `<path class="faint" d="${curve(spots(t))}" stroke="${t.c}"/>`).join("") +
         `<path class="main" pathLength="1" d="${curve(mine)}" stroke="${on.c}"/>` +
         mine.map((s, n) => { const [x, y] = at(s); const up = !(n % 2);
