@@ -16,7 +16,8 @@ rồi mở <http://localhost:8000>.
 ## Cấu trúc
 
 - `js/data/eras.js`: danh sách thời kỳ. Trường `tradition` dành cho việc mở rộng sang Trung Quốc, Ấn Độ.
-- `js/data/greek.js`: toàn bộ nội dung, niên đại, mối ảnh hưởng và nguồn của thời kỳ Hy Lạp.
+- `js/data/greek.js`: niên đại, trích dẫn, câu hỏi, sự kiện, mối ảnh hưởng và nguồn của thời kỳ Hy Lạp.
+- `js/data/greek-depth.js`: bối cảnh xã hội, lý lẽ từng bước và ảnh hưởng của từng triết gia.
 - `js/figures.js`: hình minh hoạ SVG theo lối gốm Hy Lạp.
 - `img/`, `js/scenes.js`: các cảnh 3D đã dựng sẵn. Mã dựng bằng Blender nằm trong `art/`, xem bên dưới.
 - `js/demos.js`: các trò thử (dây đàn, cái hang, điểm giữa).

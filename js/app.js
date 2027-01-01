@@ -1,5 +1,6 @@
 import { eras } from "./data/eras.js";
-import { philosophers as people, links, later, events, stuff } from "./data/greek.js";
+import { philosophers as people, links, events, stuff } from "./data/greek.js";
+import { depth, origins } from "./data/greek-depth.js";
 import { figure, portrait } from "./figures.js";
 import { scene } from "./scenes.js";
 import { demos } from "./demos.js";
@@ -36,7 +37,13 @@ function eraPage() {
     <p class="hint">Các năm đều trước Công nguyên. Đầu thanh mờ nghĩa là năm sinh hoặc năm mất chỉ là ước đoán.</p>
   </div></section>
 
-  <section class="clay stuff">
+  <section class="band clay" id="vi-sao"><div class="in">
+    <h2>Vì sao là ở đây, vào lúc này?</h2>
+    <p class="lede">Không có một nguyên nhân duy nhất. Dưới đây là sáu điều kiện hay được nhắc tới, kèm lý do để dè dặt với từng điều.</p>
+    <div class="origins"><div class="opts">${origins.map((o) => `<button data-id="${o.id}">${o.label}</button>`).join("")}</div><div class="why" aria-live="polite"></div></div>
+  </div></section>
+
+  <section class="glaze stuff">
     <div class="art">${stuff.map((s) => `<div data-id="${s.id}">${scene(s.who, false, "(max-width: 860px) 100vw, 55vw")}</div>`).join("")}</div>
     <div class="side"><h2>Thế giới làm từ gì?</h2>
       <p>Trước Socrates, đây là câu hỏi lớn nhất. Chọn một câu trả lời để nghe lý lẽ.</p>
@@ -44,7 +51,7 @@ function eraPage() {
       <div class="say" aria-live="polite"></div></div>
   </section>
 
-  <section class="band glaze"><div class="in">
+  <section class="band clay"><div class="in">
     <h2>Ba bước ngoặt</h2>
     <div class="turns">
       ${[[["thales", "heraclitus", "parmenides", "democritus"], "Từ thần thoại sang lý lẽ", "Các nhà tư tưởng đầu tiên tìm lời giải thích ngay trong tự nhiên. Họ đưa ra lý lẽ, và người sau có thể phản bác người trước."],
@@ -54,19 +61,19 @@ function eraPage() {
     </div>
   </div></section>
 
-  <section class="band clay" id="anh-huong"><div class="in">
+  <section class="band glaze" id="anh-huong"><div class="in">
     <h2>Ai nghĩ tiếp, ai phản bác?</h2>
     <p class="key"><span><svg viewBox="0 0 54 10"><path d="M0 5H54" stroke="currentColor" stroke-width="2.5"/></svg>Học hỏi, tiếp nối</span><span><svg viewBox="0 0 54 10"><path d="M2 5H54" stroke="currentColor" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/></svg>Phản bác, tìm lối khác</span></p>
     <svg class="net" role="group" aria-label="Sơ đồ ảnh hưởng giữa tám triết gia"></svg>
     <div class="notes" aria-live="polite"></div>
   </div></section>
 
-  <section class="band glaze" id="thoi-ky"><div class="in">
+  <section class="band clay" id="thoi-ky"><div class="in">
     <h2>Tám thời kỳ của triết học phương Tây</h2>
     <p>Bạn đang xem bản mẫu của thời kỳ đầu tiên. Bảy thời kỳ sau sẽ lần lượt được thêm vào, mỗi thời kỳ mang phong cách nghệ thuật của riêng nó.</p>
     <ol class="eras">${eras.map((e) => `<li><b>${e.ready ? `<a href="#${e.id}">${e.name}</a>` : e.name}</b><em>${e.span}</em><em>${e.ready ? "Đang mở" : "Sắp có"}</em></li>`).join("")}</ol>
   </div></section>`;
-  timeline(); worldStuff(); network();
+  timeline(); whyHere(); worldStuff(); network();
 }
 
 function timeline() {
@@ -81,7 +88,7 @@ function timeline() {
       return `${p.name} ${age < 1 ? "vừa ra đời" : `${p.fuzzy.includes("b") ? "khoảng " : ""}${age} tuổi`}`;
     });
     const ev = events.find((e) => e.y === y), prev = events.filter((e) => e.y > y).pop();
-    $(".now p").innerHTML = `${ev ? `<b>${ev.t}.</b>` : prev ? `Sau năm ${prev.y}: ${prev.t}.` : "Chưa ai trong tám người ra đời."}${who.length ? `<br>${who.join(", ")}.` : ""}`;
+    $(".now p").innerHTML = `${ev ? `<b>${ev.t}.</b> ${ev.d}` : prev ? `Sau năm ${prev.y}: ${prev.t}.` : "Chưa ai trong tám người ra đời."}${who.length ? `<br>${who.join(", ")}.` : ""}`;
     $(".needle").style.left = `calc(var(--n) + (100% - var(--n)) * ${pct(y) / 100})`;
     input.setAttribute("aria-valuetext", `${y} trước Công nguyên`);
     press(ticks, ticks.find((b) => +b.dataset.y === y));
@@ -91,8 +98,19 @@ function timeline() {
   show();
 }
 
+function whyHere() {
+  const buttons = $$(".origins button");
+  const show = (b) => {
+    const o = origins.find((x) => x.id === b.dataset.id);
+    $(".why").innerHTML = `<p class="lede">${md(o.p)}</p><h3>Nó có thể giúp gì cho triết học?</h3><p>${md(o.so)}</p><h3>Nhưng cần dè dặt</h3><p>${md(o.but)}</p>`;
+    press(buttons, b);
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b)));
+  show(buttons[0]);
+}
+
 function worldStuff() {
-  const buttons = $$(".opts button");
+  const buttons = $$(".stuff .opts button");
   const show = (b) => {
     const s = stuff.find((x) => x.id === b.dataset.id);
     $$(".stuff .art > div").forEach((d) => d.classList.toggle("on", d.dataset.id === s.id));
@@ -144,28 +162,45 @@ function network() {
 function personPage(p) {
   const i = people.indexOf(p), prev = people[i - 1], next = people[i + 1];
   const mine = links.filter((l) => l.from === p.id || l.to === p.id);
+  const { ctx, ideas, impact, src } = depth[p.id];
+  const age = (y) => `${p.fuzzy.includes("b") ? "khoảng " : ""}${p.born - y} tuổi`;
+  const sources = [...p.sources, ...src].filter((s, n, all) => all.findIndex((x) => x.url === s.url) === n);
   main.innerHTML = `
   <section class="glaze who">${scene(p.id, true)}<div class="in">
     <div class="intro"><a class="back" href="#hy-lap">Hy Lạp cổ đại</a>
       <h1 tabindex="-1">${p.name}</h1><p class="gr" lang="grc">${p.greek}</p>
       <p class="lede">${md(p.lead)}</p>
-      <dl class="facts"><dt>Thời gian</dt><dd>${p.dates}</dd><dt>Nơi sống</dt><dd>${p.place}</dd><dt>Trường phái</dt><dd>${p.school}</dd></dl></div>
+      <dl class="facts"><dt>Thời gian</dt><dd>${p.dates}</dd><dt>Nơi sống</dt><dd>${p.place}</dd><dt>Trường phái</dt><dd>${p.school}</dd></dl>
+      <div class="jump">${[["boi-canh", "Bối cảnh"], ["tu-tuong", "Tư tưởng"], ["thay-doi", "Điều đã thay đổi"], ["thu-nghi", "Thử nghĩ"]].map(([id, t]) => `<button data-to="${id}">${t}</button>`).join("")}</div></div>
   </div></section>
-  <section class="band clay"><div class="in read">${p.body.map(([h, t]) => `<div><h3>${h}</h3><p>${md(t)}</p></div>`).join("")}</div></section>
-  ${p.demo ? `<section class="band glaze"><div class="in demo">${demos[p.demo].html}</div></section>` : ""}
-  <section class="band ${p.demo ? "clay" : "glaze"}"><div class="in saying"><div class="vase">${figure(p.id)}</div><div><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></div></section>
-  <section class="band ${p.demo ? "glaze" : "clay"}"><div class="in two">
+  <section class="band clay" id="boi-canh"><div class="in">
+    <h2>${ctx.h}</h2>
+    <div class="ctx"><div>${ctx.p.map((t) => `<p>${md(t)}</p>`).join("")}</div>
+      <ol class="life" aria-label="Các sự kiện trong đời ${p.name}">${ctx.ev.map(([y, t]) => `<li><b>${y} <small>TCN</small></b><span><em>${p.name} ${age(y)}</em>${md(t)}</span></li>`).join("")}</ol></div>
+    <div class="so"><h3>Bối cảnh ấy gợi ra điều gì?</h3><p>${md(ctx.so)}</p></div>
+  </div></section>
+  <section class="band glaze" id="tu-tuong"><div class="in">${ideas.map((d) => `<article class="idea">
+    <div><h2>${d.h}</h2><p class="lede">${md(d.p)}</p><h3>Vì sao quan trọng</h3><p>${md(d.why)}</p></div>
+    <div><h3>Lần theo lý lẽ</h3><ol class="steps">${d.steps.map((t) => `<li>${md(t)}</li>`).join("")}</ol><h3>Chỗ còn tranh cãi</h3><p>${md(d.doubt)}</p></div></article>`).join("")}</div></section>
+  ${p.demo ? `<section class="band glaze" style="padding-top:0"><div class="in demo">${demos[p.demo].html}</div></section>` : ""}
+  <section class="band clay" id="thay-doi"><div class="in">
+    <h2>Điều đã thay đổi</h2>
+    <div class="shift"><div><h3>Trước ${p.name}</h3><p>${md(impact.before)}</p></div><div><h3>Sau ${p.name}</h3><p>${md(impact.after)}</p></div></div>
+    <ol class="ripples">${impact.ripples.map(([w, who, t]) => `<li><em>${w}</em><b>${who}</b><span>${md(t)}</span></li>`).join("")}</ol>
+  </div></section>
+  <section class="band glaze"><div class="in saying"><div class="vase">${figure(p.id)}</div><div><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></div></section>
+  <section class="band clay" id="thu-nghi"><div class="in two">
     <div><h2>Thử nghĩ</h2><p class="lede">${p.think.q}</p>
       <div class="ask">${p.think.a.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div>
       <p class="reply" aria-live="polite">Chọn một câu để xem nó dẫn tới đâu.</p></div>
     <div><h2>Nối với ai?</h2>
-      ${mine.length ? `<ul class="rel">${mine.map((l) => { const o = by[l.from === p.id ? l.to : l.from]; return `<li>${portrait(o.id)}<span><a href="#${o.id}">${o.name}</a><br>${l.note}</span></li>`; }).join("")}</ul>` : `<p>Nguồn không nêu mối nối trực tiếp nào với bảy người còn lại trong thời kỳ này.</p>`}
-      ${later[p.id] ? `<p>Về sau còn ảnh hưởng tới ${later[p.id]}.</p>` : ""}</div>
+      ${mine.length ? `<ul class="rel">${mine.map((l) => { const o = by[l.from === p.id ? l.to : l.from]; return `<li>${portrait(o.id)}<span><a href="#${o.id}">${o.name}</a><br>${l.note}</span></li>`; }).join("")}</ul>` : `<p>Nguồn không nêu mối nối trực tiếp nào với bảy người còn lại trong thời kỳ này.</p>`}</div>
   </div></section>
-  <section class="band ${p.demo ? "clay" : "glaze"}"><div class="in">
+  <section class="band glaze"><div class="in">
     <nav class="pager" aria-label="Triết gia khác">${prev ? `<a href="#${prev.id}">← ${prev.name}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">${next.name} →</a>` : `<a href="#hy-lap">Về đầu thời kỳ</a>`}</nav>
-    <div class="src"><h3 style="margin-top:2rem">Nguồn</h3><ul>${p.sources.map((s) => `<li><a href="${s.url}">${s.title}</a></li>`).join("")}</ul></div>
+    <div class="src"><h3 style="margin-top:2rem">Nguồn</h3><ul>${sources.map((s) => `<li><a href="${s.url}">${s.title}</a></li>`).join("")}</ul></div>
   </div></section>`;
+  $$(".jump button").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.to).scrollIntoView()));
   const asks = $$(".two .ask button");
   asks.forEach((b, n) => b.addEventListener("click", () => { press(asks, b); $(".two .reply").innerHTML = md(p.think.a[n][1]); }));
   if (p.demo) demos[p.demo].run($(".demo"));
