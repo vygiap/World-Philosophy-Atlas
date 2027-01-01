@@ -128,3 +128,4 @@ const people = {
 
 export const figure = (id) => `<svg class="fig" viewBox="0 -26 206 328" aria-hidden="true">${people[id]()}</svg>`;
 export const portrait = (id) => `<svg class="fig" viewBox="34 -4 92 100" aria-hidden="true">${people[id]()}</svg>`;
+export const ids = Object.keys(people).filter((id) => id !== "sil");

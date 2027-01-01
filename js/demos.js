@@ -1,4 +1,4 @@
-// Ba trò thử nhỏ, mỗi trò minh hoạ một ý của triết gia.
+// Các trò thử nhỏ, mỗi trò minh hoạ một ý của triết gia.
 import { scene as image } from "./scenes.js";
 
 let audio;
@@ -19,7 +19,127 @@ const cave = [
   ["Quay lại", "Một người được cởi trói, quay lại và thấy ngọn lửa cùng những hình nộm tạo ra bóng. Ánh sáng làm đau mắt, và ban đầu cái bóng vẫn có vẻ thật hơn."],
   ["Ra khỏi hang", "Bên ngoài là con ngựa thật và mặt trời. Với Plato, mặt trời ứng với cái Thiện: nhờ nó mà ta thấy được mọi thứ khác."],
 ];
+// Trò xếp loại: từng món một, chọn ngăn, rồi nghe triết gia trả lời.
+// bins: tên các ngăn. items: [món, ngăn theo triết gia, lời giải thích]
+function sorter({ h, p, bins, items, end }) {
+  return {
+    html: `<div><h2>${h}</h2><p>${p}</p></div><div class="sorter"><p class="verdict" aria-live="polite"></p><div class="ask">${bins.map((b) => `<button>${b}</button>`).join("")}</div><p class="about" aria-live="polite"></p><p><button class="btn go" hidden>Món tiếp theo</button></p></div>`,
+    run(el) {
+      let n = 0, same = 0;
+      const btns = [...el.querySelectorAll(".ask button")], go = el.querySelector(".go"), title = el.querySelector(".verdict"), about = el.querySelector(".about");
+      const show = () => { title.textContent = items[n][0]; about.textContent = `${n + 1} trong ${items.length}. Bạn xếp vào đâu?`; btns.forEach((b) => { b.disabled = false; b.removeAttribute("aria-pressed"); }); go.hidden = true; };
+      btns.forEach((b, i) => b.addEventListener("click", () => {
+        const [, want, say] = items[n];
+        if (i === want) same++;
+        b.setAttribute("aria-pressed", true); btns.forEach((x) => { x.disabled = true; });
+        about.textContent = `${i === want ? "Cùng ý." : `Triết gia xếp khác: ${bins[want].toLowerCase()}.`} ${say}`;
+        go.hidden = false; go.textContent = n + 1 < items.length ? "Món tiếp theo" : "Xem kết quả"; go.focus({ preventScroll: true });
+      }));
+      go.addEventListener("click", () => {
+        if (++n < items.length) { show(); btns[0].focus({ preventScroll: true }); return; }
+        if (n === items.length) { title.textContent = `Bạn nghĩ giống triết gia ${same} trên ${items.length} lần`; about.textContent = end; go.textContent = "Làm lại"; return; }
+        n = same = 0; show();
+      });
+      show();
+    },
+  };
+}
+
+const heights = [
+  [20, "Đêm nay, trong lều", "Một lá thư xấu, một viên tướng vô ơn, bài diễn văn ngày mai. Ở cỡ này, mọi thứ đều lớn."],
+  [45, "Cả doanh trại", "Hàng trăm căn lều. Trong mỗi lều có một người cũng đang lo chuyện của mình."],
+  [70, "Một góc của trái đất", "Ông viết: châu Á, châu Âu chỉ là những góc của vũ trụ, mọi đại dương chỉ là một giọt nước."],
+  [90, "Một điểm sáng", "Cả thời đại của bạn nằm trong chấm này. Những người từng nổi tiếng nhất cũng ở trong đó."],
+  [101, "Giờ thì quay về", "Nhìn từ đây, danh vọng không còn đáng giữ. Nhưng việc trước mắt vẫn ở đó, và vẫn cần làm cho đúng."],
+];
+const senses = [["Tắt thị giác", "e", "Không còn gì để nhìn. Bạn vẫn biết rằng mình có."], ["Tắt thính giác", "s", "Im lặng hoàn toàn. Bạn vẫn biết rằng mình có."], ["Tắt xúc giác", "b", "Không biết tay chân mình ở đâu, thậm chí không biết mình có tay chân. Còn lại gì?"]];
+const greats = [
+  ["Hòn đảo", "hòn đảo", false, "Gaunilo nói: nếu lý lẽ đúng thì hòn đảo này phải có thật. Mà rõ ràng là không. Người bênh Anselm đáp: đảo nào cũng thêm được một bãi biển, một cây dừa, nên “hòn đảo lớn nhất có thể nghĩ ra” không có nghĩa."],
+  ["Số tự nhiên", "số tự nhiên", false, "Lúc nào cũng cộng thêm một được. Không có số nào là lớn nhất, nên bước đầu tiên đã hỏng. Có những điều nói thành lời được mà không thể nghĩ ra."],
+  ["Chính điều lớn nhất", "điều", true, "Anselm cho rằng chỉ ở đây lý lẽ mới chạy trọn vẹn, vì nó không thiếu bất cứ điều tốt nào. Kant thì không chịu bước ba: “có thật” không làm cho khái niệm lớn thêm chút nào."],
+];
+const weights = [
+  ["Mật ong ngọt", "Nó ngọt với hầu hết mọi người."], ["Mật ong không hẳn là ngọt", "Với người đang ốm, nó có thể đắng. Ai bảo người khoẻ cảm nhận đúng hơn?"],
+  ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
+];
 export const demos = {
+  flying: {
+    html: `<div><h2>Thử làm người bay</h2><p>Hãy tưởng tượng bạn lơ lửng trong khoảng không. Tắt dần từng giác quan, rồi xem còn lại gì.</p><div class="ask">${senses.map(([t], i) => `<button data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="about" style="min-height:6rem" aria-live="polite">Bạn đang thấy, đang nghe, đang cảm nhận thân thể mình.</p></div>
+      <div class="fly"><svg viewBox="0 0 500 380" aria-hidden="true"><defs><radialGradient id="fg"><stop offset="0" stop-color="var(--fig)"/><stop offset="1" stop-color="var(--fig)" stop-opacity="0"/></radialGradient></defs><circle cx="250" cy="180" r="170" fill="url(#fg)" opacity=".35"/>
+      <g class="b"><path d="M250 118C214 118 200 150 204 196C206 236 190 290 176 340H212L246 244H254L288 340H324C310 290 294 236 296 196C300 150 286 118 250 118Z" fill="var(--slip)"/><path d="M210 136C170 130 120 104 84 74M290 136C330 130 380 104 416 74" stroke="var(--slip)" stroke-width="24" stroke-linecap="round" fill="none"/><circle cx="250" cy="76" r="38" fill="var(--slip)"/></g>
+      <g class="e"><path d="M226 74q9 -9 18 0M256 74q9 -9 18 0" stroke="var(--bg)" stroke-width="5" fill="none" stroke-linecap="round"/></g><g class="s"><path d="M176 52q-14 24 0 48M158 40q-22 36 0 72M324 52q14 24 0 48M342 40q22 36 0 72" stroke="var(--fig)" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <circle cx="250" cy="180" r="16" fill="var(--fig)"/></svg></div>`,
+    run(el) {
+      const off = new Set(), about = el.querySelector(".about");
+      el.querySelectorAll(".ask button").forEach((b) => b.addEventListener("click", () => {
+        const i = +b.dataset.i, g = el.querySelector(`.fly .${senses[i][1]}`);
+        off.has(i) ? off.delete(i) : off.add(i); b.setAttribute("aria-pressed", off.has(i)); g.style.opacity = off.has(i) ? 0.06 : 1;
+        about.textContent = off.size === 3 ? "Không thấy, không nghe, không cảm nhận thân thể. Vậy mà vẫn có ai đó đang biết rằng mình có. Ibn Sina gọi đó là linh hồn. Bạn có đồng ý không, hay bạn nghĩ đến lúc này cũng chẳng còn ai?" : off.size ? senses[off.has(i) ? i : [...off][0]][2] : "Bạn đang thấy, đang nghe, đang cảm nhận thân thể mình.";
+      }));
+    },
+  },
+  greatest: {
+    html: `<div><h2>Cho lý lẽ chạy thử</h2><p>Thay “điều lớn nhất có thể nghĩ ra” bằng thứ khác, rồi xem lý lẽ của Anselm còn đứng vững không.</p><div class="ask">${greats.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div></div><div><ol class="steps"></ol><p class="verdict" aria-live="polite"></p><p class="about"></p></div>`,
+    run(el) {
+      const btns = [...el.querySelectorAll(".ask button")];
+      const show = (n) => {
+        const [, w, ok, say] = greats[n];
+        btns.forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+        el.querySelector(".steps").innerHTML = [`Tôi nghĩ tới ${w} mà không thể nghĩ ra ${w} nào lớn hơn.`, `Vậy ${w} ấy có trong ý nghĩ của tôi.`, "Có cả ngoài đời thì lớn hơn chỉ có trong ý nghĩ.", `Vậy ${w} ấy phải có thật ngoài đời.`].map((t) => `<li>${t}</li>`).join("");
+        el.querySelector(".verdict").textContent = ok ? "Anselm: lý lẽ chạy trọn" : "Có gì đó không ổn"; el.querySelector(".about").textContent = say;
+      };
+      btns.forEach((b, i) => b.addEventListener("click", () => show(i))); show(0);
+    },
+  },
+  razor: sorter({
+    h: "Cạo hay giữ?", p: "Mỗi lời giải thích có một phần thêm vào. Nếu bỏ phần ấy đi mà vẫn giải thích được như cũ, dao cạo bảo ta bỏ nó.",
+    bins: ["Giữ lại", "Cạo bỏ"],
+    items: [["Đèn tắt vì bóng cháy, và có một con ma muốn vậy", 1, "Bóng cháy đã đủ để đèn tắt. Con ma không giải thích thêm điều gì."], ["Quỹ đạo sao Thiên Vương bị lệch vì có một hành tinh chưa ai thấy", 0, "Thêm một hành tinh là cần thiết để giải thích độ lệch. Năm 1846 người ta tìm ra nó: sao Hải Vương."], ["Hai con ngựa giống nhau, và còn có tính ngựa chung nằm trong cả hai", 1, "Theo Ockham, chỉ cần hai con ngựa giống nhau và một khái niệm trong đầu ta. Plato thì sẽ giữ lại."], ["Bệnh lây vì có những sinh vật nhỏ không nhìn thấy được", 0, "Nghe như thêm thắt, nhưng thiếu chúng thì không hiểu vì sao rửa tay lại cứu người. Dao cạo không cấm những điều lạ, chỉ cấm những điều thừa."]],
+    end: "Dao cạo không nói thế giới đơn giản. Nó chỉ hỏi: bạn thêm điều này vào để làm gì?",
+  }),
+  desires: sorter({
+    h: "Bạn cần hay bạn muốn?", p: "Epicurus chia ham muốn làm ba loại. Loại đầu phải được đáp ứng. Loại giữa thì vui nếu có sẵn. Loại cuối không có điểm dừng.",
+    bins: ["Tự nhiên và cần thiết", "Tự nhiên, không cần thiết", "Hão huyền"],
+    items: [["Nước uống khi khát", 0, "Hết khát là hết khổ. Và nước thì dễ kiếm."], ["Một bữa tiệc thật sang", 1, "Ăn là tự nhiên, nhưng sơn hào hải vị chỉ làm niềm vui khác đi."], ["Bạn bè", 0, "Ông coi tình bạn là thứ quý nhất mà sự khôn ngoan đem lại cho một đời hạnh phúc."], ["Được cả nước biết tên", 2, "Nổi tiếng bao nhiêu thì đủ? Không có câu trả lời, nên không bao giờ yên."], ["Hiểu rằng không cần sợ cái chết", 0, "Tâm trí yên ổn cũng cần thiết như bánh mì."]],
+    end: "Đây là cách xếp dựa trên các thư và châm ngôn của Epicurus. Chỗ bạn nghĩ khác ông có khi là chỗ đáng suy nghĩ nhất.",
+  }),
+  control: sorter({
+    h: "Trong tay ta hay ngoài tay ta?", p: "Câu mở đầu của *Cẩm nang* chia mọi sự làm hai. Hãy thử xếp vài chuyện thường ngày.".replace(/\*(.+?)\*/, "<i>$1</i>"),
+    bins: ["Tuỳ ở ta", "Không tuỳ ở ta"],
+    items: [["Người khác nghĩ gì về bạn", 1, "Bạn có thể cư xử tốt. Họ nghĩ sao là việc của họ."], ["Cách bạn đáp lại một lời xúc phạm", 0, "Lời nói chỉ làm đau nếu bạn đồng ý rằng mình bị hại."], ["Sức khoẻ của bạn", 1, "Bạn có thể chăm sóc thân thể, nhưng không thể ra lệnh cho nó đừng ốm."], ["Kết quả buổi phỏng vấn ngày mai", 1, "Kết quả thì không. Nhưng chuẩn bị kỹ và nói thật thì có."], ["Điều bạn quyết tâm theo đuổi", 0, "Đó là prohairesis, năng lực lựa chọn. Ông nói ngay cả Zeus cũng không tước được nó."]],
+    end: "Nhiều việc có cả hai mặt. Khi gặp chúng, Epictetus khuyên tách ra: phần tôi làm, và phần còn lại.",
+  }),
+  above: {
+    html: `<div><h2>Nhìn từ trên cao</h2><p>Kéo thanh trượt để lùi ra xa dần, theo bài tập Marcus hay dùng.</p><input type="range" min="0" max="100" value="0" aria-label="Khoảng cách nhìn"><div class="ends"><span>Gần</span><span>Xa</span></div><p class="verdict" aria-live="polite"></p><p class="about" style="min-height:6rem"></p></div><div class="sky"><div>${image("marcus", false, "(max-width: 860px) 100vw, 60vw")}</div></div>`,
+    run(el) {
+      const input = el.querySelector("input"), pic = el.querySelector(".sky > div");
+      const show = () => {
+        const v = +input.value, [, t, say] = heights.find(([m]) => v < m);
+        pic.style.transform = `scale(${3.2 * Math.pow(.003, v / 100)})`; pic.style.borderRadius = `${Math.min(50, v)}%`;
+        el.querySelector(".verdict").textContent = t; el.querySelector(".about").textContent = say; input.setAttribute("aria-valuetext", t);
+      };
+      input.addEventListener("input", show); show();
+    },
+  },
+  scales: {
+    html: `<div><h2>Cán cân của người hoài nghi</h2><p>Mật ong có ngọt không? Mỗi lần có lý lẽ đặt lên một bên, người hoài nghi tìm một lý lẽ nặng ngang bên kia.</p><p class="verdict" aria-live="polite"></p><p class="about" style="min-height:5.4rem" aria-live="polite"></p><button class="btn go">Đặt lý lẽ đầu tiên</button></div>
+      <svg viewBox="0 0 600 380" aria-hidden="true"><path d="M300 60V340M200 344H400" stroke="var(--fig)" stroke-width="12" stroke-linecap="round"/><g class="beam"><path d="M80 80H520" stroke="var(--fig)" stroke-width="12" stroke-linecap="round"/><circle cx="300" cy="80" r="16" fill="var(--slip)"/></g>${[80, 520].map((x, i) => `<g class="pan"><path d="M${x} 80L${x - 64} 210M${x} 80L${x + 64} 210" stroke="var(--slip)" stroke-width="3"/><path d="M${x - 76} 210H${x + 76}Q${x + 50} 250 ${x} 250Q${x - 50} 250 ${x - 76} 210Z" fill="var(--fig)"/>${[0, 1].map((k) => `<circle class="w" data-n="${k * 2 + i}" cx="${x - 24 + k * 48}" cy="188" r="22" fill="var(--slip)"/>`).join("")}</g>`).join("")}</svg>`,
+    run(el) {
+      let n = 0;
+      const go = el.querySelector(".go"), beam = el.querySelector(".beam"), pans = [...el.querySelectorAll(".pan")];
+      const show = () => {
+        const tilt = n % 2 && n < weights.length ? -9 : 0, dy = 220 * Math.sin(tilt * Math.PI / 180);
+        beam.style.transform = `rotate(${tilt}deg)`; pans[0].style.transform = `translateY(${-dy}px)`; pans[1].style.transform = `translateY(${dy}px)`;
+        el.querySelectorAll(".w").forEach((c) => { c.style.opacity = c.dataset.n < n ? 1 : 0; });
+        const done = n > weights.length;
+        el.querySelector(".verdict").textContent = !n ? "Cân đang trống" : done ? "Cân đứng yên" : weights[n - 1][0];
+        el.querySelector(".about").textContent = !n ? "Chưa có lý lẽ nào." : done ? "Ta có thể nói mật ong *có vẻ* ngọt. Còn bản chất nó ngọt hay không, người hoài nghi ngưng phán đoán, và thấy nhẹ người.".replaceAll("*", "") : weights[n - 1][1];
+        go.textContent = !n ? "Đặt lý lẽ đầu tiên" : done ? "Làm lại" : n === weights.length ? "Kết luận" : n % 2 ? "Tìm lý lẽ bên kia" : "Thêm lý lẽ bên này";
+      };
+      go.addEventListener("click", () => { n = n > weights.length ? 0 : n + 1; show(); });
+      show();
+    },
+  },
   strings: {
     html: `<div><h2>Nghe tỷ lệ</h2><p>Các quãng nhạc thuận tai ứng với tỷ lệ của những số nguyên nhỏ. Truyền thống Pythagoras coi đó là dấu hiệu rằng hài hoà có thể đo được. Bấm vào từng dây để nghe.</p><p class="verdict" aria-live="polite">Chưa gảy dây nào</p><p class="about"></p></div>
       <div>${ratios.map(([t, r], i) => `<button class="str" data-i="${i}" style="display:block;width:100%;min-height:72px;text-align:left"><span>${t}</span><svg viewBox="0 0 600 26" preserveAspectRatio="none" height="26" aria-hidden="true"><path d="M4 13H596" stroke="var(--soft)" stroke-width="3"/><g><path d="M4 13H${4 + 592 * r}" stroke="var(--fig)" stroke-width="5"/></g><path d="M4 1V25M${4 + 592 * r} 1V25" stroke="var(--slip)" stroke-width="5"/></svg></button>`).join("")}</div>`,
