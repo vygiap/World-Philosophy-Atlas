@@ -60,6 +60,12 @@ const alt = {
   beauvoir: "Máy chữ trên bàn bên cửa sổ, ngoài kia là mái nhà Paris và tháp Eiffel lúc hoàng hôn",
   rawls: "Chiếc bánh chưa cắt trước một tấm màn, sau màn là bóng những người cao thấp, già trẻ khác nhau",
   foucault: "Nhà tù hình tròn nhiều tầng với tháp canh tối ở giữa, mọi phòng giam đều sáng",
+  "idea-hegel": "Hai cầu thang xoắn sáng và tối quấn quanh một cột đá, cầu thang sáng đứt một quãng, người áo đỏ và người áo đen đi ở hai bên",
+  "idea-schopenhauer": "Mặt cắt khu vườn: nhà, người, cây và tảng đá ở trên, dưới đất rễ đỏ rực của mọi vật đổ vào cùng một dòng chảy",
+  "idea-mill": "Quảng trường đầy người áo xám, giữa họ là những vòng tròn màu, trong mỗi vòng có một người sống theo cách riêng",
+  "idea-kierkegaard": "Ba cột đá tách rời giữa biển mây đêm: một bữa tiệc, một ngôi nhà sáng đèn có người đứng ở mép, và một mỏm đá trống trong luồng sáng",
+  "idea-marx": "Người khổng lồ ghép từ thùng hàng đứng trong nhà xưởng, trước mặt là những người thợ nhỏ bé bị vách ngăn tách nhau",
+  "idea-nietzsche": "Một người cầm đèn sáng đứng giữa chợ ban ngày, mặt đất nứt một đường dài tới nhà thờ",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 

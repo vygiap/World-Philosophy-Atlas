@@ -273,7 +273,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-19", art: "litho", scene: "industry", night: true, title: "Thế kỷ 19",
+  id: "the-ky-19", fresh: true, art: "litho", scene: "industry", night: true, title: "Thế kỷ 19",
   lede: "Lịch sử, xã hội và cá nhân đi về đâu? Đường sắt chạy, ống khói nhả khói, các đế quốc phình ra, và triết học thôi tin rằng mọi sự sẽ tự tốt đẹp.",
   people, min: 1765, max: 1905,
   events: [

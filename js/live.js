@@ -1,0 +1,58 @@
+// Chuyển động nhẹ trong cảnh: khói, hơi nước, lá, sao, đèn. Toạ độ tính theo ảnh (0 tới 1).
+const S = (x, y, o = {}) => ({ k: "smoke", x, y, ...o }), G = (x, y, r, c = "255,180,90") => ({ k: "glow", x, y, r, c });
+const LIVE = {
+  industry: [S(.235, .39), S(.35, .43, { a: .22 }), S(.52, .24), S(.69, .22), S(.81, .36, { a: .22 }), S(.9, .25), S(.54, .49, { c: "244,236,228", a: .3, s: .7 }), G(.27, .92, .03), G(.71, .95, .03), G(.52, .75, .05)],
+  hegel: [{ k: "birds", n: 7 }, G(.24, .665, .02), G(.69, .66, .02)],
+  schopenhauer: [{ k: "spray", x: .26, y: .87 }, { k: "spray", x: .57, y: .57 }, { k: "mist", y: .34, a: .1, c: "190,205,225" }],
+  mill: [{ k: "leaves", x: .57, y: .42, w: .3, h: .22 }],
+  kierkegaard: [{ k: "stars", n: 60, h: .32 }, G(.555, .345, .09), { k: "mist", y: .73, a: .12, c: "150,175,225" }],
+  marx: [S(.465, .36, { c: "246,238,226", a: .34, s: 1.1, up: 1 }), { k: "dust", n: 40 }],
+  nietzsche: [{ k: "mist", y: .62, a: .2, c: "250,236,232" }, { k: "mist", y: .78, a: .24, c: "250,236,232" }],
+  "idea-nietzsche": [G(.605, .615, .09), { k: "birds", n: 5 }],
+  "idea-hegel": [{ k: "dust", n: 60 }],
+  "idea-schopenhauer": [G(.2, .95, .3, "255,90,20"), G(.52, .97, .3, "255,120,40"), G(.82, .95, .28, "255,80,20")],
+  "idea-mill": [{ k: "birds", n: 4 }],
+  "idea-kierkegaard": [G(.19, .5, .12), G(.48, .47, .09), { k: "stars", n: 40, h: .3 }, G(.75, .1, .14, "255,240,205")],
+  "idea-marx": [{ k: "dust", n: 70 }, G(.525, .172, .04, "255,150,60"), G(.56, .18, .04, "255,150,60")],
+};
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const R = (a, b) => a + Math.random() * (b - a);
+let running = new Set(), raf = 0;
+const loop = (t) => { for (const s of running) if (s.seen) s.draw(t / 1000); raf = running.size ? requestAnimationFrame(loop) : 0; };
+const puffs = {};
+const puff = (c) => puffs[c] ??= (() => { const v = document.createElement("canvas"); v.width = v.height = 64; const g = v.getContext("2d"), d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, `rgba(${c},1)`); d.addColorStop(.5, `rgba(${c},.45)`); d.addColorStop(1, `rgba(${c},0)`); g.fillStyle = d; g.fillRect(0, 0, 64, 64); return v; })();
+
+function item(e) {
+  if (e.k === "smoke") return Array.from({ length: 12 }, (_, i) => ({ o: i / 12, r: R(.8, 1.2), w: R(-1, 1) }));
+  if (e.k === "birds") return Array.from({ length: e.n }, (_, i) => ({ x: R(0, 1), y: R(.06, .26), v: R(.008, .014), s: R(.7, 1.2), p: R(0, 6) }));
+  if (e.k === "leaves") return Array.from({ length: 12 }, () => ({ o: R(0, 1), x: R(-.5, .5), y: R(-.5, .5), p: R(0, 6), v: R(.05, .09) }));
+  if (e.k === "spray") return Array.from({ length: 16 }, () => ({ o: R(0, 1), x: R(-.05, .05), u: R(.03, .07), d: R(-.03, .05) }));
+  if (e.k === "stars") return Array.from({ length: e.n }, () => ({ x: R(0, 1), y: R(0, e.h), p: R(0, 6), v: R(.6, 2), r: R(.6, 1.7) }));
+  if (e.k === "dust") return Array.from({ length: e.n }, () => ({ x: R(0, 1), y: R(0, 1), p: R(0, 6), v: R(.004, .012), r: R(.8, 2.2) }));
+  if (e.k === "mist") return Array.from({ length: 7 }, (_, i) => ({ x: i / 7, r: R(.13, .22), v: R(.006, .012), d: R(-.03, .03) }));
+  return [0];
+}
+const PAINT = {
+  smoke(g, e, a, t, X, Y, W) { const s = (e.s ?? 1) * W, c = puff(e.c ?? "92,80,82"); for (const q of a) { const k = (t * .05 + q.o) % 1, r = s * (.008 + .05 * k) * q.r; g.globalAlpha = (e.a ?? .3) * Math.min(1, k * 8) * (1 - k); g.drawImage(c, X(e.x) + s * (e.up ? .015 : .13) * k ** 1.3 + Math.sin(t * .5 + q.o * 9) * s * .006 * k * q.w - r, Y(e.y) - s * (e.up ? .16 : .11) * k - r, 2 * r, 2 * r); } },
+  glow(g, e, a, t, X, Y, W) { const f = .62 + .16 * Math.sin(t * 2.1 + e.x * 40) + .1 * Math.sin(t * 5.3 + e.y * 30), r = e.r * W; g.globalCompositeOperation = "screen"; g.globalAlpha = .5 * f; g.drawImage(puff(e.c), X(e.x) - r, Y(e.y) - r, 2 * r, 2 * r); g.globalCompositeOperation = "source-over"; },
+  birds(g, e, a, t, X, Y, W) { g.globalAlpha = .7; g.strokeStyle = "#2a2226"; g.lineWidth = Math.max(1, W * .0012); for (const b of a) { const x = X((b.x + t * b.v) % 1.1 - .05), y = Y(b.y + .01 * Math.sin(t * .4 + b.p)), s = W * .006 * b.s, f = Math.sin(t * 5 + b.p) * s * .6; g.beginPath(); g.moveTo(x - s, y - f); g.quadraticCurveTo(x - s * .4, y - s * .35, x, y); g.quadraticCurveTo(x + s * .4, y - s * .35, x + s, y - f); g.stroke(); } },
+  leaves(g, e, a, t, X, Y, W) { g.fillStyle = "#7c9c3e"; for (const l of a) { const k = (t * l.v + l.o) % 1; g.globalAlpha = .9 * Math.min(1, (1 - k) * 5, k * 8); g.save(); g.translate(X(e.x + l.x * e.w + .03 * Math.sin(t + l.p)), Y(e.y + l.y * e.h + .36 * k)); g.rotate(t * 1.2 + l.p); g.scale(1, Math.abs(Math.sin(t * 1.6 + l.p)) * .5 + .15); g.beginPath(); g.ellipse(0, 0, W * .0042, W * .0026, 0, 0, 7); g.fill(); g.restore(); } },
+  spray(g, e, a, t, X, Y, W) { const c = puff("225,236,246"); for (const q of a) { const k = (t * .28 + q.o) % 1, r = W * .007 * (1 + k); g.globalAlpha = .4 * (1 - k) * Math.min(1, k * 6); g.drawImage(c, X(e.x + q.x + q.d * k) - r, Y(e.y - q.u * 4 * k * (1 - k) * 1.6) - r, 2 * r, 2 * r); } },
+  stars(g, e, a, t, X, Y) { g.fillStyle = "#fff"; for (const s of a) { g.globalAlpha = Math.max(0, Math.sin(t * s.v + s.p)) * .85; g.beginPath(); g.arc(X(s.x), Y(s.y), s.r, 0, 7); g.fill(); } },
+  dust(g, e, a, t, X, Y) { g.fillStyle = "#ffe6bd"; for (const s of a) { g.globalAlpha = .12 + .3 * Math.max(0, Math.sin(t * .6 + s.p)); g.beginPath(); g.arc(X((s.x + .02 * Math.sin(t * .2 + s.p) + 1) % 1), Y(1 - (s.y + t * s.v) % 1), s.r, 0, 7); g.fill(); } },
+  mist(g, e, a, t, X, Y, W) { const c = puff(e.c); g.globalAlpha = e.a; for (const q of a) { const r = q.r * W; g.drawImage(c, X((q.x + t * q.v) % 1.4 - .2) - r, Y(e.y + q.d) - r * .28, 2 * r, r * .56); } },
+};
+// Gắn vào mọi khung .live[data-live] trong trang; gọi lại mỗi khi đổi trang
+export function live(root) {
+  running.forEach((s) => s.stop()); running.clear();
+  root.querySelectorAll("[data-live]").forEach((box) => {
+    const set = LIVE[box.dataset.live]; if (!set || still.matches) return;
+    const v = document.createElement("canvas"), g = v.getContext("2d"), img = box.querySelector("img"); v.setAttribute("aria-hidden", "true"); box.append(v);
+    const parts = set.map((e) => [e, item(e)]); let w = 0, h = 0, W = 0, H = 0, ox = 0, oy = 0;
+    const size = () => { w = box.clientWidth; h = box.clientHeight; const d = Math.min(devicePixelRatio, 1.5); v.width = w * d; v.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); W = Math.max(w, h * 1.6); H = W / 1.6; const [a, b] = getComputedStyle(img).objectPosition.split(" ").map(parseFloat); ox = (w - W) * a / 100; oy = (h - H) * b / 100; };
+    const ro = new ResizeObserver(size); ro.observe(box);
+    const s = { seen: false, draw(t) { g.clearRect(0, 0, w, h); for (const [e, a] of parts) PAINT[e.k](g, e, a, t, (x) => ox + x * W, (y) => oy + y * H, W); }, stop() { ro.disconnect(); io.disconnect(); } };
+    const io = new IntersectionObserver(([x]) => { s.seen = x.isIntersecting; }); io.observe(box); running.add(s);
+  });
+  if (running.size && !raf) raf = requestAnimationFrame(loop);
+}

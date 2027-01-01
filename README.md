@@ -19,6 +19,8 @@ rồi mở <http://localhost:8000>.
 - `js/data/`: mỗi thời kỳ một tệp, gồm triết gia, bối cảnh, lý lẽ, sự kiện, mối ảnh hưởng và nguồn. Riêng Hy Lạp có thêm `greek-depth.js`; chú thích về ý nghĩa các trường nằm ở đầu tệp này.
 - `js/app.js`: dựng trang và điều hướng. Thời kỳ nào có trong mảng `ready` thì mở được.
 - `js/demos.js`: các trò thử.
+- `js/data/stories.js`: tư tưởng kể bằng cảnh, mỗi bước một chỗ máy quay dừng lại. `js/sketches.js`: hình nhỏ cho các tư tưởng khác.
+- `js/live.js`: khói, lá, sao, đèn chuyển động nhẹ trong cảnh. Tự tắt khi máy chọn giảm chuyển động.
 - `js/scenes.js`: danh sách cảnh và lời mô tả ảnh. Ảnh nằm trong `img/`.
 - `js/figures.js`: chân dung (gốm Hy Lạp dạng SVG, các thời kỳ sau là ảnh `img/bust-*.webp`).
 - `css/style.css`: mỗi thời kỳ có một bộ màu và viền riêng, chọn bằng `data-art`.
@@ -39,6 +41,8 @@ python towebp.py modern sartre                # đổi sang WebP trong img/
 ```
 
 Cảnh của từng thời kỳ: `scenes.py` (Hy Lạp), `rome.py`, `medieval.py`, `renaissance.py`, `baroque.py` (thế kỷ 17), `enlight.py`, `industry.py` (thế kỷ 19), `modern.py` (thế kỷ 20).
+
+Phong cách mới (`fresh: true` trong dữ liệu thời kỳ, hiện có ở Thế kỷ 19): `ideas.py` dựng cảnh cho từng tư tưởng, `portraits19.js` rồi `portraits19.py` vẽ và in chân dung nửa người.
 Chân dung: `faces.js` tả khuôn mặt, `mosaic.py` và `styles.py` vẽ lại theo lối khảm, kính màu, khắc đồng, sơn dầu, gốm jasper, thạch bản và áp phích.
 
 Phông chữ Alegreya và Alegreya Sans dùng giấy phép SIL Open Font License, xem `fonts/`.

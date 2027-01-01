@@ -10,6 +10,9 @@ import { era as twentieth } from "./data/twentieth.js";
 import { figure, portrait, mark } from "./art.js";
 import { scene } from "./scenes.js";
 import { demos } from "./demos.js";
+import { live } from "./live.js";
+import { sketch } from "./sketches.js";
+import { stories, originArt } from "./data/stories.js";
 
 const main = document.querySelector("main");
 const $ = (s, el = main) => el.querySelector(s);
@@ -25,30 +28,39 @@ const yr = (y) => y < 0 ? `${-y} <small>TCN</small>` : `${y}`;
 const md = (s) => s.replace(/\*(.+?)\*/g, "<i>$1</i>");
 const press = (buttons, on) => buttons.forEach((b) => b.setAttribute("aria-pressed", b === on));
 
+/* ---------- Tám cánh cửa: trang chủ và cuối mỗi thời kỳ ---------- */
+const doors = (on) => `<div class="gates">${eras.map((e) => { const d = eraBy[e.id]; return `<a href="#${e.id}" class="gate${e.id === on ? " on" : ""}"><img src="img/${d.scene}-900.webp" srcset="img/${d.scene}-900.webp 900w, img/${d.scene}-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" alt="" ${on ? "" : 'loading="lazy"'}><span><b>${e.name}</b><small><i>${e.span}</i>${d.lede.split("?")[0]}?<em>${d.people.map((p) => p.short ?? p.name).join(", ")}</em><strong class="btn">Bước vào</strong></small></span></a>`; }).join("")}</div>`;
+// Rê chuột hoặc chạm lần đầu để mở cửa, bấm vào cửa đang mở để đi vào
+function openDoors() {
+  const all = $$(".gate"); let was = false;
+  const open = (g) => all.forEach((x) => x.classList.toggle("on", x === g));
+  all.forEach((g) => {
+    g.addEventListener("pointerdown", () => { was = g.classList.contains("on"); });
+    g.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") open(g); });
+    g.addEventListener("focus", () => open(g));
+    g.addEventListener("click", (e) => { if (e.detail && !was) { e.preventDefault(); open(g); } });
+  });
+}
+function homePage() {
+  main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết học</h1><p class="lede">Hơn hai nghìn năm trăm năm, tám thời kỳ, ${Object.keys(by).length} người và những câu hỏi họ để lại. Chọn một cánh cửa để bước vào.</p></div>${doors("hy-lap")}</section>`;
+  openDoors();
+}
+
 /* ---------- Trang thời kỳ ---------- */
 const pct = (y) => ((y - era.min) / (era.max - era.min)) * 100;
 
 function eraPage() {
   const { people, events, origins, explorer, turns } = era;
   const at = eras.findIndex((e) => e.id === era.id), next = eras[at + 1];
-  main.innerHTML = `
+  const fresh = era.fresh;
+  main.innerHTML = fresh ? freshEra() : `
   <section class="clay hero" id="${era.id}">
     <div class="vista ${era.night ? "night" : ""}">${scene(era.scene, true)}<div class="in"><h1>${era.title}</h1>
     <p class="lede">${era.lede}</p></div></div>
     <div class="frieze" style="--count:${people.length}" role="group" aria-label="Chọn một triết gia">${people.map((p) => `<a href="#${p.id}">${figure(p.id)}<span><b>${p.name}</b>${p.tag}</span></a>`).join("")}</div>
   </section>
 
-  <section class="band glaze" id="dong-thoi-gian"><div class="in">
-    <h2>Ai sống cùng thời với ai?</h2>
-    <p>Kéo thanh năm, hoặc chọn một sự kiện bên dưới.</p>
-    <div class="now" aria-live="polite"><output for="year"></output><p></p></div>
-    <div class="scrub">
-      <input type="range" id="year" min="${era.min}" max="${era.max}" value="${events[Math.floor(events.length / 2)].y}" aria-label="Năm">
-      <div class="rows">${people.map((p) => `<a class="row" href="#${p.id}" data-id="${p.id}"><span>${p.short ?? p.name}</span><i><b class="${p.fuzzy.includes("b") ? "fb" : ""} ${p.fuzzy.includes("d") ? "fd" : ""}" style="left:${pct(p.born)}%;width:${pct(p.died) - pct(p.born)}%"></b></i></a>`).join("")}<div class="needle"></div></div>
-    </div>
-    <ul class="ticks">${events.map((e) => `<li><button data-y="${e.y}">${yr(e.y)}</button></li>`).join("")}</ul>
-    <p class="hint">TCN là trước Công nguyên. Đầu thanh mờ nghĩa là năm sinh hoặc năm mất chỉ là ước đoán.</p>
-  </div></section>
+  ${timeBand()}
 
   <section class="band clay" id="vi-sao"><div class="in">
     <h2>${origins.h}</h2>
@@ -72,7 +84,26 @@ function eraPage() {
     </div>
   </div></section>
 
-  <section class="band glaze" id="anh-huong"><div class="in">
+  ${netBand(next)}`;
+  timeline(); whyHere(); fresh ? carriage() : worldStuff(); network(); openDoors();
+  $$(".duo input").forEach((r) => r.addEventListener("input", () => r.closest("article").style.setProperty("--c", `${100 - r.value}%`)));
+}
+
+function timeBand() {
+  const { people, events } = era;
+  return `<section class="band glaze" id="dong-thoi-gian"><div class="in">
+    <h2>Ai sống cùng thời với ai?</h2>
+    <p>Kéo thanh năm, hoặc chọn một sự kiện bên dưới.</p>
+    <div class="now" aria-live="polite"><output for="year"></output><p></p></div>
+    <div class="scrub">
+      <input type="range" id="year" min="${era.min}" max="${era.max}" value="${events[Math.floor(events.length / 2)].y}" aria-label="Năm">
+      <div class="rows">${people.map((p) => `<a class="row" href="#${p.id}" data-id="${p.id}"><span>${p.short ?? p.name}</span><i><b class="${p.fuzzy.includes("b") ? "fb" : ""} ${p.fuzzy.includes("d") ? "fd" : ""}" style="left:${pct(p.born)}%;width:${pct(p.died) - pct(p.born)}%"></b></i></a>`).join("")}<div class="needle"></div></div>${era.fresh ? TRAIN : ""}
+    </div>
+    <ul class="ticks">${events.map((e) => `<li><button data-y="${e.y}">${yr(e.y)}</button></li>`).join("")}</ul>
+    <p class="hint">TCN là trước Công nguyên. Đầu thanh mờ nghĩa là năm sinh hoặc năm mất chỉ là ước đoán.</p>
+  </div></section>`;
+}
+const netBand = (next) => `<section class="band glaze" id="anh-huong"><div class="in">
     <h2>Ai nghĩ tiếp, ai phản bác?</h2>
     <p class="key"><span><svg viewBox="0 0 54 10"><path d="M0 5H54" stroke="currentColor" stroke-width="2.5"/></svg>Học hỏi, tiếp nối</span><span><svg viewBox="0 0 54 10"><path d="M2 5H54" stroke="currentColor" stroke-width="4" stroke-dasharray="3 8" stroke-linecap="round"/></svg>Phản bác, tìm lối khác</span></p>
     <svg class="net" role="group" aria-label="Sơ đồ ảnh hưởng giữa các triết gia"></svg>
@@ -81,11 +112,87 @@ function eraPage() {
 
   <section class="band clay" id="thoi-ky"><div class="in">
     <h2>Tám thời kỳ của triết học phương Tây</h2>
-    <p>Mỗi thời kỳ mang phong cách nghệ thuật của riêng nó.</p>
-    <ol class="eras">${eras.map((e) => `<li><b>${eraBy[e.id] ? `<a href="#${e.id}">${e.name}</a>` : e.name}</b><em>${e.span}</em><em>${e.id === era.id ? "Đang xem" : eraBy[e.id] ? "Đã mở" : "Sắp có"}</em></li>`).join("")}</ol>
-    ${next && eraBy[next.id] ? `<p class="onward"><a class="btn" href="#${next.id}">Đi tiếp: ${next.name}</a></p>` : ""}
-  </div></section>`;
-  timeline(); whyHere(); worldStuff(); network();
+    <p>${next ? `Cánh cửa tiếp theo là ${next.name}.` : "Bạn đã tới cánh cửa cuối cùng."}</p>
+  </div>${doors((next ?? era).id)}</section>`;
+
+/* ---------- Phong cách mới: mỗi thời kỳ một bố cục (bắt đầu từ Thế kỷ 19) ---------- */
+const TRAIN = `<div class="rail" aria-hidden="true"><svg class="train" viewBox="0 0 150 62"><g class="steam"><circle cx="24" cy="10" r="6"/><circle cx="24" cy="10" r="6"/><circle cx="24" cy="10" r="6"/></g><path d="M14 46V26H58V14H84V46ZM18 26V14H30V26Z" fill="#1b1b1e"/><path d="M14 30H58" stroke="var(--accent)" stroke-width="3"/><rect x="63" y="20" width="14" height="10" fill="#ffd98a"/><path d="M4 50L14 38V50Z" fill="var(--accent)"/><path d="M92 20H146V46H92Z" fill="var(--accent)"/><path d="M98 26h10v9H98ZM114 26h10v9h-10ZM130 26h10v9h-10Z" fill="#ffe7b8"/><path d="M84 42H92" stroke="#1b1b1e" stroke-width="4"/>${[24, 44, 72, 102, 136].map((x) => `<g class="wheel" style="transform-origin:${x}px 50px"><circle cx="${x}" cy="50" r="8" fill="#1b1b1e" stroke="#f7f4ea" stroke-width="2"/><path d="M${x - 6} 50H${x + 6}M${x} 44V56" stroke="#f7f4ea" stroke-width="1.5"/></g>`).join("")}</svg></div>`;
+const poster = (id, eager) => `<img class="poster" src="img/pt-${id}.webp" width="900" height="1200" alt="Chân dung ${by[id].name}, tranh tưởng tượng" ${eager ? "" : 'loading="lazy"'}>`;
+
+function freshEra() {
+  const { people, origins, explorer, turns } = era, next = eras[eras.findIndex((e) => e.id === era.id) + 1];
+  return `
+  <section class="hero fresh" id="${era.id}">
+    <div class="vista night"><div class="live" data-live="${era.scene}">${scene(era.scene, true)}</div><div class="in"><h1>${era.title}</h1><p class="lede">${era.lede}</p></div></div>
+    <div class="wall" role="group" aria-label="Chọn một triết gia">${people.map((p) => `<a href="#${p.id}">${poster(p.id, true)}<span><b>${p.name}</b>${p.tag}</span></a>`).join("")}</div>
+  </section>
+
+  ${timeBand()}
+
+  <section class="forces" id="vi-sao"><div class="art">${origins.items.map((o) => `<div data-id="${o.id}">${scene(originArt[o.id])}</div>`).join("")}</div>
+    <div class="in"><h2>${origins.h}</h2><p class="lede">${origins.p}</p>
+      <div class="origins"><div class="opts">${origins.items.map((o) => `<button data-id="${o.id}">${o.label}</button>`).join("")}</div><div class="why" aria-live="polite"></div></div></div>
+  </section>
+
+  <section class="band clay coach"><div class="in"><h2>${explorer.h}</h2><p class="lede">${explorer.p}</p></div>
+    <div class="car"><div class="windows">${explorer.items.map((s) => `<button data-id="${s.id}" aria-label="${s.label}, ${by[s.who].name}">${scene(s.who, false, "(max-width: 860px) 76vw, 34vw")}<b>${by[s.who].short ?? by[s.who].name}</b></button>`).join("")}</div><div class="say" aria-live="polite"></div><div class="bogies" aria-hidden="true">${"<i></i>".repeat(4)}</div></div>
+  </section>
+
+  <section class="glaze"><div class="band"><div class="in"><h2>${turns.h}</h2><p class="lede">Kéo thanh trượt để đi từ người này sang người kia.</p></div></div>
+    <div class="duo">${turns.items.map(([[a, b], h, t]) => `<article>${scene(a, false, "(max-width: 860px) 100vw, 50vw")}${scene(b, false, "(max-width: 860px) 100vw, 50vw")}<div><h3>${h}</h3><p>${t}</p><input type="range" min="-20" max="120" value="50" aria-label="Kéo giữa ${by[a].name} và ${by[b].name}"><div class="ends"><a href="#${a}">${by[a].short ?? by[a].name}</a><a href="#${b}">${by[b].short ?? by[b].name}</a></div></div></article>`).join("")}</div>
+  </section>
+
+  ${netBand(next)}`;
+}
+
+function carriage() {
+  const buttons = $$(".windows button"), strip = $(".windows");
+  const show = (b, move) => {
+    const s = era.explorer.items.find((x) => x.id === b.dataset.id);
+    $(".say").innerHTML = `<h3>${s.label}</h3><p>${s.text}</p><a class="btn" href="#${s.who}">Gặp ${by[s.who].name}</a>`;
+    press(buttons, b);
+    if (move) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.clientWidth) / 2, behavior: "smooth" });
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b, true)));
+  show(buttons[0]);
+}
+
+/* Một tư tưởng kể bằng cảnh: máy quay đi theo đoạn đang đọc */
+const storyBand = (p) => {
+  const s = stories[p.id], d = p.depth.ideas[s.idea];
+  return `<section class="story" id="tu-tuong"><div class="stage"><div class="cam live" data-live="${s.img}">${scene(s.img)}</div></div>
+    <div class="beats"><div><article><h2>${d.h}</h2><p>${md(d.p)}</p></article></div>${d.steps.map((t, i) => `<div><article><h3>${s.caps[i]}</h3><p>${md(t)}</p></article></div>`).join("")}</div></section>
+  <section class="band glaze verdicts"><div class="in two"><div><h3>Vì sao quan trọng</h3><p class="lede">${md(d.why)}</p></div><div><h3>Chỗ còn tranh cãi</h3><p class="lede">${md(d.doubt)}</p></div></div></section>`;
+};
+const deckBand = (p) => {
+  const rest = p.depth.ideas.map((d, i) => [d, i]).filter(([, i]) => i !== stories[p.id].idea);
+  return `<section class="band clay deck"><div class="in deck-top"><h2>${["", "Một", "Hai", "Ba", "Bốn"][rest.length]} tư tưởng nữa</h2><p class="turner"><button aria-label="Tư tưởng trước">←</button><span aria-live="polite"></span><button aria-label="Tư tưởng sau">→</button></p></div>
+    <div class="cards" tabindex="0" role="group" aria-label="Các tư tưởng khác, vuốt ngang để xem">${rest.map(([d, i]) => `<article>${sketch(p.id + i)}<div><h3>${d.h}</h3><p class="lede">${md(d.p)}</p><ol class="steps">${d.steps.map((t) => `<li>${md(t)}</li>`).join("")}</ol><h4>Vì sao quan trọng</h4><p>${md(d.why)}</p><details><summary>Chỗ còn tranh cãi</summary><p>${md(d.doubt)}</p></details></div></article>`).join("")}</div></section>`;
+};
+let dropStory;
+function runStory(p) {
+  const cam = $(".cam"), shots = $$(".beats > div"), cams = stories[p.id].cams; let cur = -1;
+  const aim = () => {
+    let n = 0; shots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .55) n = i; });
+    if (n === cur) return; cur = n;
+    const wide = innerWidth > 860, w = cam.parentElement.clientWidth, h = cam.parentElement.clientHeight * (wide ? 1 : .64), W = Math.max(w, h * 1.6), H = W / 1.6;
+    cam.style.width = `${W}px`; cam.style.height = `${H}px`;
+    // điện thoại: cảnh nằm ở hai phần ba trên, chữ ở dưới
+    const [u, v, z] = cams[n], k = wide ? z : Math.max(1, z * .8), at = (q, len, full, aimAt) => Math.min(0, Math.max(len - full, aimAt * len - q * full));
+    const x = at(u, w, W * k, z === 1 ? .5 : wide ? .66 : .5), y = at(v, h, H * k, z === 1 ? .5 : wide ? .5 : .46);
+    cam.style.transform = `translate(${x}px, ${y}px) scale(${k})`;
+  };
+  const again = () => { cur = -1; aim(); };
+  addEventListener("scroll", aim, { passive: true }); addEventListener("resize", again); aim();
+  dropStory = () => { removeEventListener("scroll", aim); removeEventListener("resize", again); };
+  const box = $(".cards"), all = $$(".cards > article"), [back, on] = $$(".turner button");
+  const at = () => all.reduce((m, c, i) => Math.abs(c.offsetLeft - all[0].offsetLeft - box.scrollLeft) < Math.abs(all[m].offsetLeft - all[0].offsetLeft - box.scrollLeft) ? i : m, 0);
+  const end = () => box.scrollLeft + box.clientWidth > box.scrollWidth - 8;
+  const mark = () => { const n = end() ? all.length - 1 : at(); $(".turner span").textContent = `${n + 1} / ${all.length}`; back.disabled = box.scrollLeft < 8; on.disabled = end(); };
+  const go = (d) => box.scrollTo({ left: all[Math.max(0, Math.min(all.length - 1, at() + d))].offsetLeft - all[0].offsetLeft, behavior: "smooth" });
+  back.addEventListener("click", () => go(-1)); on.addEventListener("click", () => go(1));
+  box.addEventListener("keydown", (e) => { if (e.target === box && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } });
+  box.addEventListener("scroll", mark, { passive: true }); mark();
 }
 
 function timeline() {
@@ -103,7 +210,9 @@ function timeline() {
     });
     const ev = events.find((e) => e.y === y), prev = events.filter((e) => e.y < y).pop();
     $(".now p").innerHTML = md(`${ev ? `<b>${ev.t}.</b> ${ev.d}` : prev ? `Sau năm ${prev.y < 0 ? `${-prev.y} TCN` : prev.y}: ${prev.t}.` : "Thời kỳ này sắp bắt đầu."}${who.length ? `<br>${who.join(", ")}.` : ""}`);
-    $(".needle").style.left = `calc(var(--n) + (100% - var(--n)) * ${pct(y) / 100})`;
+    const left = `calc(var(--n) + (100% - var(--n)) * ${pct(y) / 100})`, train = $(".train");
+    $(".needle").style.left = left;
+    if (train) { train.style.left = left; $$(".wheel").forEach((w) => { w.style.transform = `rotate(${pct(y) * 40}deg)`; }); }
     input.setAttribute("aria-valuetext", y < 0 ? `${-y} trước Công nguyên` : `năm ${y}`);
     press(ticks, ticks.find((b) => +b.dataset.y === y));
   };
@@ -117,6 +226,7 @@ function whyHere() {
   const show = (b) => {
     const o = era.origins.items.find((x) => x.id === b.dataset.id);
     $(".why").innerHTML = `<p class="lede">${md(o.p)}</p><h3>Nó có thể giúp gì cho triết học?</h3><p>${md(o.so)}</p><h3>Nhưng cần dè dặt</h3><p>${md(o.but)}</p>`;
+    $$(".forces .art > div").forEach((d) => d.classList.toggle("on", d.dataset.id === o.id));
     press(buttons, b);
   };
   buttons.forEach((b) => b.addEventListener("click", () => show(b)));
@@ -177,31 +287,32 @@ function personPage(p) {
   const mine = allLinks.filter((l) => l.from === p.id || l.to === p.id);
   const { ctx, ideas, impact, src } = p.depth;
   const age = (y) => `${p.fuzzy.includes("b") ? "khoảng " : ""}${y - p.born} tuổi`;
+  const fresh = era.fresh && stories[p.id];
   const sources = [...p.sources, ...src].filter((s, n, all) => all.findIndex((x) => x.url === s.url) === n);
   main.innerHTML = `
-  <section class="glaze who">${scene(p.id, true)}<div class="in">
+  <section class="glaze who">${fresh ? `<div class="live" data-live="${p.id}">${scene(p.id, true)}</div>` : scene(p.id, true)}<div class="in">
     <div class="intro"><a class="back" href="#${era.id}">${era.title}</a>
       <h1 tabindex="-1">${p.name}</h1>${p.native === p.name ? "" : `<p class="gr" lang="${p.lang}">${p.native}</p>`}
       <p class="lede">${md(p.lead)}</p>
       <dl class="facts"><dt>Thời gian</dt><dd>${p.dates}</dd><dt>Nơi sống</dt><dd>${p.place}</dd><dt>Trường phái</dt><dd>${p.school}</dd></dl>
       <div class="jump">${[["boi-canh", "Bối cảnh"], ["tu-tuong", "Tư tưởng"], ["thay-doi", "Điều đã thay đổi"], ["thu-nghi", "Thử nghĩ"]].map(([id, t]) => `<button data-to="${id}">${t}</button>`).join("")}</div></div>
   </div></section>
-  <section class="band clay" id="boi-canh"><div class="in">
-    <h2>${ctx.h}</h2>
+  <section class="band clay${fresh ? " setting" : ""}" id="boi-canh"><div class="in">
+    ${fresh ? `<div class="sit">${poster(p.id)}<p class="hint">Chân dung tưởng tượng theo lối in thạch bản.</p></div>` : ""}<h2>${ctx.h}</h2>
     <div class="ctx"><div>${ctx.p.map((t) => `<p>${md(t)}</p>`).join("")}</div>
       <ol class="life" aria-label="Các sự kiện trong đời ${p.name}">${ctx.ev.map(([y, t]) => `<li><b>${yr(y)}</b><span>${p.noAge ? "" : `<em>${p.name} ${age(y)}</em>`}${md(t)}</span></li>`).join("")}</ol></div>
     <div class="so"><h3>Bối cảnh ấy gợi ra điều gì?</h3><p>${md(ctx.so)}</p></div>
   </div></section>
-  <section class="band glaze" id="tu-tuong"><div class="in">${ideas.map((d) => `<article class="idea">
+  ${fresh ? storyBand(p) + deckBand(p) : `<section class="band glaze" id="tu-tuong"><div class="in">${ideas.map((d) => `<article class="idea">
     <div><h2>${d.h}</h2><p class="lede">${md(d.p)}</p><h3>Vì sao quan trọng</h3><p>${md(d.why)}</p></div>
-    <div><h3>Lần theo lý lẽ</h3><ol class="steps">${d.steps.map((t) => `<li>${md(t)}</li>`).join("")}</ol><h3>Chỗ còn tranh cãi</h3><p>${md(d.doubt)}</p></div></article>`).join("")}</div></section>
-  ${p.demo ? `<section class="band glaze" style="padding-top:0"><div class="in demo">${demos[p.demo].html}</div></section>` : ""}
+    <div><h3>Lần theo lý lẽ</h3><ol class="steps">${d.steps.map((t) => `<li>${md(t)}</li>`).join("")}</ol><h3>Chỗ còn tranh cãi</h3><p>${md(d.doubt)}</p></div></article>`).join("")}</div></section>`}
+  ${p.demo ? `<section class="band glaze"${fresh ? "" : ' style="padding-top:0"'}><div class="in demo">${demos[p.demo].html}</div></section>` : ""}
   <section class="band clay" id="thay-doi"><div class="in">
     <h2>Điều đã thay đổi</h2>
     <div class="shift"><div><h3>Trước ${p.name}</h3><p>${md(impact.before)}</p></div><div><h3>Sau ${p.name}</h3><p>${md(impact.after)}</p></div></div>
     <ol class="ripples">${impact.ripples.map(([w, who, t]) => `<li><em>${w}</em><b>${who}</b><span>${md(t)}</span></li>`).join("")}</ol>
   </div></section>
-  <section class="band glaze"><div class="in saying"><div class="vase">${figure(p.id)}</div><div><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></div></section>
+  <section class="band glaze${fresh ? " loud" : ""}"><div class="in saying"><div class="vase">${fresh ? poster(p.id) : figure(p.id)}</div><div><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></div></section>
   <section class="band clay" id="thu-nghi"><div class="in two">
     <div><h2>Thử nghĩ</h2><p class="lede">${md(p.think.q)}</p>
       <div class="ask">${p.think.a.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div>
@@ -217,6 +328,7 @@ function personPage(p) {
   const asks = $$(".two .ask button");
   asks.forEach((b, n) => b.addEventListener("click", () => { press(asks, b); $(".two .reply").innerHTML = md(p.think.a[n][1]); }));
   if (p.demo) demos[p.demo].run($(".demo"));
+  if (fresh) runStory(p);
 }
 
 /* ---------- Điều hướng bằng #ten ---------- */
@@ -224,15 +336,17 @@ let view;
 function route() {
   const id = location.hash.slice(1), p = by[id];
   if (id === "noi-dung" && view) return;
+  // các mục nằm trong trang thời kỳ; mọi địa chỉ lạ đều về trang chủ
+  const part = ["dong-thoi-gian", "vi-sao", "anh-huong", "thoi-ky"].includes(id), home = !p && !eraBy[id] && !part;
   if (eraBy[id]) era = eraBy[id];
-  const want = p ? p.id : era.id, first = !view, changed = want !== view;
-  document.body.dataset.art = (p ? p.era : era).art;
-  if (changed) { netWatch?.disconnect(); view = want; p ? personPage(p) : eraPage(); }
-  document.title = `${p ? p.name : era.title} · Atlas Triết học`;
-  const spotEl = !p && id && !eraBy[id] && document.getElementById(id);
-  if (spotEl) spotEl.scrollIntoView();
+  const want = home ? "trang-chu" : p ? p.id : era.id, first = !view, changed = want !== view;
+  document.body.dataset.art = home ? "home" : (p ? p.era : era).art;
+  document.body.classList.toggle("fresh", !home && !!(p ? p.era : era).fresh);
+  if (changed) { netWatch?.disconnect(); dropStory?.(); dropStory = null; view = want; home ? homePage() : p ? personPage(p) : eraPage(); live(main); }
+  document.title = home ? "Atlas Triết học" : `${p ? p.name : era.title} · Atlas Triết học`;
+  if (part) document.getElementById(id).scrollIntoView();
   else if (changed || eraBy[id]) scrollTo({ top: 0, behavior: changed ? "instant" : "smooth" });
-  if (changed && !first && p) $("h1").focus({ preventScroll: true });
+  if (changed && !first && (p || home)) $("h1").focus({ preventScroll: true });
 }
 addEventListener("hashchange", route);
 route();
