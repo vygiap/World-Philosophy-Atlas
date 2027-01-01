@@ -63,6 +63,18 @@ const weights = [
   ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
 ];
 export const demos = {
+  induct: sorter({
+    h: "Logic hay thói quen?", p: "Hume chia mọi điều ta biết làm hai loại. Có loại mà nói ngược lại là tự mâu thuẫn. Có loại mà nói ngược lại vẫn tưởng tượng được.",
+    bins: ["Ngược lại là mâu thuẫn", "Ngược lại vẫn tưởng tượng được"],
+    items: [["Ba góc của một tam giác phẳng cộng lại bằng hai góc vuông", 0, "Hume gọi đó là quan hệ giữa các ý niệm. Chỉ cần nghĩ là biết, không cần đi đo."], ["Ngày mai mặt trời sẽ mọc", 1, "Câu “ngày mai mặt trời không mọc” khó tin, nhưng không mâu thuẫn. Ta tin vào nó nhờ thói quen."], ["Lửa nóng", 1, "Không ai biết lửa nóng trước khi chạm vào hoặc được kể. Ông nói Adam vừa được tạo ra thì cũng không đoán nổi nước làm ngạt thở."], ["Người độc thân là người chưa có vợ hay chồng", 0, "Điều này đúng nhờ nghĩa của từ. Nó không cho ta biết gì thêm về thế giới."], ["Thả tay ra thì viên đá rơi", 1, "Bạn đã thấy nghìn lần. Nhưng lần thứ một nghìn lẻ một thì điều gì bảo đảm? Hume đáp: không lý lẽ nào, chỉ có thói quen rất mạnh."]],
+    end: "Gần như mọi điều quan trọng trong đời sống nằm ở loại thứ hai. Đó là lý do Hume khiêm tốn, và cũng là lý do ông thoải mái.",
+  }),
+  maxim: sorter({
+    h: "Nếu ai cũng làm như vậy?", p: "Kant đề nghị một phép thử: nói nguyên tắc của bạn ra, rồi tưởng tượng nó thành luật cho tất cả. Nó còn đứng được không?",
+    bins: ["Đứng được", "Tự sụp đổ"],
+    items: [["Khi cần tiền, tôi hứa sẽ trả dù biết mình không trả được", 1, "Nếu ai cũng hứa như vậy, không ai tin lời hứa nữa, và chính lời hứa của bạn cũng vô dụng. Đây là ví dụ của Kant."], ["Tôi giữ lời, kể cả khi bất lợi", 0, "Ai cũng làm thế thì lời hứa càng có giá trị. Nguyên tắc này tự nuôi được mình."], ["Tôi chen hàng khi vội", 1, "Nếu ai vội cũng chen thì không còn hàng để mà chen. Bạn đang cần người khác làm khác mình."], ["Tôi không bao giờ giúp ai, và cũng không xin ai giúp", 1, "Kant nói một thế giới như thế vẫn có thể tồn tại. Nhưng bạn không thể thật lòng muốn nó, vì sẽ có lúc bạn cần người khác."], ["Tôi dậy lúc sáu giờ để tập thể dục", 0, "Ai cũng làm thế thì cũng chẳng sao. Phép thử này chỉ cho biết điều gì được phép, không biến mọi thói quen thành bổn phận."]],
+    end: "Phép thử không hỏi hậu quả có tốt không. Nó hỏi: bạn có đang tự cho mình một ngoại lệ không?",
+  }),
   idols: sorter({
     h: "Ngẫu tượng nào đang lừa bạn?", p: "Bốn kiểu sai lầm Bacon chỉ ra vẫn còn nguyên trong đời sống hôm nay. Thử gọi tên chúng.",
     bins: ["Bộ lạc", "Hang động", "Chợ búa", "Nhà hát"],

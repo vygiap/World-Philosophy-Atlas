@@ -82,5 +82,66 @@ def oil(k,seed):
     prof=np.interp(r,[300,306,314,322,330,338,344,352],[.25,.95,.55,1.1,.6,.9,.5,.2]);orn=1+.28*np.sin(ang*60)*(np.abs(r-322)<7)+.12*np.sin(ang*20)*(np.abs(r-338)<6);lg=1+.35*(-np.cos(ang)*.6-np.sin(ang)*.8);gold=np.array([214,164,74.])*(prof*orn*lg)[...,None]*(1+.06*smooth(seed+8,2))[...,None]
     fr=np.clip((r-299)/2,0,1)[...,None];out=out*(1-fr)+gold*fr;sh=np.clip(1-(r-272)/30,0.45,1);out=np.where((r<300)[...,None],out*sh[...,None],out);save(out,k)
 
+def jasper(k,seed):
+    """Gốm jasper kiểu Wedgwood: chân dung nổi màu trắng trên nền xanh."""
+    im,a,head,body=load(k);L=lum(im);A=a[...,0]
+    dt=nd.distance_transform_edt(body);dh=nd.distance_transform_edt(head)
+    dome=lambda d,R:np.sqrt(np.clip(1-(1-np.clip(d/R,0,1))**2,0,1))*R
+    neck=body&(np.abs(xx-360)<70)&(yy>470)&(yy<600);H=nd.gaussian_filter(dome(dt,55)*.5+dome(nd.distance_transform_edt(head|neck),110)*.62,7)+nd.gaussian_filter(L,1.3)*9+nd.gaussian_filter(L,4)*9
+    # vòng hoa nguyệt quế và chuỗi hạt ở viền
+    ang=np.arctan2(yy-360,xx-360);R=np.zeros((W,W));n=44
+    for s in(-1,1):
+        u=(ang/(2*np.pi)*n*1.0)%1-.5;v=(rr-(318+s*9))/9;d=(u*1.5+s*v*.28)**2/.16+(v)**2;R=np.maximum(R,np.sqrt(np.clip(1-d,0,1))*7)
+    bu=((ang/(2*np.pi)*96)%1-.5)*(2*np.pi*286/96);R=np.maximum(R,np.sqrt(np.clip(1-(bu**2+(rr-286)**2)/36,0,1))*6);R=np.maximum(R,np.clip(5-np.abs(rr-343),0,4))
+    inside=rr<276;H=np.where(inside,H*A,0)+R;cov=np.clip(np.where(inside,A,0)+np.clip(R/3,0,1),0,1)
+    H=nd.gaussian_filter(H,1.1);gy,gx=np.gradient(H);nz=1/np.sqrt(gx**2+gy**2+1);sh=np.clip((gx*.55+gy*.65+.62)*nz/ .95,0,1.5)
+    blue=np.array([84,124,166.])*(1+.02*smooth(seed,1)+.025*smooth(seed+1,24))[...,None]*(1.06-.16*(rr/360)**2)[...,None]
+    ao=nd.gaussian_filter(cov,9);shd=np.roll(np.roll(nd.gaussian_filter(cov,5),7,0),5,1);blue*=(1-.33*np.clip(shd-cov,0,1))[...,None]
+    thick=np.clip(H/16,0,1)[...,None];white=np.array([250,246,236.])*thick+np.array([196,212,226.])*(1-thick)
+    rel=white*(.50+.56*sh)[...,None]*(1+.012*smooth(seed+2,1))[...,None]
+    # mắt, môi, tóc vẫn đọc được: giữ một chút sắc độ gốc
+    k2=np.clip(nd.gaussian_filter(L,.8)*1.5,0,1)[...,None];dm=(body&inside)[...,None];rel=np.where(dm,rel*(.45+.55*k2)+np.array([52,82,120.])*(1-k2)*.5,rel);G=nd.gaussian_filter(im,(1.5,1.5,0));ed=np.sqrt(sum(nd.sobel(G[...,c],0)**2+nd.sobel(G[...,c],1)**2 for c in range(3)));ed=nd.gaussian_filter(np.clip((ed-45)/240,0,1),.7)[...,None]*dm;rel=rel*(1-.55*ed)+np.array([60,92,130.])*.55*ed
+    c=nd.gaussian_filter(cov,.8)[...,None];save(blue*(1-c)+rel*c,k)
+
+def litho(k,seed):
+    """In thạch bản thế kỷ 19: hạt phấn chì đen trên giấy xám, một màu than hồng."""
+    im,a,head,body=load(k);g=np.random.RandomState(seed);paper=np.array([224,219,204.])*(1+.018*smooth(seed,1.1)+.02*smooth(seed+1,45))[...,None];ink=np.array([34,33,36.])
+    L=lum(nd.gaussian_filter(im,(.9,.9,0)));ball=1.12-.50*np.clip((xx-340)/190,0,1)-.14*np.clip((yy-420)/300,0,1);tone=np.clip(L*np.where(head,ball,ball*.92),0,1)
+    # nền: khói cuộn, mặt trời than hồng lệch một bên
+    n=sum(smooth(seed+5+i,s)*w for i,(s,w) in enumerate([(60,.5),(26,.32),(11,.18)]));bg=np.clip(.62+.17*n-.28*np.clip((yy-300)/360,0,1)+.1*np.clip((260-xx)/260,0,1),.08,1)
+    bg-=.25*np.exp(-nd.distance_transform_edt(~body)/16.)
+    t=np.clip(np.where(body,np.where(head,np.clip(tone*1.12+.04,0,1),tone),bg),0,1);t=np.clip(t,0,1);gr=.5+(.15*smooth(seed+20,.8)+.10*smooth(seed+21,1.9))*np.where(head,.55,.9);crayon=np.clip((gr+.12-t**.82*.98)*6+.25,0,1)*np.clip((1.02-t)*3,0,1)
+    st=hatch(np.clip(t+.28,0,1),.9,4.6,.8,3*smooth(seed+22,14));blk=np.maximum(crayon,st*.75)
+    G=nd.gaussian_filter(im,(1.1,1.1,0));e=np.sqrt(sum(nd.sobel(G[...,c],0)**2+nd.sobel(G[...,c],1)**2 for c in range(3)));blk=np.maximum(blk,np.clip((e-110)/170,0,1)*body*.95)
+    sun=(np.hypot(xx-212,yy-236)<118+2*smooth(seed+30,6))&~body;em=np.array([226,96,58.])
+    base=paper.copy();fl=(head&(im[...,0]>im[...,2]*1.12)&(L>.42));base=np.where(fl[...,None],paper*np.array([1.0,.95,.88]),base)
+    s=nd.gaussian_filter(sun.astype(float),1.2)[...,None]*(.9+.06*smooth(seed+31,1.2))[...,None];base=base*(1-s)+em*s
+    out=base*(1-blk[...,None]*.93)+ink*blk[...,None]*.93;save(frame(out,paper,ink,7),k)
+
+PO={'husserl':('#ffcf33','#2b5d8c',0),'russell':('#d8432a','#17324d',1),'wittgenstein':('#2f7f78','#1d1b1a',2),'heidegger':('#8a9a3c','#2b2a20',3),'sartre':('#d8432a','#1d1b1a',4),'arendt':('#ffcf33','#17324d',5),'beauvoir':('#2b5d8c','#7c1f2a',1),'rawls':('#2f7f78','#17324d',0),'foucault':('#ffcf33','#1d1b1a',3)}
+def poster(k,seed):
+    """Áp phích hiện đại thế kỷ 20: vài mảng màu phẳng, hình học, hạt chấm in lưới."""
+    im,a,head,body=load(k);c1,dk,mode=PO[k];c1=hx(c1);dk=hx(dk);cream=np.array([247,240,222.]);x=xx-360;y=yy-360
+    sk=(im[...,0]>im[...,2]*1.18)&(lum(im)>.45)&head;L=nd.gaussian_filter(lum(im),1.3);half=x>6+.0*y
+    bg=np.broadcast_to(cream,(W,W,3)).copy();red=hx('#d8432a') if not np.allclose(c1,hx('#d8432a')) else hx('#ffcf33')
+    def put(m,c): bg[m]=c
+    if mode==0: put(np.hypot(x,y)<300,c1);put((np.hypot(x,y)<300)&(x+y>120),red);put(np.abs(np.hypot(x,y)-318)<7,dk)
+    if mode==1: put(y<-.9*x-60,c1);put((np.abs(y+.9*x+20)<16)|(np.abs(y+.9*x-40)<7),dk);put(np.hypot(x-190,y+190)<74,red)
+    if mode==2: put((np.abs(x)<262)&(np.abs(y+20)<262),c1);put((x>90)&(np.abs(x)<262)&(y<-90)&(y>-282),cream*.98);put((np.abs(x-90)<6)&(np.abs(y+20)<262)|((np.abs(y+90)<6)&(np.abs(x)<262)),dk)
+    if mode==3: t=(np.floor((np.arctan2(y-60,x)/(2*np.pi)+1)*24)%2==0);put(t,c1);put(np.hypot(x,y+60)<205,red if k!='heidegger' else hx('#e6b84a'))
+    if mode==4: put(x<0,c1);put((np.hypot(x-60,y+120)<110)&(x>0),hx('#ffcf33'));[put((np.abs(y-d)<7)&(x<0),cream) for d in range(-330,360,44)]
+    if mode==5: [put(np.hypot(x+150,y-120)<r,c) for r,c in((520,c1),(430,red),(340,cream),(250,c1))]
+    out=bg;B=body&~head
+    # áo: hai mảng; tóc: màu đậm; da: hai sắc, phần bóng là chấm lưới
+    q=im.copy();cl=lum(im);coat=np.where((cl>.72)[...,None],cream,np.where((im[...,0]>im[...,2]*1.9)[...,None]&(cl<.45)[...,None],red,np.where((cl<.17)[...,None],dk*.72,dk)))
+    hair=np.where((cl>.60)[...,None],cream*.97,np.where((cl>.36)[...,None],dk*.55+cream*.45,dk));u=((xx+yy)/7.2)%1-.5;v=((xx-yy)/7.2)%1-.5;sh=np.clip((x+40)/150,0,1)*.62+np.clip(.72-L,0,1)*.9;dot=(u*u+v*v<sh*.30)
+    skin=np.where(dot[...,None],np.array([222,128,92.]),np.array([250,214,180.]));dark=(cl<.34);skin=np.where(dark[...,None],dk,skin)
+    r_=128 if k!='foucault' else 400;hue=(im[...,0]>im[...,2]*1.10);sk2=(head&hue&(np.hypot(x,(y-5)/1.30)<r_)&(cl>.40))|(hue&(np.abs(x)<62)&(y>95)&(y<260)&(cl>.36)&(im[...,1]>im[...,0]*.55)&(im[...,0]<im[...,2]*3)&(head|(cl<.80)))
+    if k=='foucault': coat=np.where((cl<.72)[...,None],dk,hx('#d9cfb8'))
+    sk2|=hue&(np.abs(np.abs(x)-138)<16)&(np.abs(y-10)<40)&(cl>.45)&(cl<.86)
+    f=np.where(B[...,None],coat,np.where(sk2[...,None],skin,hair));f=np.where((head&(cl>.9))[...,None],cream,f)
+    ol=nd.binary_dilation(body,iterations=5)&~body;out=np.where(body[...,None],f,out);out=np.where(ol[...,None],cream,out)
+    out=nd.gaussian_filter(out,(.7,.7,0))*(1+.018*smooth(seed,1)+.014*smooth(seed+1,7))[...,None];save(out,k)
+
 if __name__=='__main__':
     for n,k in enumerate(sys.argv[2:]): globals()[sys.argv[1]](k,11+n*3)

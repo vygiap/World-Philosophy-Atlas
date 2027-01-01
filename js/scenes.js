@@ -37,6 +37,12 @@ const alt = {
   spinoza: "Bàn mài kính với thấu kính lớn lật ngược hình cửa sổ, bánh xe mài, sách và kính hiển vi",
   locke: "Tờ giấy trắng, bút lông và quả dứa trên bàn gỗ, ngoài cửa sổ là những con tàu",
   leibniz: "Hai chiếc đồng hồ quả lắc chỉ cùng một giờ trong hành lang nhìn ra vườn, lá rụng trên sàn",
+  enlight: "Khinh khí cầu xanh vàng bay lên trên công viên có điện tròn tân cổ điển và đám đông đứng xem",
+  voltaire: "Luống rau xanh với chiếc xẻng đội mũ rơm và giỏ táo, sau lưng là ngôi nhà ở Ferney và dãy núi",
+  hume: "Bàn bi-a dưới ánh đèn, bi trắng vừa chạm bi đỏ, vệt mờ cho thấy đường đi của hai viên bi",
+  rousseau: "Hòn đảo nhỏ trồng cây dương với ngôi mộ đá trên mặt hồ, gần bờ có thuyền con và cuốn sách trên bến gỗ",
+  kant: "Người đi dạo một mình trên cây cầu có đèn lồng, dưới bầu trời đầy sao của Königsberg",
+  wollstonecraft: "Chiếc lồng chim mở cửa trên bàn viết, con chim vừa bay ra khung cửa sổ mở",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 
