@@ -426,7 +426,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-20", art: "poster", scene: "modern", night: true, title: "Thế kỷ 20 đến nay",
+  id: "the-ky-20", fresh: true, art: "poster", scene: "modern", night: true, title: "Thế kỷ 20 đến nay",
   lede: "Ý nghĩa nằm ở đâu: trong ngôn ngữ, trong sự hiện hữu, hay trong quyền lực? Hai cuộc thế chiến, những trại tử thần và một thế giới nối mạng buộc triết học hỏi lại từ đầu.",
   people, min: 1855, max: 2030,
   events: [

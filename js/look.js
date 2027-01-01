@@ -24,5 +24,8 @@ export const originArt = {
   kings: "zeno", schools: "epicurus", world: "idea-zeno", rome: "marcus", faith: "idea-plotinus",
   monks: "aquinas", baghdad: "avicenna", uni: "gothic", faiths: "ibnrushd", censor: "ockham",
   books: "montaigne", print: "erasmus", money: "florence", newworld: "idea-montaigne", schism: "idea-erasmus",
+  war17: "hobbes", lens: "idea-spinoza", mathn: "leibniz", dutch: "spinoza", letters: "baroque",
+  newton18: "enlight", salon: "voltaire", encyc: "kant", tired: "idea-voltaire", sugar: "idea-rousseau",
+  logic20: "idea-russell", worldwars: "heidegger", exile: "idea-arendt", liberation: "idea-beauvoir", twocamps: "modern",
   factory: "marx", kantshadow: "kant", history: "hegel", faith19: "idea-nietzsche", romantic: "nietzsche",
 };

@@ -269,7 +269,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-17", art: "oil", scene: "baroque", night: true, title: "Thế kỷ 17",
+  id: "the-ky-17", fresh: true, art: "oil", scene: "baroque", night: true, title: "Thế kỷ 17",
   lede: "Ta có thể biết chắc điều gì? Trong một thế kỷ của chiến tranh, kính thiên văn và nghi ngờ, sáu người thử xây lại hiểu biết từ nền móng.",
   people, min: 1555, max: 1720,
   events: [

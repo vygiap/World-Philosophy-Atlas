@@ -223,7 +223,7 @@ const people = [
 ];
 
 export const era = {
-  id: "khai-sang", art: "jasper", scene: "enlight", title: "Khai sáng",
+  id: "khai-sang", fresh: true, art: "jasper", scene: "enlight", title: "Khai sáng",
   lede: "Lý trí và tự do có giới hạn nào? Thế kỷ 18 tin rằng con người có thể tự đứng bằng chân mình. Rồi chính những người tin nhất đã hỏi: đứng được tới đâu?",
   people, min: 1690, max: 1810,
   events: [
