@@ -111,6 +111,18 @@ const alt = {
   "idea-kierkegaard": "Ba cột đá tách rời giữa biển mây đêm: một bữa tiệc, một ngôi nhà sáng đèn có người đứng ở mép, và một mỏm đá trống trong luồng sáng",
   "idea-marx": "Người khổng lồ ghép từ thùng hàng đứng trong nhà xưởng, trước mặt là những người thợ nhỏ bé bị vách ngăn tách nhau",
   "idea-nietzsche": "Một người cầm đèn sáng đứng giữa chợ ban ngày, mặt đất nứt một đường dài tới nhà thờ",
+  "protagoras": "Ngọn lao cắm nghiêng giữa sân vận động cổ, hai chiếc ghế đá đối diện nhau, phía sau là hàng cột và cây bách",
+  "maimonides": "Bàn của thầy thuốc ban đêm: sách mở, đèn dầu, cối đồng, bình gốm, ngoài cửa sổ là mái vòm và trăng ở Ai Cập",
+  "berkeley": "Chiếc ghế trống dưới vách đá ven biển, trên bàn có sách mở và ba quả anh đào, xa xa là con tàu buồm",
+  "james": "Con sóc bám trên thân cây mùa thu, quanh gốc có vòng dấu chân, phía sau là lều trại, hồ và núi",
+  "popper": "Cây cời lò dựng nghiêng giữa tấm thảm đỏ trước lò sưởi, quanh đó là những chiếc ghế trống và kệ sách",
+  "nussbaum": "Máy khâu với tấm vải hồng bên khung cửa mở, ngoài sân nắng phơi bốn tấm vải màu",
+  "idea-protagoras": "Một người đứng tựa cây thước đá khổng lồ, bên trái người áo xanh co lại trong gió lạnh, bên phải người áo vàng thoải mái trong gió ấm",
+  "idea-maimonides": "Trên cầu gỗ, tảng đá, cái cây và cánh cửa bị gạch chéo đỏ, hai người chỉ về con tàu đang hiện ra trong sương",
+  "idea-berkeley": "Một người đội tóc giả nhìn ra: trong luồng mắt nhìn có cây anh đào và cái bàn đủ màu, ngoài luồng ấy mọi thứ chỉ còn khung dây",
+  "idea-james": "Người đi đường áo đỏ đứng trên lối mòn trong rừng thông lúc chiều, cuối lối là con bò và ngôi nhà sáng đèn",
+  "idea-popper": "Mặt hồ đầy thiên nga trắng, giữa chúng là một con thiên nga đen, hai người đứng trên bờ ghi chép",
+  "idea-nussbaum": "Toà nhà có mười ô cửa nhiều màu, một người ngồi xe lăn dừng trước bậc thềm, một người khác đang lên bằng lối dốc",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 

@@ -120,6 +120,7 @@ const people = {
   pythagoras: () => seated() + head({ curls: true }) + lyre + arm("M72 104C80 138 104 146 130 134", 134, 132, -12),
   heraclitus: () => shape("M150 226H196V234H150ZM154 234H192L186 290H160ZM148 290H198V300H148Z") + line("M160 246H186M161 282H185", 1.5) + flame(172, 227, .95) + standing() + head({ tilt: 10 }) + staff(128, 92, 134, 300) + arm("M76 104C84 138 106 142 124 130", 128, 128, -20),
   parmenides: () => standing() + head({ curls: true, white: true }) + sphere(163, 96, 29) + arm("M76 104C82 142 112 148 142 128", 147, 125, -18),
+  protagoras: () => line("M176 40V300", 7, F) + Array.from({ length: 13 }, (_, i) => line(`M176 ${46 + i * 20}h${i % 4 ? 10 : 18}`, 3, F)).join("") + standing() + head({ curls: true, tilt: -4 }) + arm("M60 104C50 134 46 150 48 168", 47, 172, 80) + arm("M78 104C96 130 126 134 158 118", 164, 116, -6),
   socrates: () => seated(true) + head({ bald: true }) + kylix(164, 104) + arm("M72 104C80 142 112 146 146 126", 152, 123, -10),
   democritus: () => standing() + head({ smile: true, curls: true, tilt: -6 }) + atoms(160, 44) + arm("M76 104C88 128 116 122 136 92", 140, 86, -52),
   plato: () => standing() + head() + arm("M60 104C50 134 46 150 48 168", 47, 172, 80) + scroll(44, 180, 14) + pointing("M78 104C98 118 122 106 136 66", 139, 58, -84),

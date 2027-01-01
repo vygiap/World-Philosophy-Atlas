@@ -3,7 +3,7 @@ import os
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-H=os.path.dirname(os.path.abspath(__file__));C={'thales':(330,300,232),'pythagoras':(318,300,246),'heraclitus':(290,320,250),'parmenides':(292,300,240),'socrates':(330,320,250),'democritus':(330,290,236),'plato':(330,320,250),'aristotle':(280,300,230)}
+H=os.path.dirname(os.path.abspath(__file__));C={'thales':(330,300,232),'pythagoras':(318,300,246),'heraclitus':(290,320,250),'parmenides':(292,300,240),'protagoras':(326,306,244),'socrates':(330,320,250),'democritus':(330,290,236),'plato':(330,320,250),'aristotle':(280,300,230)}
 def vein(g,h,w,s):
     a=nd.zoom(g.randn(h//s+3,w//s+3),s,order=3)[:h,:w];return np.exp(-(a/.018)**2)
 def clay(k,n):
@@ -17,6 +17,8 @@ def clay(k,n):
     lite=np.exp(-(((xx/w-.24)/.16)**2+((yy/h-.3)/.55)**2))[...,None];im=im+lite*18*(1-L);ed=np.clip(np.abs(xx/w-.5)*2-.62,0,1)[...,None];im=im*(1-.42*ed)
     return Image.fromarray(np.clip(im,0,255).astype(np.uint8))
 if __name__=='__main__':
+    import sys
     for n,(k,(cx,cy,r)) in enumerate(C.items()):
+        if sys.argv[1:] and k not in sys.argv[1:]: continue
         o=clay(k,n);z=o.width/600;o.resize((900,1200),3).save(f'{H}/../img/pt-{k}.webp',quality=82,method=5)
         o.crop([int(v*z) for v in(cx-r,cy-r,cx+r,cy+r)]).resize((640,640),3).save(f'{H}/../img/bust-{k}.webp',quality=82,method=5)

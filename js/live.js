@@ -21,6 +21,8 @@ const LIVE = {
   "idea-parmenides": [G(.588, .38, .16, "255,226,160"), { k: "stars", n: 70, h: .5 }],
   "idea-socrates": [{ k: "birds", n: 4 }], "idea-democritus": [{ k: "dust", n: 90 }],
   "idea-plato": [G(.5, .28, .13, "255,240,200"), { k: "birds", n: 4 }], "idea-aristotle": [{ k: "leaves", x: .66, y: .2, w: .25, h: .2 }, { k: "birds", n: 4 }],
+  protagoras: [{ k: "birds", n: 4 }], maimonides: [G(.235, .46, .07), { k: "stars", n: 20, h: .3 }], berkeley: [{ k: "birds", n: 4 }], james: [G(.33, .71, .04, "255,140,50"), { k: "leaves", x: .3, y: .2, w: .5, h: .2 }], popper: [G(.44, .62, .08, "255,140,60"), { k: "dust", n: 40 }], nussbaum: [{ k: "dust", n: 50 }],
+  "idea-protagoras": [{ k: "leaves", x: .7, y: .35, w: .25, h: .2 }], "idea-maimonides": [{ k: "mist", y: .46, a: .22, c: "250,240,236" }], "idea-berkeley": [G(.18, .51, .04, "255,236,180"), { k: "dust", n: 50 }], "idea-james": [G(.585, .47, .07, "255,190,100"), { k: "mist", y: .5, a: .12, c: "210,200,220" }], "idea-popper": [{ k: "birds", n: 5 }], "idea-nussbaum": [{ k: "birds", n: 5 }],
   industry: [S(.235, .39), S(.35, .43, { a: .22 }), S(.52, .24), S(.69, .22), S(.81, .36, { a: .22 }), S(.9, .25), S(.54, .49, { c: "244,236,228", a: .3, s: .7 }), G(.27, .92, .03), G(.71, .95, .03), G(.52, .75, .05)],
   hegel: [{ k: "birds", n: 7 }, G(.24, .665, .02), G(.69, .66, .02)],
   schopenhauer: [{ k: "spray", x: .26, y: .87 }, { k: "spray", x: .57, y: .57 }, { k: "mist", y: .34, a: .1, c: "190,205,225" }],

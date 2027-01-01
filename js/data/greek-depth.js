@@ -119,6 +119,36 @@ export const depth = {
     src: [wp("Velia", "Velia")],
   },
 
+  protagoras: {
+    ctx: {
+      h: "Khi lời nói bắt đầu có giá",
+      p: [
+        "Ở Athens dân chủ, việc nước được quyết định bằng lời nói trước đám đông. Ra toà cũng vậy: không có luật sư, mỗi người tự bênh vực mình. Ai nói giỏi thì được nghe. Nhưng trường học thời ấy chỉ dạy chữ, nhạc và thể dục.",
+        "Các sophist lấp chỗ trống đó. Họ đi dạy khắp nơi và lấy tiền công, điều làm nhiều gia đình cũ khó chịu. Protagoras là người thân với Pericles, và năm 444 TCN được giao soạn luật cho Thurii, thuộc địa mới ở nam Ý. Plutarch kể hai ông từng cãi nhau trọn một ngày: một người bị ngọn lao ném trúng trong cuộc thi, vậy lỗi ở ngọn lao, ở người ném, hay ở người tổ chức?",
+      ],
+      ev: [[480, "Hạm đội Hy Lạp thắng Ba Tư ở Salamis. Abdera, quê ông, vừa nằm trên đường quân Ba Tư đi qua."], [444, "Pericles giao cho ông soạn luật cho Thurii."], [431, "Chiến tranh Peloponnesus bắt đầu."], [430, "Dịch bệnh ở Athens. Năm sau Pericles mất."]],
+      so: "Một người đi qua nhiều thành phố thấy mỗi nơi có luật và thần linh riêng, và nơi nào cũng tin mình đúng. Người ấy lại sống bằng nghề dạy tranh luận. Dễ hiểu vì sao câu hỏi của ông không còn là “thế giới thật ra ra sao” mà là “nó ra sao với ta, và ta cùng quyết thế nào”.",
+    },
+    ideas: [
+      { h: "Con người là thước đo", p: "Parmenides bảo đừng tin giác quan, vì nó trái với lý lẽ. Protagoras hỏi ngược lại: bỏ cái hiện ra với ta đi thì ta còn đứng ở đâu để nói về thế giới?",
+        steps: ["Cùng một cơn gió, người này thấy lạnh, người kia thì không.", "Hỏi cơn gió *tự nó* lạnh hay không thì chẳng ai trả lời được, vì ai trả lời cũng đang cảm nhận.", "Vậy gió lạnh với người thấy lạnh, và không lạnh với người không thấy lạnh. Cả hai đều nói đúng.", "Điều gì hiện ra với ai thì là thật với người ấy. Con người là thước đo."],
+        why: "Lần đầu người biết được đặt vào giữa bức tranh. Từ đây, ai nói về sự thật cũng phải trả lời thêm một câu: sự thật đối với ai?",
+        doubt: "Plato gài bẫy: nếu ý kiến nào cũng đúng, thì ý kiến “Protagoras sai” cũng đúng. Người bênh ông đáp rằng nó chỉ đúng *với người nghĩ như thế*. Nhưng nếu vậy, hai người có còn đang cãi nhau về cùng một điều không?" },
+      { h: "Chuyện gì cũng có hai lý lẽ", p: "Ông dạy học trò lập luận cho cả hai phía của một vấn đề. Người ta tố ông làm cho lý lẽ yếu thành mạnh.",
+        steps: ["Về mọi chuyện đều có hai lý lẽ chống nhau.", "Chỉ nghe một bên thì bên ấy luôn có vẻ đúng.", "Vậy hãy tập bênh phía mình không theo, cho tới khi nó đứng vững.", "Sau đó hẵng chọn lý lẽ *tốt hơn*, như thầy thuốc giúp người bệnh đi từ trạng thái xấu sang trạng thái tốt hơn."],
+        why: "Toà án, nghị trường và lớp học của ta đều dựa vào thói quen này: nghe đủ hai bên rồi mới quyết.",
+        doubt: "Nếu không có điều đúng chung, “tốt hơn” là tốt hơn theo thước nào? Người nói giỏi cũng có thể thắng dù mình sai. Đây là nỗi sợ khiến Plato dành cả đời chống các sophist." },
+      { h: "Ai cũng có phần trong việc nước", p: "Trong đối thoại mang tên ông, Plato để Protagoras kể một thần thoại về buổi đầu của loài người.",
+        steps: ["Prometheus cho con người lửa và nghề nghiệp. Nhưng khi tụ lại, họ hại nhau, rồi lại tản ra và chết dần.", "Zeus sai Hermes đem xuống lòng tôn trọng và ý thức về lẽ phải.", "Hermes hỏi: chia cho vài người, như nghề y, hay chia cho tất cả?", "Cho tất cả. Một thành phố không đứng được nếu chỉ vài người có chúng."],
+        why: "Đây là một trong những lời biện hộ cổ nhất cho nền dân chủ. Đóng giày thì hỏi thợ giày, nhưng về công bằng thì ai cũng có quyền góp lời. Và vì đức hạnh học được, giáo dục là việc của cả thành phố.",
+        doubt: "Ta chỉ biết bài nói này qua Plato, đối thủ của ông. Ngay sau đó Socrates hỏi vặn: nếu đức hạnh dạy được, sao cha giỏi lại có con hư?" },
+    ],
+    impact: {
+      before: "Người khôn ngoan nói cho ta biết thế giới thật ra thế nào.", after: "Người ta phải hỏi thêm: thật đối với ai, và vì sao tôi nên tin lý lẽ này hơn lý lẽ kia?",
+      ripples: [["Thế kỷ 4 TCN", "Plato", "viết *Protagoras* và *Theaetetus* để trả lời ông. Ý niệm của Plato là lời đáp cho câu “con người là thước đo”."], ["Thế kỷ 4 TCN", "Aristotle", "bênh nguyên tắc không mâu thuẫn để chống ông: một điều không thể vừa đúng vừa sai."], ["Khoảng năm 200", "Sextus Empiricus", "chép lại lời ông, rồi tự tách mình ra: người hoài nghi ngưng phán đoán, còn Protagoras thì khẳng định."]],
+    },
+    src: [wp("Protagoras", "Protagoras")],
+  },
   socrates: {
     ctx: {
       h: "Lớn lên trong vinh quang, chết sau thất bại",
@@ -139,6 +169,10 @@ export const depth = {
         steps: ["Điều quan trọng không phải là sống, mà là sống tốt.", "Làm điều bất công làm hỏng linh hồn, tức phần quan trọng nhất của mình.", "Người ta có thể lấy của tôi tài sản hay mạng sống, nhưng chỉ tôi mới làm hỏng được linh hồn mình.", "Vậy không bao giờ được làm điều bất công, kể cả để trả đũa."],
         why: "Đạo lý quen thuộc thời ấy là giúp bạn, hại thù. Ông bác bỏ hẳn việc trả đũa. Giá trị của một người chuyển từ danh tiếng và thành công sang tình trạng bên trong của người ấy.",
         doubt: "Ông còn cho rằng không ai cố ý làm điều xấu, người ta làm xấu vì hiểu sai điều tốt. Aristotle phản đối: ta vẫn hay biết rõ điều nên làm mà không làm. Bạn đã từng như thế chưa?" },
+      { h: "Không ai cố tình làm điều xấu", p: "Ta hay nói: biết là sai mà vẫn làm. Socrates cho rằng câu ấy không thể đúng.",
+        steps: ["Ai cũng muốn điều tốt cho mình.", "Làm điều bất công là làm hại chính linh hồn mình, tức là hại mình nặng nhất.", "Không ai muốn tự hại mình khi *thật sự* hiểu như thế.", "Vậy người làm điều xấu là người chưa hiểu. Đức hạnh là một loại hiểu biết."],
+        why: "Nếu cái xấu đến từ chỗ không hiểu, thì cần dạy hơn là trả thù. Và đức hạnh trở thành điều có thể đem ra bàn, hỏi, học, chứ không chỉ do dòng dõi hay thói quen.",
+        doubt: "Người nghiện biết thuốc lá hại mình mà vẫn châm điếu nữa. Aristotle nói thẳng rằng ý này trái với điều ai cũng thấy. Socrates có thể đáp: đó là biết bằng miệng, chưa phải là hiểu." },
     ],
     impact: {
       before: "Triết học chủ yếu hỏi về bầu trời và vật chất. Đức hạnh là điều học theo truyền thống.", after: "“Tôi nên sống thế nào?” trở thành câu hỏi của triết học, và truyền thống cũng phải trả lời nó.",
@@ -194,6 +228,10 @@ export const depth = {
         steps: ["Đang khát, bạn vẫn có thể tự bảo mình đừng uống. Vậy trong bạn có nhiều hơn một phần.", "Có ba phần: lý trí, khí phách và ham muốn.", "Người công bằng là người có ba phần ấy hoà hợp, với lý trí dẫn dắt.", "Thành phố cũng vậy: nên để người hiểu điều tốt cầm lái, không phải người được hoan hô nhiều nhất."],
         why: "Công bằng thành một dạng sức khoẻ của tâm hồn, nên đáng có ngay cả khi không ai biết. Ông còn rút ra một điều gây sốc ở thời mình: phụ nữ có năng lực thì cũng phải được học và cầm quyền như đàn ông.",
         doubt: "Ai kiểm tra các triết gia cầm quyền? Thành phố của ông kiểm duyệt thơ ca và xoá bỏ gia đình riêng trong giới cai trị. Karl Popper, viết trong Thế chiến II, coi ông là tổ tiên của tư tưởng toàn trị. Người khác đọc *Cộng hoà* như một thí nghiệm tư tưởng về linh hồn." },
+      { h: "Học là nhớ lại, và trên hết là cái Thiện", p: "Nếu Ý niệm không đến từ mắt, ta biết chúng bằng cách nào? Plato trả lời bằng một cậu bé nô lệ và một cái hang.",
+        steps: ["Trong *Meno*, Socrates chỉ đặt câu hỏi, mà cậu bé chưa từng học hình học tự tìm ra cách vẽ hình vuông gấp đôi.", "Vậy điều ấy đã có trong cậu. Plato gọi việc học là *nhớ lại* (recollection).", "Trong *Cộng hoà*, ông kể về những người bị xích trong hang, tưởng bóng trên vách là thật. Một người được cởi trói, quay lại, đi ra ngoài.", "Thứ cuối cùng người ấy nhìn được là mặt trời. Đó là hình ảnh của cái Thiện: nhờ nó mà mọi điều khác hiểu được và có giá trị."],
+        why: "Dạy học không phải là đổ kiến thức vào đầu, mà là giúp cả con người quay về phía ánh sáng. Và hiểu biết cao nhất với ông không phải là biết nhiều điều, mà là biết điều gì đáng có.",
+        doubt: "Các câu hỏi của Socrates có thật sự không mớm lời không? Còn cái Thiện thì ông nhận rằng mình chỉ nói được bằng hình ảnh, không định nghĩa được. Aristotle hỏi: biết cái Thiện ấy thì người thợ dệt dệt khéo hơn ở chỗ nào?" },
     ],
     impact: {
       before: "Có những người khôn ngoan, mỗi người hỏi một loại câu hỏi.", after: "Có một môn học tên là *triết học*, nối đạo đức, chính trị, tri thức và thực tại thành một cuộc tìm hiểu có phương pháp.",

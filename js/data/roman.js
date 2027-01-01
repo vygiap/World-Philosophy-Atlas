@@ -75,11 +75,11 @@ const people = [
           doubt: "Một người tốt đang bị tra tấn có thật sự hạnh phúc không? Người đương thời đã cười điều này. Gọi sức khoẻ là thứ “đáng chọn hơn” mà không chịu gọi là “tốt” cũng bị chê là chỉ đổi cách gọi tên." },
         { h: "Cảm xúc là một phán đoán", p: "Ta hay nghĩ cơn giận ập tới như thời tiết. Phái Khắc kỷ cho rằng trong mỗi cảm xúc mạnh có một ý nghĩ.",
           steps: ["Tôi giận vì nghĩ rằng người kia đã làm hại tôi.", "Nếu thấy mình hiểu lầm, cơn giận tan đi.", "Vậy cơn giận dựa trên một niềm tin, và niềm tin có thể đúng hoặc sai.", "Sửa niềm tin sai về điều gì tốt, điều gì xấu thì cảm xúc cũng đổi."],
-          why: "Cảm xúc không còn là kẻ thù mù quáng của lý trí. Ta có thể hiểu nó và đối thoại với nó. Liệu pháp nhận thức ngày nay dựa vào một ý rất gần.",
+          why: "Cảm xúc không còn là kẻ thù mù quáng của lý trí. Ta có thể hiểu nó và đối thoại với nó.",
           doubt: "Tôi biết con nhện này vô hại mà vẫn sợ. Hình như không phải cảm xúc nào cũng nghe lời lý lẽ. Và phái Khắc kỷ không dạy phải vô cảm: họ nói tới những cảm xúc lành mạnh như niềm vui và sự thận trọng." },
         { h: "Công dân của thế giới", p: "Với phái này, cả vũ trụ thấm một lý trí chung, gọi là *logos*. Mỗi người mang trong mình một phần của nó.",
           steps: ["Ai có lý trí thì cùng chia sẻ một luật: luật của lý trí đúng đắn.", "Những người chung một luật là công dân của cùng một thành phố.", "Vậy mọi con người, dù Hy Lạp hay không, dù tự do hay nô lệ, thuộc về một thành phố chung."],
-          why: "Ở một thế giới chia người ra thành Hy Lạp và man di, đây là ý nghĩ táo bạo. Nó là một trong những nguồn của luật tự nhiên và sau này của quyền con người.",
+          why: "Ở một thế giới chia người ra thành Hy Lạp và man di, đây là ý nghĩ táo bạo. Nó nuôi dưỡng ý về luật tự nhiên, rồi ý về quyền con người.",
           doubt: "Từ ý tưởng tới thực tế rất xa. Phái Khắc kỷ nhìn chung không đòi bãi bỏ chế độ nô lệ. Họ nói người nô lệ cũng có thể tự do trong tâm trí, và câu ấy có thể an ủi, mà cũng có thể ru ngủ." },
       ],
       impact: {
@@ -196,7 +196,7 @@ const people = [
           doubt: "Có thể có những điều hiển nhiên, không cần lý do. Hoặc có thể các niềm tin đỡ lẫn nhau như một mạng lưới, không phải như một cái tháp. Hai câu trả lời ấy chia triết học tri thức thành hai phe lớn." },
         { h: "Bình thản đến khi ta thôi tìm nó", p: "Sextus kể chuyện hoạ sĩ Apelles muốn vẽ bọt mép của con ngựa mà mãi không được. Bực quá, ông ném miếng bọt biển vào tranh. Vết bọt biển lại tạo ra đúng hình bọt mép.",
           steps: ["Người ta tìm chân lý vì nghĩ rằng có nó thì sẽ yên lòng.", "Nhưng lý lẽ hai bên cứ ngang nhau.", "Mệt quá, người ta ngưng phán đoán.", "Và sự yên lòng tới, như bóng đi theo thân."],
-          why: "Các trường khác hứa bình an nhờ *có* câu trả lời đúng. Ông cho rằng chính việc bám vào câu trả lời làm ta bất an. Đây là một trong những ý khác thường nhất của triết học cổ đại, và có người đã so sánh nó với Phật giáo.",
+          why: "Các trường khác hứa bình an nhờ *có* câu trả lời đúng. Ông cho rằng chính việc bám vào câu trả lời làm ta bất an.",
           doubt: "Người ta phản bác ngay từ thời cổ: không tin gì thì làm sao sống, làm sao tránh được hố sâu trước mặt? Sextus đáp rằng ông vẫn theo cảm giác, phong tục và nghề nghiệp. Nhưng đã vậy, ông còn khác người bình thường ở chỗ nào?" },
       ],
       impact: {
@@ -291,10 +291,10 @@ export const era = {
       { id: "return", who: "plotinus", label: "Trở về nguồn", text: "Bạn bất an vì mải nhìn những gợn sóng ngoài cùng. Quay vào trong, bạn sẽ gặp lại dòng suối." },
     ],
   },
-  turns: { h: "Ba bước ngoặt", items: [
-    [["epicurus", "zeno"], "Từ thành bang sang cá nhân", "Hai trường học ở Athens đặt hạnh phúc vào tay từng người. Một bên tìm niềm vui yên tĩnh, một bên tìm đức hạnh. Cả hai đều mở cửa cho người ngoài."],
-    [["epictetus", "marcus"], "Từ lý thuyết sang luyện tập", "Một nô lệ và một hoàng đế cùng học một triết lý. Nó thành bài tập hằng ngày: xem lại phán đoán, làm tròn bổn phận, chuẩn bị cho mất mát."],
-    [["sextus", "plotinus"], "Từ chắc chắn sang bên kia lý lẽ", "Sextus cho thấy lý lẽ tự làm khó mình. Plotinus dùng lý lẽ để đi tới điều vượt quá lý lẽ. Thời Trung cổ sẽ bắt đầu từ đây."],
+  turns: { items: [
+    [["epicurus", "zeno"], "Từ thành bang sang cá nhân"],
+    [["epictetus", "marcus"], "Từ lý thuyết sang luyện tập"],
+    [["sextus", "plotinus"], "Từ chắc chắn sang bên kia lý lẽ"],
   ] },
   sel: "zeno",
   spot: { democritus: [0, .04], heraclitus: [0, .5], socrates: [0, .96], epicurus: [.28, .04], zeno: [.28, .62], epictetus: [.5, .5], sextus: [.6, .04], marcus: [.75, .46], aristotle: [.82, .0], plato: [.72, 1], plotinus: [1, .6] },

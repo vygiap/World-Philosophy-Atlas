@@ -20,7 +20,7 @@ const people = [
           "Năm 1453 Constantinople thất thủ. Nhiều học giả Hy Lạp đã sang Ý, mang theo những bản thảo mà Tây Âu quên từ lâu. Ở Florence, nhà buôn Cosimo de' Medici trả tiền cho Marsilio Ficino dịch toàn bộ Plato. Máy in làm sách rẻ đi từng năm.",
           "Pico là con một gia đình bá tước, học luật rồi bỏ để học triết. Ông học tiếng Hy Lạp, Hebrew, Ả Rập, và nhờ các thầy Do Thái dạy cho truyền thống Kabbalah. Năm 1486 ông in 900 luận điểm. Giáo hoàng cấm cuộc tranh luận và lên án cả tập. Ông mất năm ba mươi mốt tuổi, đúng ngày quân Pháp tiến vào Florence.",
         ],
-        ev: [[1469, "Lorenzo de' Medici nắm quyền ở Florence."], [1486, "Ông in 900 luận điểm và viết bài diễn từ mở đầu."], [1487, "Giáo hoàng Innocent VIII lên án tập luận điểm. Ông trốn sang Pháp rồi bị bắt."], [1492, "Columbus tới châu Mỹ. Lorenzo de' Medici, người che chở cho ông, qua đời."], [1494, "Ông mất ở Florence. Nhà Medici bị lật đổ."]],
+        ev: [[1469, "Lorenzo de' Medici nắm quyền ở Florence."], [1486, "Ông in 900 luận điểm và viết bài diễn từ mở đầu."], [1487, "Giáo hoàng Innocent VIII lên án tập luận điểm. Ông trốn sang Pháp, rồi bị bắt đầu năm sau."], [1492, "Columbus tới châu Mỹ. Lorenzo de' Medici, người che chở cho ông, qua đời."], [1494, "Ông mất ở Florence. Nhà Medici bị lật đổ."]],
         so: "Khi Plato, Aristotle, Kabbalah, các bản văn Ả Rập và Kinh Thánh cùng nằm trên một chiếc bàn, người ta có thể thấy hỗn loạn, hoặc thấy một sự thật đang nói bằng nhiều thứ tiếng. Pico chọn cách thứ hai. Ông quá trẻ, quá giàu và quá giỏi để sợ rằng việc ấy không thể làm được.",
       },
       ideas: [
@@ -189,7 +189,7 @@ const people = [
       ideas: [
         { h: "Ai mới là kẻ man rợ?", p: "Người ta kể cho ông về những bộ tộc ở Brazil ăn thịt kẻ thù đã chết. Ai cũng kinh hãi. Ông quay sang nhìn chính đất nước mình.",
           steps: ["Ta gọi là man rợ bất cứ điều gì khác phong tục của mình.", "Họ ăn thịt người đã chết. Ở Pháp, người ta tra tấn và thiêu sống người đang sống, nhân danh đạo đức.", "Việc nào dã man hơn?", "Vậy trước khi chê người, hãy xét xem con mắt của mình được phong tục nặn ra thế nào."],
-          why: "Ông biến cuộc gặp gỡ với người khác thành chiếc gương soi chính mình. Nhân học hiện đại coi ông là một người mở đường. Lưu ý rằng ông không nói mọi phong tục đều tốt ngang nhau: sự tàn ác với ông luôn là điều tệ nhất.",
+          why: "Ông biến cuộc gặp gỡ với người khác thành chiếc gương soi chính mình. Lưu ý rằng ông không nói mọi phong tục đều tốt ngang nhau: sự tàn ác với ông luôn là điều tệ nhất.",
           doubt: "Ông chưa từng tới Brazil, và có phần vẽ đẹp cho họ. Còn nếu phong tục nặn ra mọi phán đoán, ông dựa vào đâu để lên án sự tàn ác?" },
         { h: "Tôi biết gì?", p: "Ông cho khắc câu hỏi ấy lên một tấm huy chương, cạnh hình chiếc cân. Trên xà nhà thư viện có những câu của Sextus Empiricus.",
           steps: ["Giác quan hay đánh lừa. Lý lẽ thì bênh được mọi phía.", "Muốn phân xử thì cần tiêu chuẩn, mà tiêu chuẩn lại cần chứng minh.", "Ngay nói “tôi không biết” cũng đã là khẳng định quá nhiều.", "Vậy tốt hơn là *hỏi*: tôi biết gì? Và tiếp tục thử."],
@@ -248,10 +248,10 @@ export const era = {
       { id: "r5", who: "montaigne", label: "Kẻ hay đổi ý", text: "Con người là thứ hão huyền, đa dạng và trôi nổi lạ lùng. Khó mà đưa ra một phán đoán cố định về họ." },
     ],
   },
-  turns: { h: "Ba bước ngoặt", items: [
-    [["pico", "erasmus"], "Từ nhà thờ tới trang sách", "Trở về bản gốc và học nhiều ngôn ngữ, các nhà nhân văn tin rằng đọc kỹ có thể làm con người tốt hơn."],
-    [["machiavelli", "copernicus"], "Từ nên là sang đang là", "Một người nhìn thẳng vào quyền lực, một người nhìn lại bầu trời. Cả hai bỏ bức tranh quen thuộc để tìm điều thật sự đang diễn ra."],
-    [["montaigne"], "Từ chắc chắn sang câu hỏi", "Giữa những người sẵn sàng giết nhau vì sự chắc chắn, Montaigne hỏi: tôi biết gì? Descartes sẽ phải trả lời ông."],
+  turns: { items: [
+    [["pico", "erasmus"], "Từ nhà thờ tới trang sách"],
+    [["machiavelli", "copernicus"], "Từ nên là sang đang là"],
+    [["montaigne"], "Từ chắc chắn sang câu hỏi"],
   ] },
   sel: "montaigne",
   spot: { plato: [0, .04], augustine: [0, .5], sextus: [0, .96], plotinus: [.2, .2], pico: [.42, .02], erasmus: [.46, .46], machiavelli: [.62, .8], copernicus: [.76, .1], montaigne: [1, .62] },

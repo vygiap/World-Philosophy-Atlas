@@ -21,10 +21,15 @@ export const core = {
     "Khi lý lẽ và giác quan trái nhau, ông theo lý lẽ tới cùng.",
     "Ai muốn nói về thay đổi sau ông đều phải chứng minh rằng thay đổi là có thể.",
   ],
+  protagoras: [
+    "Con người là thước đo của mọi vật: sự thật luôn là sự thật đối với ai đó.",
+    "Về chuyện gì cũng có hai lý lẽ chống nhau, nên hãy tập nghe và bênh cả hai phía.",
+    "Ai cũng có phần trong lẽ phải, vì vậy ai cũng có quyền góp lời vào việc nước.",
+  ],
   socrates: [
     "Hãy xem xét đời mình. Nhận ra mình chưa biết là bước đầu của hiểu biết.",
     "Ông hỏi cho tới khi các niềm tin của một người tự va vào nhau. Cách hỏi ấy gọi là *elenchus*.",
-    "Điều hệ trọng nhất là giữ linh hồn mình công chính, nên thà chịu bất công còn hơn làm điều bất công.",
+    "Đức hạnh là hiểu biết, và hại người là hại chính linh hồn mình. Nên thà chịu bất công còn hơn làm điều bất công.",
   ],
   democritus: [
     "Chỉ có nguyên tử và khoảng không. Mọi vật là các hạt tụ lại rồi rời ra.",
@@ -91,6 +96,11 @@ export const core = {
     "Học triết học là bổn phận của người có khả năng, và học từ ai cũng được.",
     "Vật là thứ nó là nhờ điều nó làm được. Bỏ nhân quả thì không còn hiểu biết.",
   ],
+  maimonides: [
+    "Người tin vẫn phải nghĩ: hãy tách rõ điều đã chứng minh, điều có lý và điều mình tin.",
+    "Về Thượng đế, ta chỉ nói đúng được Ngài *không* là gì. Nói thêm là đã hình dung ra một con người thật to.",
+    "Luật đạo nào cũng có lý do, nên học hỏi cũng là một phần của đời sống đạo.",
+  ],
   aquinas: [
     "Lý trí và đức tin cùng đến từ một nguồn, nên không thể thật sự chống nhau.",
     "Từ những gì ta thấy trong thế giới, lý trí đi được tới Thiên Chúa bằng năm con đường.",
@@ -156,6 +166,11 @@ export const core = {
     "Thực tại gồm những đơn vị không có phần, gọi là đơn tử. Mỗi đơn tử phản chiếu cả vũ trụ từ góc nhìn của mình.",
     "Thiên Chúa chọn thế giới tốt nhất trong các thế giới có thể. Tốt nhất không có nghĩa là không có điều xấu.",
   ],
+  berkeley: [
+    "Với những vật ta cảm nhận, tồn tại là được tri giác. “Vật chất” đứng sau chúng là một chữ rỗng.",
+    "Một ý niệm chỉ giống được một ý niệm khác, nên ta không so được nó với vật thật.",
+    "Thế giới vẫn đều đặn vì luôn có một tâm trí thấy nó. Với ông, đó là Thượng đế.",
+  ],
   voltaire: [
     "Đừng tin những hệ thống đẹp mà bằng chứng không đỡ nổi, nhất là khi chúng biện hộ cho đau khổ.",
     "Ai cũng có thể sai, nên không được giết nhau vì ý kiến. Đó là gốc của khoan dung.",
@@ -211,6 +226,11 @@ export const core = {
     "Giá trị có lịch sử và do con người tạo ra, nên phải hỏi chúng phục vụ ai.",
     "Việc còn lại là tạo ra giá trị mới và nói vâng với đời này, tới mức muốn sống lại nó mãi mãi.",
   ],
+  james: [
+    "Ý tưởng đúng là ý tưởng chịu được thử: nó dẫn ta đi tới nơi và khớp với những gì ta biết.",
+    "Ý thức là một dòng chảy, không phải một túi ý niệm rời.",
+    "Khi một lựa chọn sống động, hệ trọng và không thể hoãn, ta có quyền tin trước khi biết chắc.",
+  ],
   husserl: [
     "Trước khi giải thích thế giới, hãy mô tả thật kỹ nó hiện ra với ý thức như thế nào.",
     "Ý thức luôn hướng về một cái gì. Muốn thấy rõ điều đó, hãy tạm đặt câu hỏi “có thật không” vào ngoặc.",
@@ -230,6 +250,11 @@ export const core = {
     "Triết học đã quên hỏi “là” nghĩa là gì. Muốn hỏi lại, hãy bắt đầu từ lối hiện hữu của chính con người.",
     "Ta luôn đã ở trong một thế giới của công việc và người khác, không đứng ngoài mà ngắm nó.",
     "Nhận ra cái chết là của riêng mình, ta có thể thôi sống như “người ta” sống.",
+  ],
+  popper: [
+    "Khoa học không chứng minh mình đúng. Nó đưa ra những điều có thể sai, rồi tìm cách bác bỏ.",
+    "Đừng hỏi ai nên cai trị. Hãy hỏi làm sao thay được người cai trị tồi mà không đổ máu.",
+    "Không ai biết trước lịch sử, nên hãy sửa xã hội từng việc một và xem mình sai ở đâu.",
   ],
   sartre: [
     "Con người hiện hữu trước, rồi mới tự làm nên mình bằng những việc mình làm.",
@@ -256,47 +281,44 @@ export const core = {
     "Quyền lực hiện đại không chỉ cấm. Nó đi qua sự quan sát, chuẩn mực và hồ sơ, khiến ta tự canh mình.",
     "Quyền lực và tri thức nuôi nhau. Nhưng ở đâu có quyền lực, ở đó cũng có kháng cự.",
   ],
+  nussbaum: [
+    "Muốn biết xã hội có công bằng không, hãy hỏi: từng người thật sự làm được gì, và trở thành người thế nào?",
+    "Cảm xúc không mù. Nó chứa phán đoán về điều gì quan trọng với đời ta.",
+    "Công lý phải tính tới cả người khuyết tật, người ở nước khác và loài vật, những ai không có sức mặc cả.",
+  ],
 };
 
 export const eraCore = {
   "hy-lap": {
     ask: "Thế giới làm từ gì, điều gì đứng vững khi mọi thứ đổi thay, và ta nên sống thế nào?",
-    path: "Người đi đầu tìm một chất làm nền cho vạn vật. Heraclitus và Parmenides đẩy câu hỏi sâu hơn: thay đổi có thật không? Socrates đưa triết học từ bầu trời về đời người. Plato và Aristotle gom tất cả lại, và trả lời theo hai hướng mà người đời sau còn đi tiếp.",
     left: "Một thói quen: nêu câu trả lời cùng với lý lẽ, rồi để người khác cãi lại. Cả logic, đạo đức học, siêu hình học và triết học chính trị đều bắt đầu ở đây.",
   },
   "la-ma": {
     ask: "Làm sao sống bình an khi thế giới bên ngoài không nằm trong tay ta?",
-    path: "Các thành bang mất dần quyền tự quyết, và triết học trở thành cách chữa lành đời sống. Phái Epicurus bớt ham muốn. Phái Khắc kỷ sửa phán đoán. Phái Hoài nghi thôi khẳng định. Plotinus quay vào trong để đi lên nguồn của mọi sự.",
     left: "Ý rằng triết học là một lối sống cần tập luyện, ý về một cộng đồng chung của mọi người có lý trí, và con đường đưa Plato vào các tôn giáo lớn.",
   },
   "trung-co": {
     ask: "Đức tin và lý trí có đi cùng nhau được không?",
-    path: "Augustine tìm sự chắc chắn ở bên trong. Ibn Sina và Ibn Rushd phát triển Aristotle trong thế giới Hồi giáo. Anselm thử xem lý lẽ thuần tuý đi được bao xa. Aquinas ghép đức tin và lý trí thành một toà nhà. Ockham cạo bớt toà nhà ấy, và tách dần hai bên ra.",
     left: "Trường đại học và lối tranh luận chặt chẽ, phân biệt giữa bản chất và tồn tại, ý về luật tự nhiên. Thời này cũng cho thấy triết học phương Tây lớn lên nhờ cả người Hồi giáo và người Do Thái.",
   },
   "phuc-hung": {
     ask: "Con người là gì, và ở đâu trong vạn vật?",
-    path: "Sách cổ, máy in và những chuyến đi xa làm lung lay các câu trả lời cũ. Pico thấy con người tự nặn lấy mình. Erasmus quay về bản gốc. Machiavelli nhìn quyền lực như nó vốn thế. Copernicus dời trái đất. Montaigne quay vào chính mình và hỏi: tôi biết gì?",
     left: "Con người và cái nhìn của con người trở thành đề tài. Cùng lúc ấy, không ai còn chắc nên tin vào đâu. Thế kỷ sau phải đi tìm một nền móng mới.",
   },
   "the-ky-17": {
     ask: "Ta có thể biết chắc điều gì, và dựa vào đâu: lý trí hay kinh nghiệm?",
-    path: "Descartes, Spinoza và Leibniz đi từ lý trí, như người chứng minh hình học. Bacon và Locke đi từ kinh nghiệm. Hobbes dùng lý lẽ chặt như hình học để hỏi về quyền lực. Ông và Locke cùng cho rằng nhà nước do con người giao ước mà lập ra.",
     left: "Câu hỏi “làm sao tôi biết?” đứng lên hàng đầu. Triết học còn nhận thêm hai món khó: tâm trí liên hệ với thân thể ra sao, và quyền cai trị chính đáng nhờ đâu.",
   },
   "khai-sang": {
     ask: "Lý trí và tự do của con người đi được tới đâu?",
-    path: "Voltaire đem lý trí chống cuồng tín. Hume cho thấy lý trí yếu hơn ta tưởng. Rousseau hỏi cái giá của văn minh. Kant vạch giới hạn cho lý trí để giữ cả khoa học lẫn tự do. Wollstonecraft đòi lời hứa bình đẳng phải gồm cả phụ nữ.",
     left: "Nhân quyền, khoan dung, chủ quyền của nhân dân và ý tự chủ. Cả những lời hứa ấy lẫn những người bị bỏ ra ngoài chúng đều còn là việc của chúng ta.",
   },
   "the-ky-19": {
     ask: "Lịch sử, xã hội và mỗi cá nhân đang đi về đâu?",
-    path: "Hegel thấy lịch sử là con đường của tự do. Schopenhauer thấy một ý chí mù loà. Mill bảo vệ cá nhân trước đám đông, Marx nhìn vào nhà máy, Kierkegaard nhìn vào người đang phải chọn. Nietzsche hỏi ta sẽ sống bằng gì khi các giá trị cũ mất nền.",
     left: "Lý trí không còn được coi là đứng ngoài thời gian. Từ đây phải tính tới lịch sử, kinh tế, ham muốn và vô thức khi muốn hiểu con người nghĩ gì.",
   },
   "the-ky-20": {
     ask: "Ý nghĩa đến từ đâu: trải nghiệm, ngôn ngữ, lựa chọn hay quyền lực?",
-    path: "Một nhánh phân tích ngôn ngữ và logic, với Russell và Wittgenstein. Một nhánh mô tả trải nghiệm và hiện hữu, từ Husserl tới Heidegger, Sartre và Beauvoir. Sau hai cuộc thế chiến, Arendt, Rawls và Foucault hỏi lại về điều ác, công lý và quyền lực.",
     left: "Không còn một hệ thống chung cho mọi người. Thay vào đó là những công cụ: phân tích lời nói, mô tả trải nghiệm, lần lại lịch sử của điều tưởng là hiển nhiên, và hỏi ai bị bỏ quên.",
   },
 };
