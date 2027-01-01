@@ -210,7 +210,7 @@ const people = [
 ];
 
 export const era = {
-  id: "phuc-hung", art: "print", scene: "florence", night: true, title: "Phục hưng",
+  id: "phuc-hung", fresh: true, art: "print", scene: "florence", night: true, title: "Phục hưng",
   lede: "Con người là gì, khi tự nhìn lại chính mình? Sách cổ sống lại, máy in chạy suốt ngày, bản đồ phải vẽ lại, và châu Âu vỡ làm đôi vì đức tin.",
   people, min: 1440, max: 1605,
   events: [

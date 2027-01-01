@@ -230,7 +230,7 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 /* Tàu chạy theo năm */
 .fresh .scrub { padding-top: 62px; } .fresh .scrub input { position: absolute; top: 0; right: 0; height: 84px; z-index: 2; opacity: 0; } .fresh .scrub input:focus-visible ~ .rail { outline: 3px solid var(--white); outline-offset: 6px; }
 .rail { position: absolute; top: 66px; left: 0; right: 0; height: 12px; } .rail::before { content: ""; position: absolute; left: var(--n); right: 0; top: 0; height: 12px; border-top: 4px solid var(--accent); background: repeating-linear-gradient(90deg, var(--line) 0 8px, #0000 8px 22px) 0 2px / auto 5px no-repeat; }
-.train { position: absolute; bottom: 9px; width: 132px; margin-left: -13px; overflow: visible; } .train path[fill="#1b1b1e"] { fill: #0f0f11; stroke: var(--line); stroke-width: 1; }
+.rider { position: absolute; bottom: 9px; width: 132px; margin-left: -13px; overflow: visible; } .rider path[fill="#1b1b1e"] { fill: #0f0f11; stroke: var(--line); stroke-width: 1; }
 .steam circle { fill: #f7f4ea; animation: steam 2.4s linear infinite; transform-origin: 24px 10px; } .steam circle:nth-child(2) { animation-delay: -.8s; } .steam circle:nth-child(3) { animation-delay: -1.6s; } @keyframes steam { from { opacity: .7; transform: none; } to { opacity: 0; transform: translate(42px, -30px) scale(2.8); } }
 .fresh .rows { margin-top: 22px; } .fresh #dong-thoi-gian { overflow: clip; }
 /* Năm sức đẩy: chữ đặt trên cảnh */

@@ -257,7 +257,7 @@ const people = [
 ];
 
 export const era = {
-  id: "trung-co", art: "gothic", scene: "gothic", night: true, title: "Trung cổ",
+  id: "trung-co", fresh: true, art: "gothic", scene: "gothic", night: true, title: "Trung cổ",
   lede: "Đức tin và lý trí có đi cùng nhau được không? Trong một nghìn năm, những người theo đạo Kitô, đạo Hồi và đạo Do Thái cùng đọc Plato và Aristotle để trả lời.",
   people, min: 340, max: 1360,
   events: [

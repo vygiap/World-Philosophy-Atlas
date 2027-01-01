@@ -252,7 +252,7 @@ const people = [
 ];
 
 export const era = {
-  id: "la-ma", art: "roman", scene: "rome", title: "Hy Lạp hoá và La Mã",
+  id: "la-ma", fresh: true, art: "roman", scene: "rome", title: "Hy Lạp hoá và La Mã",
   lede: "Làm sao sống bình an giữa thời loạn? Từ một khu vườn ở Athens tới lều trại của hoàng đế La Mã, sáu con người này biến triết học thành nghệ thuật sống.",
   people, max: 275, min: -345,
   events: [

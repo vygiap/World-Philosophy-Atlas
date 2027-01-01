@@ -312,7 +312,7 @@ export const era = {
       { id: "n6", who: "nietzsche", label: "Ra biển khơi không bờ bến", text: "Ta đã đốt cây cầu sau lưng. Chân trời mở, đáng sợ và vui. Bây giờ phải tự vẽ lấy bản đồ." },
     ],
   },
-  turns: { h: "Ba bước ngoặt", items: [
+  turns: { as: "duo", h: "Ba bước ngoặt", items: [
     [["hegel", "marx"], "Từ ý tưởng tới nhà máy", "Hegel làm cho triết học biết kể chuyện lịch sử. Marx giữ câu chuyện, nhưng đổi nhân vật chính: từ tinh thần sang người lao động."],
     [["schopenhauer", "nietzsche"], "Từ lý trí tới sức sống", "Dưới ý thức có một sức đẩy không biết nghĩ. Một người muốn dập nó đi, người học trò lại muốn nói vâng với nó."],
     [["kierkegaard", "mill"], "Từ đám đông tới một người", "Một người Đan Mạch sùng đạo và một người Anh không theo đạo cùng sợ một điều: con người biến mất trong số đông."],
