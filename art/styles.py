@@ -40,5 +40,30 @@ def glass(k,seed):
     ld=nd.gaussian_filter(lead.astype(float),.9)[...,None];glow=nd.gaussian_filter(out*(1-ld),(9,9,0))*.22
     save(out*(1-ld)+np.array([22,20,24.])*ld+glow,k)
 
+def lum(im): return (im@np.array([.3,.59,.11]))/255
+def hatch(tone,ang,step,amp=1.0,wob=None):
+    """Nét gạch: tối thì nét dày. tone 0 (đen) tới 1 (trắng)."""
+    c,s=np.cos(ang),np.sin(ang);u=(xx*c+yy*s)+(wob if wob is not None else 0);ph=np.abs((u/step)%1-.5)*2;th=np.clip((1-tone)*amp,0,1)
+    return np.clip((th-ph)*step*.55+.5,0,1)*(th>.06)
+def frame(out,paper,ink,w=6):
+    for r,t in((338,w),(326,1.6)): out=out*(1-np.clip(t/2+.5-np.abs(rr-r),0,1))[...,None]+ink*np.clip(t/2+.5-np.abs(rr-r),0,1)[...,None]
+    return np.where((rr>341)[...,None],paper,out)
+def engrave(k,seed):
+    """Khắc đồng và khắc gỗ thời Phục hưng: nét gạch nâu, tô màu nhẹ."""
+    im,a,head,body=load(k);paper=np.array([240,226,196.])*(1+.02*smooth(seed,1.2)+.02*smooth(seed+1,40))[...,None];ink=np.array([52,32,22.])
+    L=lum(im);ball=1.06-.34*np.clip((xx-330)/330,0,1)-.10*np.clip((yy-400)/320,0,1);tone=np.where(body,np.clip(L*ball,0,1),1.0)
+    wob=10*np.sin((xx-360)/120)*np.sin(yy/90);wf=-((xx-360)/46)**2*3
+    h1=hatch(tone**.9,np.pi/2-.10,5.4,1.05,np.where(head,wf,wob));h2=hatch(np.clip(tone+.22,0,1),.62,5.6,.95,wob);h3=hatch(np.clip(tone+.42,0,1),-.62,5.6,.9)
+    line=np.maximum(np.maximum(h1,h2),h3)*body
+    g=nd.gaussian_filter(im,(1.1,1.1,0));e=np.sqrt(sum(nd.sobel(g[...,c],0)**2+nd.sobel(g[...,c],1)**2 for c in range(3)));ed=np.clip((e-90)/170,0,1)*body
+    sk=nd.binary_dilation(edge(body),iterations=2)|(nd.binary_dilation(edge(head),iterations=1));ed=np.maximum(ed,nd.gaussian_filter(sk.astype(float),.7)*1.2)
+    # nền: trời gạch ngang thưa dần, hai cột và cung tròn phối cảnh
+    bt=np.clip(.52+.5*np.abs(yy-200)/420+.05*smooth(seed+3,30),0,1);bg=hatch(bt,np.pi/2,7,.95,4*np.sin(xx/60));arch=np.zeros((W,W))
+    for R_ in(292,276,262): arch=np.maximum(arch,np.clip(1.4-np.abs(np.hypot(xx-360,np.minimum(yy-330,0))-R_),0,1)*(np.abs(xx-360)<=R_+2))
+    bg=np.where(np.hypot(xx-360,np.minimum(yy-330,0))>277,hatch(np.full((W,W),.55),.8,6),bg);bg=np.maximum(bg,arch)*~body
+    ln=np.clip(np.maximum(np.maximum(line,ed),bg),0,1)*(1-.16*np.clip(smooth(seed+5,1.0),0,2))
+    wash=np.where(body[...,None],im,np.array([168,192,176.]));m=.62 if k else .6;col=paper*(1-m*body[...,None]-.28*(~body)[...,None])+np.clip(wash*1.06+18,0,255)*(m*body[...,None]+.28*(~body)[...,None])
+    save(frame(col*(1-ln[...,None])+ink*ln[...,None],np.array([240,226,196.]),ink),k)
+
 if __name__=='__main__':
     for n,k in enumerate(sys.argv[2:]): globals()[sys.argv[1]](k,11+n*3)

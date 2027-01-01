@@ -63,6 +63,41 @@ const weights = [
   ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
 ];
 export const demos = {
+  prince: sorter({
+    h: "Bạn sẽ là quân vương kiểu nào?", p: "Bạn vừa nắm quyền ở một thành phố nhỏ. Thử chọn, rồi xem Machiavelli nghĩ gì.",
+    bins: ["Làm cho dân yêu", "Chấp nhận bị sợ"],
+    items: [["Kho lương đầy, bạn tính phát quà thật hậu", 1, "Hào phóng mãi thì hết tiền, rồi phải tăng thuế và bị ghét. Thà chịu tiếng keo kiệt từ đầu."], ["Một viên tướng cướp bóc dân lành", 1, "Trừng phạt vài người cho đúng thì nhân từ hơn là để cả vùng rối loạn vì mềm lòng."], ["Bạn có cơ hội lấy đất của dân để trả nợ", 0, "Đừng bao giờ. Bị sợ thì được, bị ghét thì không. Mà đụng tới tài sản của dân là bị ghét."], ["Kẻ thù bao vây, bạn có hai lựa chọn: xây thành cao hoặc lo cho dân ấm no", 0, "Pháo đài tốt nhất là không bị dân ghét. Thành cao không cứu được người mà dân đã bỏ."]],
+    end: "Ông viết: được vừa yêu vừa sợ là tốt nhất, nhưng khó có cả hai. Nếu phải chọn thì bị sợ an toàn hơn, miễn là đừng bị ghét.",
+  }),
+  custom: sorter({
+    h: "Tự nhiên hay phong tục?", p: "Montaigne ngờ rằng nhiều điều ta gọi là “tự nhiên” chỉ là thói quen của nơi mình sinh ra. Bạn thử phân loại.",
+    bins: ["Bản tính con người", "Phong tục"],
+    items: [["Mặc màu đen khi có tang", 1, "Nhiều nơi ở châu Á mặc màu trắng. Người La Mã cổ thì mặc màu sẫm. Nỗi buồn là chung, màu sắc thì không."], ["Ghê tởm khi nghĩ tới món ăn của một dân tộc khác", 1, "Trẻ em học cách thấy ghê từ người lớn quanh mình. Cảm giác rất thật, nhưng nguồn gốc là phong tục."], ["Khổ sở khi thấy người khác bị hành hạ", 0, "Montaigne nghiêng về bản tính, và lấy lòng ghét tàn ác làm chỗ đứng chắc nhất của mình. Nhưng chính ông cũng kể rằng người ta có thể quen với nó."], ["Nghĩ rằng đàn bà kém hơn đàn ông", 1, "Ông viết rằng nam và nữ đúc cùng một khuôn. Trừ giáo dục và thói quen thì khác biệt không lớn."]],
+    end: "Ông không bảo phải bỏ hết phong tục. Ông chỉ muốn ta biết cái nào là cái nào.",
+  }),
+  retro: {
+    html: `<div><h2>Vì sao Hoả tinh đi lùi?</h2><p>Kéo thanh trượt để thời gian trôi. Đường kẻ nối mắt ta với Hoả tinh và chiếu lên nền sao. Khi trái đất vượt qua ở vòng trong, hình chiếu đổi chiều.</p><input type="range" min="0" max="300" value="60" aria-label="Thời gian"><div class="ends"><span>Trước</span><span>Sau</span></div><p class="verdict" aria-live="polite"></p><p class="about"></p></div>
+      <svg viewBox="0 0 600 460" role="img" aria-label="Sơ đồ mặt trời, trái đất và Hoả tinh"><path d="M560 20V440" stroke="var(--soft)" stroke-width="26"/><g fill="var(--slip)">${Array.from({ length: 14 }, (_, i) => `<circle cx="${553 + (i * 7) % 16}" cy="${34 + i * 30}" r="2.5"/>`).join("")}</g>
+      <circle cx="170" cy="230" r="110" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="170" cy="230" r="172" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="170" cy="230" r="26" fill="var(--fig)"/><text x="170" y="282" text-anchor="middle" fill="var(--slip)">Mặt trời</text>
+      <path class="trail" fill="none" stroke="var(--fig)" stroke-width="3"/><path class="ray" stroke="var(--slip)" stroke-width="2" stroke-dasharray="6 6"/><circle class="e" r="13" fill="#7fb4d8"/><circle class="m" r="10" fill="#e0603a"/><circle class="p" cx="560" r="9" fill="#e0603a" stroke="var(--slip)" stroke-width="3"/></svg>`,
+    run(el) {
+      const input = el.querySelector("input"), q = (s) => el.querySelector(s);
+      const at = (d) => {
+        const a = (d - 150) / 365.25 * 2 * Math.PI, b = (d - 150) / 687 * 2 * Math.PI;
+        const ex = 170 + 110 * Math.cos(a), ey = 230 - 110 * Math.sin(a), mx = 170 + 172 * Math.cos(b), my = 230 - 172 * Math.sin(b);
+        return { ex, ey, mx, my, py: 230 + (Math.atan2(my - ey, mx - ex)) * 190 };
+      };
+      const show = () => {
+        const d = +input.value, c = at(d), v = at(d + 1).py - c.py, back = v > 0.15, still = Math.abs(v) <= 0.15;
+        for (const [k, x, y] of [[".e", c.ex, c.ey], [".m", c.mx, c.my]]) { q(k).setAttribute("cx", x); q(k).setAttribute("cy", y); }
+        q(".p").setAttribute("cy", Math.max(24, Math.min(436, c.py)));
+        q(".ray").setAttribute("d", `M${c.ex} ${c.ey}L${c.mx} ${c.my}L560 ${Math.max(24, Math.min(436, c.py))}`);
+        q(".verdict").textContent = still ? "Hoả tinh như dừng lại" : back ? "Hoả tinh đi lùi" : "Hoả tinh đi tới";
+        q(".about").textContent = back ? "Hoả tinh vẫn đi đều một chiều. Chính chúng ta đang vượt qua nó." : still ? "Hướng nhìn của ta vừa đổi chiều." : "Trên nền sao, nó tiến dần về một phía.";
+      };
+      input.addEventListener("input", show); show();
+    },
+  },
   flying: {
     html: `<div><h2>Thử làm người bay</h2><p>Hãy tưởng tượng bạn lơ lửng trong khoảng không. Tắt dần từng giác quan, rồi xem còn lại gì.</p><div class="ask">${senses.map(([t], i) => `<button data-i="${i}" aria-pressed="false">${t}</button>`).join("")}</div><p class="about" style="min-height:6rem" aria-live="polite">Bạn đang thấy, đang nghe, đang cảm nhận thân thể mình.</p></div>
       <div class="fly"><svg viewBox="0 0 500 380" aria-hidden="true"><defs><radialGradient id="fg"><stop offset="0" stop-color="var(--fig)"/><stop offset="1" stop-color="var(--fig)" stop-opacity="0"/></radialGradient></defs><circle cx="250" cy="180" r="170" fill="url(#fg)" opacity=".35"/>

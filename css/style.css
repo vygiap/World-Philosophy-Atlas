@@ -10,6 +10,10 @@
 /* Trung cổ: giấy da, xanh lưu ly và vàng lá */
 [data-art=gothic] { --base: #f2e7cd; --accent: #ecbf48; --black: #16122c; --dark: #14245c; --white: #fdf6e2; --line: #4a5ca8; }
 [data-art=gothic] .clay { --wine: #a8201f; --soft: #ddcda6; } [data-art=gothic] .glaze { --wine: #a8201f; --soft: #2a3f8c; }
+/* Phục hưng: giấy in, mực nâu và xanh ô liu Florence */
+[data-art=print] { --base: #f0e2c4; --accent: #f0a860; --black: #2b1b12; --dark: #1f4035; --white: #fbf3e0; --line: #6a8a74;
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 4L20 12L12 20L4 12ZM0 8L4 12L0 16M24 8L20 12L24 16' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3C/svg%3E"); }
+[data-art=print] .clay { --wine: #9a3a1e; --soft: #dac79e; } [data-art=print] .glaze { --wine: #9a3a1e; --soft: #356153; }
 /* Thời kỳ có cảnh mở đầu tối: chữ sáng */
 .vista.night .in { color: var(--white); z-index: 1; } .vista.night::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 8 18 / .82) 0 18%, rgb(8 8 18 / .5) 42%, transparent 68%); }
 * { box-sizing: border-box; min-width: 0; }
@@ -122,7 +126,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Tám thời kỳ */
 .eras { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--fg); }
 .eras li { padding: 1.1rem 1rem 1.4rem 0; border-bottom: 3px solid var(--fg); }
-.eras b { display: block; font: 700 1.35rem/1.2 Alegreya, serif; } .onward { margin: 2rem 0 0; } .eras em { font-style: normal; display: block; margin-top: .35rem; font-size: 1rem; }
+.eras b { display: block; font: 700 1.35rem/1.2 Alegreya, serif; } [hidden] { display: none !important; } .onward { margin: 2rem 0 0; } .eras em { font-style: normal; display: block; margin-top: .35rem; font-size: 1rem; }
 
 /* Trang triết gia */
 .who { position: relative; background: var(--bg); color: var(--fg); min-height: clamp(520px, 84vh, 900px); display: grid; align-items: center; overflow: hidden; }
@@ -176,7 +180,7 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 .sky > div { overflow: hidden; width: 100%; } .sky img { display: block; width: 100%; height: auto; }
 .beam { transform-origin: 300px 80px; } .beam, .pan, .w { transition: transform .7s, opacity .4s; }
 .sorter button:disabled { cursor: default; } .sorter button:disabled:not([aria-pressed]) { opacity: .5; } .sorter .about { min-height: 5.4rem; }
-.fly { display: grid; gap: 1rem; } .fly svg { max-height: 420px; } .fly g { transition: opacity .8s; }
+.ray { fill: none; } .fly { display: grid; gap: 1rem; } .fly svg { max-height: 420px; } .fly g { transition: opacity .8s; }
 .steps { padding-left: 1.3em; } .steps li { margin-bottom: .6rem; }
 .demo input[type=range] { width: 100%; height: 44px; accent-color: var(--accent); cursor: grab; }
 .ends { display: flex; justify-content: space-between; gap: 1rem; }

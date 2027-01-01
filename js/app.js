@@ -2,6 +2,7 @@ import { eras } from "./data/eras.js";
 import { era as greek } from "./data/greek-era.js";
 import { era as roman } from "./data/roman.js";
 import { era as medieval } from "./data/medieval.js";
+import { era as renaissance } from "./data/renaissance.js";
 import { figure, portrait, mark } from "./art.js";
 import { scene } from "./scenes.js";
 import { demos } from "./demos.js";
@@ -9,7 +10,7 @@ import { demos } from "./demos.js";
 const main = document.querySelector("main");
 const $ = (s, el = main) => el.querySelector(s);
 const $$ = (s, el = main) => [...el.querySelectorAll(s)];
-const ready = [greek, roman, medieval];
+const ready = [greek, roman, medieval, renaissance];
 const eraBy = Object.fromEntries(ready.map((e) => [e.id, e]));
 const by = Object.fromEntries(ready.flatMap((e) => e.people.map((p) => [p.id, { ...p, era: e }])));
 const allLinks = ready.flatMap((e) => e.links);
@@ -150,7 +151,7 @@ function network() {
     };
     svg.innerHTML = `<defs><marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10L2.5 5Z" fill="var(--fig)"/></marker></defs>` +
       links.map((l) => `<path class="e ${l.kind} ${touch(l) ? "" : "dim"}" d="${path(l)}" marker-end="url(#tip)"/>`).join("") +
-      people.map((p) => { const [x, y] = at(p.id); return `<g role="button" tabindex="0" data-id="${p.id}" aria-label="${p.name}" aria-pressed="${p.id === sel}" class="${p.id === sel ? "sel" : ""} ${near.has(p.id) ? "" : "dim"} ${p.era === era ? "" : "guest"}"><circle class="ring" cx="${x}" cy="${y}" r="${r}"/>${mark(p.id, p.era.art, x, y, r)}<text x="${x}" y="${y + r + 20}">${p.name}</text></g>`; }).join("");
+      people.map((p) => { const [x, y] = at(p.id); return `<g role="button" tabindex="0" data-id="${p.id}" aria-label="${p.name}" aria-pressed="${p.id === sel}" class="${p.id === sel ? "sel" : ""} ${near.has(p.id) ? "" : "dim"} ${p.era === era ? "" : "guest"}"><circle class="ring" cx="${x}" cy="${y}" r="${r}"/>${mark(p.id, p.era.art, x, y, r)}<text x="${x}" y="${y + r + 20}">${p.short ?? p.name}</text></g>`; }).join("");
     const mine = links.filter(touch);
     notes.innerHTML = `<h3>${by[sel].name}</h3>` + (mine.length
       ? `<ul>${mine.map((l) => `<li><b>${by[l.from].name} → ${by[l.to].name}:</b> ${md(l.note)}</li>`).join("")}</ul>`
@@ -176,7 +177,7 @@ function personPage(p) {
   main.innerHTML = `
   <section class="glaze who">${scene(p.id, true)}<div class="in">
     <div class="intro"><a class="back" href="#${era.id}">${era.title}</a>
-      <h1 tabindex="-1">${p.name}</h1><p class="gr" lang="${p.lang}">${p.native}</p>
+      <h1 tabindex="-1">${p.name}</h1>${p.native === p.name ? "" : `<p class="gr" lang="${p.lang}">${p.native}</p>`}
       <p class="lede">${md(p.lead)}</p>
       <dl class="facts"><dt>Thời gian</dt><dd>${p.dates}</dd><dt>Nơi sống</dt><dd>${p.place}</dd><dt>Trường phái</dt><dd>${p.school}</dd></dl>
       <div class="jump">${[["boi-canh", "Bối cảnh"], ["tu-tuong", "Tư tưởng"], ["thay-doi", "Điều đã thay đổi"], ["thu-nghi", "Thử nghĩ"]].map(([id, t]) => `<button data-to="${id}">${t}</button>`).join("")}</div></div>

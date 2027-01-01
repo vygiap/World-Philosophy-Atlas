@@ -24,6 +24,12 @@ const alt = {
   ibnrushd: "Rừng cột đá cẩm thạch và vòm sọc đỏ trắng trong đại thánh đường Córdoba",
   aquinas: "Bàn viết của tu sĩ với năm ngọn nến, sách chép tay, bút lông ngỗng, trước cửa kính màu",
   ockham: "Căn phòng tu viện trống trơn, chỉ có một chiếc ghế đẩu, một cuốn sách và vệt nắng",
+  florence: "Quảng trường lát gạch ô vuông theo phối cảnh, cuối tầm mắt là nhà thờ mái vòm đỏ kiểu Florence",
+  pico: "Chiếc thang gỗ dựng trên đồi cỏ, vươn lên tận mây, dưới chân có một người đứng nhìn",
+  erasmus: "Xưởng in thế kỷ 16 với máy in gỗ và những tờ giấy mới in phơi trên dây",
+  machiavelli: "Dòng sông dữ cuốn theo gỗ trôi dưới trời giông, bên bờ là con đê đá và thành phố",
+  copernicus: "Mô hình hành tinh bằng đồng với mặt trời sáng ở giữa, trước cửa vòm nhìn ra trời sao",
+  montaigne: "Thư viện hình tròn trong tháp với kệ sách cong, bàn viết và vệt nắng từ cửa sổ",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 
