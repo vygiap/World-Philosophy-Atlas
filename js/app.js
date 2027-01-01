@@ -44,7 +44,7 @@ function openDoors() {
   });
 }
 function homePage() {
-  main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết học</h1><p class="lede">Hơn hai nghìn năm trăm năm, tám thời kỳ, ${Object.keys(by).length} người và những câu hỏi họ để lại. Chọn một cánh cửa để bước vào.</p></div>${doors("hy-lap")}</section>`;
+  main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết Học&nbsp;- Phương Tây</h1><p class="lede">Hơn hai nghìn năm trăm năm, tám thời kỳ, ${Object.keys(by).length} người và những câu hỏi họ để lại. Chọn một cánh cửa để bước vào.</p></div>${doors("hy-lap")}</section>`;
   openDoors();
 }
 
@@ -314,7 +314,7 @@ function route() {
   document.body.dataset.art = home ? "home" : (p ? p.era : era).art;
   document.body.classList.toggle("fresh", !home);
   if (changed) { netWatch?.disconnect(); dropStory?.(); dropStory = null; view = want; home ? homePage() : p ? personPage(p) : eraPage(); live(main); }
-  document.title = home ? "Atlas Triết học" : `${p ? p.name : era.title} · Atlas Triết học`;
+  document.title = home ? "Atlas Triết Học - Phương Tây" : `${p ? p.name : era.title} · Atlas Triết Học - Phương Tây`;
   if (part) document.getElementById(id).scrollIntoView();
   else if (changed || eraBy[id]) scrollTo({ top: 0, behavior: changed ? "instant" : "smooth" });
   if (changed && !first && (p || home)) $("h1").focus({ preventScroll: true });

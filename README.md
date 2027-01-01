@@ -1,6 +1,6 @@
 # World-Philosophy-Atlas
 
-Atlas Triết học: website tương tác bằng tiếng Việt về lịch sử triết học phương Tây, theo trục thời gian.
+Atlas Triết Học - Phương Tây: website tương tác bằng tiếng Việt về lịch sử triết học phương Tây, theo trục thời gian.
 Có tám thời kỳ, từ Hy Lạp cổ đại tới nay. Mỗi thời kỳ lấy phong cách từ mỹ thuật của chính nó.
 
 ## Chạy thử

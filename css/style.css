@@ -187,7 +187,7 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 
 /* Tám cánh cửa */
 [data-art=home] { --black: #17110e; --dark: #17110e; } [data-art=home] .inner { display: none; }
-.home { background: #17110e; } .intro-home { padding: clamp(1.4rem, 3vw, 2.4rem) max(5vw, 16px) clamp(1.2rem, 2vw, 1.8rem); display: grid; grid-template-columns: auto minmax(0, 44ch); gap: .6rem clamp(1.5rem, 5vw, 5rem); align-items: end; } .intro-home p { margin: 0; } .intro-home h1:focus { outline: none; }
+.home { background: #17110e; } .intro-home { padding: clamp(1.4rem, 3vw, 2.4rem) max(5vw, 16px) clamp(1.2rem, 2vw, 1.8rem); display: grid; grid-template-columns: auto minmax(0, 44ch); gap: .6rem clamp(1.5rem, 5vw, 5rem); align-items: end; } .intro-home p { margin: 0; } .intro-home h1:focus { outline: none; } @media (min-width: 861px) { .intro-home h1 { white-space: nowrap; font-size: clamp(2.4rem, 4.2vw, 4.5rem); } } @media (max-width: 1180px) { .intro-home { grid-template-columns: minmax(0, 1fr); } }
 .gates { display: flex; gap: 3px; height: clamp(440px, calc(100vh - 230px), 900px); background: #000; }
 .gate { position: relative; flex: 1; overflow: hidden; color: #fdf3e2; text-decoration: none; transition: flex .7s cubic-bezier(.2, .7, .2, 1); background: #2a211c; }
 .gate.on { flex: 6; } .gate:focus-visible { outline: 4px solid #ffcf33; outline-offset: -4px; }
@@ -268,7 +268,7 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
-  .top nav { font-size: .95rem; } .brand { font-size: 1.1rem; }
+  .top nav { font-size: .95rem; } .brand { font-size: 1.1rem; } .brand span { display: none; }
   .now { grid-template-columns: minmax(0, 1fr); min-height: 15rem; align-content: start; }
   .scrub { --n: 92px; } .row { font-size: .98rem; }
 }
