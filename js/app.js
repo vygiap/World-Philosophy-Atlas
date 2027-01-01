@@ -160,7 +160,7 @@ function carriage() {
 /* Một tư tưởng kể bằng cảnh: máy quay đi theo đoạn đang đọc */
 const storyBand = (p) => {
   const s = stories[p.id], d = p.depth.ideas[s.idea];
-  return `<section class="story" id="tu-tuong"><div class="stage"><div class="cam live" data-live="${s.img}">${scene(s.img)}</div></div>
+  return `<section class="story" id="tu-tuong"><div class="stage"><div class="cam live" data-live="${s.img}">${scene(s.img).replace('loading="lazy"', 'fetchpriority="low"')}</div></div>
     <div class="beats"><div><article><h2>${d.h}</h2><p>${md(d.p)}</p></article></div>${d.steps.map((t, i) => `<div><article><h3>${s.caps[i]}</h3><p>${md(t)}</p></article></div>`).join("")}</div></section>
   <section class="band glaze verdicts"><div class="in two"><div><h3>Vì sao quan trọng</h3><p class="lede">${md(d.why)}</p></div><div><h3>Chỗ còn tranh cãi</h3><p class="lede">${md(d.doubt)}</p></div></div></section>`;
 };
