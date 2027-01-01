@@ -60,9 +60,9 @@ const people = [
         h: "Châu Âu mệt mỏi sau Napoleon",
         p: [
           "Ông lớn lên khi các đạo quân đi qua đi lại khắp châu Âu. Cha ông là nhà buôn giàu, đưa con trai đi du lịch hai năm, từ cung điện tới cảng Toulon, nơi cậu bé mười sáu tuổi thấy sáu nghìn tù khổ sai bị xích. Năm sau, cha ông rơi từ kho hàng xuống kênh và chết, có lẽ là tự tử.",
-          "Mẹ ông, Johanna, là nhà văn nổi tiếng ở Weimar, quen Goethe. Hai mẹ con cãi nhau và không gặp lại nữa. Năm 1813 ông bắt đầu đọc *Upanishad* qua một bản Latin dịch từ tiếng Ba Tư. Ông là một trong những triết gia châu Âu đầu tiên coi tư tưởng Ấn Độ ngang hàng với tư tưởng của mình.",
+          "Mẹ ông, Johanna, là nhà văn nổi tiếng ở Weimar, quen Goethe. Hai mẹ con cãi nhau và không gặp lại nữa. Năm 1814 ông bắt đầu đọc *Upanishad* qua một bản Latin dịch từ tiếng Ba Tư. Ông là một trong những triết gia châu Âu đầu tiên coi tư tưởng Ấn Độ ngang hàng với tư tưởng của mình.",
         ],
-        ev: [[1804, "Trong chuyến đi khắp châu Âu, ông thấy tù khổ sai ở Toulon."], [1805, "Cha ông mất ở Hamburg."], [1813, "Ông viết luận án về nguyên lý lý do đầy đủ, rồi biết tới *Upanishad*."], [1818, "*Thế giới như là ý chí và biểu tượng* được in khi ông ba mươi tuổi. Hầu như không ai mua."], [1820, "Ông mở lớp ở Berlin cùng giờ với Hegel và thất bại."], [1848, "Cách mạng nổ ra ở Frankfurt. Ông sợ hãi và đứng về phía quân triều đình."], [1853, "Một bài báo ở Anh khen ngợi ông. Tuổi già của ông bỗng có danh tiếng."]],
+        ev: [[1804, "Trong chuyến đi khắp châu Âu, ông thấy tù khổ sai ở Toulon."], [1805, "Cha ông mất ở Hamburg."], [1813, "Ông viết luận án về nguyên lý lý do đầy đủ. Năm sau ông đọc *Upanishad*."], [1818, "*Thế giới như là ý chí và biểu tượng* được in khi ông ba mươi tuổi. Hầu như không ai mua."], [1820, "Ông mở lớp ở Berlin cùng giờ với Hegel và thất bại."], [1848, "Cách mạng nổ ra ở Frankfurt. Ông sợ hãi và đứng về phía quân triều đình."], [1853, "Một bài báo ở Anh khen ngợi ông. Tuổi già của ông bỗng có danh tiếng."]],
         so: "Hegel thấy lịch sử đi lên. Schopenhauer nhìn cùng lịch sử ấy và thấy một vở kịch cứ diễn đi diễn lại. Ông cần một triết học giải thích được vì sao có nhiều khổ đau tới thế.",
       },
       ideas: [
@@ -196,7 +196,7 @@ const people = [
           "Khoảng năm 1840, máy hơi nước, đường sắt và nhà máy làm Anh giàu hơn bất kỳ nước nào từng có. Cùng lúc ấy, ở Manchester, trẻ em sáu tuổi làm việc mười hai giờ, và tuổi thọ của thợ ở vài khu chỉ chừng hai mươi. Friedrich Engels, con một chủ nhà máy, đi qua các khu phố ấy và ghi lại.",
           "Marx học luật rồi học triết, làm luận án về Democritus và Epicurus. Vì quan điểm chính trị, ông không thể dạy đại học, bèn làm báo. Báo bị đóng cửa. Ở Paris năm 1844 ông gặp Engels, tình bạn kéo dài cả đời. Ở London, nhà ông nghèo tới mức ba đứa con chết khi còn nhỏ. Engels gửi tiền đều đặn từ chính nhà máy của gia đình mình.",
         ],
-        ev: [[1844, "Thợ dệt Silesia nổi dậy. Ông viết bản thảo về lao động bị tha hoá ở Paris."], [1848, "*Tuyên ngôn Cộng sản* ra đời vài tuần trước khi cách mạng nổ ra khắp châu Âu."], [1849, "Ông bị trục xuất và sang London, ở đó tới cuối đời."], [1864, "Ông giúp lập Hội Lao động Quốc tế."], [1867, "Quyển đầu của *Tư bản* được in."], [1871, "Công xã Paris tồn tại bảy mươi hai ngày rồi bị dìm trong máu."], [1883, "Ông mất ở London. Mười một người dự đám tang."]],
+        ev: [[1844, "Thợ dệt Silesia nổi dậy. Ông viết bản thảo về lao động bị tha hoá ở Paris."], [1848, "*Tuyên ngôn Cộng sản* ra đời vài tuần trước khi cách mạng nổ ra khắp châu Âu."], [1849, "Ông bị trục xuất và sang London, ở đó tới cuối đời."], [1864, "Ông giúp lập Hội Lao động Quốc tế."], [1867, "Quyển đầu của *Tư bản* được in."], [1871, "Công xã Paris tồn tại bảy mươi hai ngày rồi bị dìm trong máu."], [1883, "Ông mất ở London. Chỉ chừng mười một người dự đám tang."]],
         so: "Hegel nói lịch sử là con đường của tự do. Marx nhìn quanh và hỏi: tự do nào cho đứa trẻ trong xưởng dệt? Nếu triết học không hiểu nổi cái nhà máy, nó chưa hiểu thời đại của mình.",
       },
       ideas: [
@@ -265,7 +265,7 @@ const people = [
       ],
       impact: {
         before: "Giá trị có sẵn ở đâu đó, và việc của ta là tìm ra và vâng theo.", after: "Giá trị do con người đặt ra. Ta phải trả lời về những giá trị mình đang sống theo.",
-        ripples: [["1927", "Martin Heidegger", "giảng về ông suốt nhiều năm, coi ông là nhà siêu hình học cuối cùng."], ["1942", "Albert Camus", "bắt đầu từ một thế giới không có ý nghĩa sẵn, và chọn nói vâng với nó."], ["1950", "Walter Kaufmann", "gỡ ông ra khỏi tay những người đã dùng ông cho chủ nghĩa phát xít."], ["1975", "Michel Foucault", "viết phả hệ của nhà tù theo cách ông viết phả hệ của đạo đức."]],
+        ripples: [["Từ 1936", "Martin Heidegger", "giảng về ông suốt nhiều năm, coi ông là nhà siêu hình học cuối cùng."], ["1942", "Albert Camus", "bắt đầu từ một thế giới không có ý nghĩa sẵn, và chọn nói vâng với nó."], ["1950", "Walter Kaufmann", "gỡ ông ra khỏi tay những người đã dùng ông cho chủ nghĩa phát xít."], ["1975", "Michel Foucault", "viết phả hệ của nhà tù theo cách ông viết phả hệ của đạo đức."]],
       },
       src: [],
     },
@@ -279,7 +279,7 @@ export const era = {
   events: [
     { y: 1789, t: "Cách mạng Pháp", d: "Bóng của nó phủ lên cả thế kỷ sau: tự do đã hứa, tự do chưa tới." },
     { y: 1815, t: "Napoleon thua ở Waterloo", d: "Các vua châu Âu dựng lại trật tự cũ. Không ai quên được điều đã xảy ra." },
-    { y: 1825, t: "Đường sắt chở khách đầu tiên", d: "Ở miền bắc nước Anh. Lần đầu con người đi nhanh hơn ngựa." },
+    { y: 1825, t: "Đường sắt chở khách đầu tiên", d: "Ở miền bắc nước Anh. Chỉ vài năm sau, tàu chạy nhanh hơn ngựa phi." },
     { y: 1833, t: "Anh bãi bỏ chế độ nô lệ ở phần lớn thuộc địa", d: "Chủ nô được đền tiền. Người nô lệ thì không." },
     { y: 1848, t: "Mùa xuân của các dân tộc", d: "Cách mạng nổ ra từ Paris tới Vienna, rồi bị dập tắt gần hết trong một năm." },
     { y: 1851, t: "Cung điện Pha lê ở London", d: "Sáu triệu lượt người tới xem máy móc và hàng hoá của cả thế giới dưới mái kính." },

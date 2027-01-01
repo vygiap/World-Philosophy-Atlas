@@ -99,7 +99,7 @@ const people = [
         h: "Nước Ý bị xâu xé",
         p: [
           "Nước Ý lúc ấy gồm nhiều thành bang giàu có nhưng yếu về quân sự. Năm 1494 quân Pháp tràn xuống, và trong nhiều chục năm, Pháp, Tây Ban Nha và giáo hoàng biến bán đảo thành chiến trường. Chính quyền ở Florence đổi liên tục: nhà Medici, rồi thầy tu Savonarola, rồi cộng hoà, rồi lại Medici.",
-          "Mười bốn năm liền, Machiavelli làm thư ký cho nước cộng hoà, đi sứ tới vua Pháp, hoàng đế Đức, và gặp Cesare Borgia, người vừa tàn nhẫn vừa tài giỏi. Năm 1512 nhà Medici trở lại. Ông mất việc, bị bắt, bị tra tấn bằng cách kéo tay lên trần. Được thả, ông về quê. Ban ngày ông chơi bài với bác thợ rèn, tối mặc áo đẹp vào để “nói chuyện” với các tác giả cổ đại.",
+          "Mười bốn năm liền, Machiavelli làm thư ký cho nước cộng hoà, đi sứ tới vua Pháp, hoàng đế Đức, và gặp Cesare Borgia, người vừa tàn nhẫn vừa tài giỏi. Năm 1512 nhà Medici trở lại. Ông mất việc, bị bắt, bị tra tấn bằng cách kéo tay lên trần. Được thả, ông về quê. Ban ngày ông chơi bài với chủ quán và bác hàng thịt, tối mặc áo đẹp vào để “nói chuyện” với các tác giả cổ đại.",
         ],
         ev: [[1494, "Quân Pháp vào nước Ý. Nhà Medici bị đuổi khỏi Florence."], [1498, "Savonarola bị thiêu. Ông được bổ làm thư ký của nước cộng hoà."], [1502, "Ông đi sứ gặp Cesare Borgia."], [1513, "Ông bị bắt và tra tấn, rồi viết *Quân vương* ở quê."], [1527, "Quân của hoàng đế cướp phá Rome. Ông mất vài tuần sau đó."]],
         so: "Người đã nhìn các chính quyền tử tế sụp đổ vì yếu đuối khó còn tin rằng chỉ cần tử tế là đủ. Ông viết *Quân vương* để tặng chính gia đình đã khiến mình bị tra tấn. Ông xin việc, hay cảnh báo người dân, hay cả hai? Năm thế kỷ rồi người ta vẫn chưa thống nhất.",

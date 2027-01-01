@@ -123,7 +123,7 @@ const people = [
       ],
       impact: {
         before: "Tự do là không thuộc về ông chủ nào.", after: "Tự do còn là không để điều gì bên ngoài làm chủ phán đoán của mình.",
-        ripples: [["Thế kỷ 2", "Marcus Aurelius", "chưa từng gặp ông, nhưng đọc và coi mình là người theo ông. Hoàng đế học từ một cựu nô lệ."], ["1497", "Poliziano", "dịch *Cẩm nang* sang tiếng Latin. Cuốn sách nhỏ được đọc khắp châu Âu suốt hai thế kỷ."], ["1637", "Descartes", "tự đặt cho mình quy tắc đổi mong muốn của mình hơn là đổi trật tự của thế giới."], ["Giữa thế kỷ 20", "Albert Ellis và Aaron Beck", "lập nên các liệu pháp nhận thức, và nhắc tới phái Khắc kỷ như nguồn triết học của mình."]],
+        ripples: [["Thế kỷ 2", "Marcus Aurelius", "chưa từng gặp ông, nhưng đọc và coi mình là người theo ông. Hoàng đế học từ một cựu nô lệ."], ["1497", "Poliziano", "có bản dịch *Cẩm nang* sang tiếng Latin được in ra. Cuốn sách nhỏ được đọc khắp châu Âu suốt hai thế kỷ."], ["1637", "Descartes", "tự đặt cho mình quy tắc đổi mong muốn của mình hơn là đổi trật tự của thế giới."], ["Giữa thế kỷ 20", "Albert Ellis và Aaron Beck", "lập nên các liệu pháp nhận thức, và nhắc tới phái Khắc kỷ như nguồn triết học của mình."]],
       },
       src: [{ title: "Stoicism và liệu pháp nhận thức (Big Think)", url: "https://bigthink.com/neuropsych/cbt-stoicism/" }],
     },

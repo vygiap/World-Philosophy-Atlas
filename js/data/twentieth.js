@@ -20,7 +20,7 @@ const people = [
           "Husserl sinh trong một gia đình Do Thái ở Moravia, khi ấy thuộc đế quốc Áo. Ông học toán trước, rồi mới sang triết học. Cuối thế kỷ 19, khoa học thắng lớn, và nhiều người nghĩ ngay cả logic cũng chỉ là thói quen của bộ não, sớm muộn sẽ thuộc về tâm lý học. Ông từng bị phê bình là rơi vào lối nghĩ ấy, rồi trở thành người chống nó mạnh nhất.",
           "Ông mất một người con trai trong Thế chiến thứ nhất. Năm 1933, Đức Quốc xã lên nắm quyền và ông mất dần mọi quyền ở trường đại học vì gốc Do Thái. Những bài giảng cuối đời về cuộc khủng hoảng của châu Âu phải đọc ở Vienna và Praha. Khi ông mất, hàng chục nghìn trang bản thảo được một tu sĩ người Bỉ đưa lén sang Leuven để khỏi bị huỷ.",
         ],
-        ev: [[1887, "Ông bắt đầu dạy ở Halle."], [1900, "Tập đầu *Các khảo cứu logic* ra đời."], [1913, "*Ý niệm I* trình bày hiện tượng học siêu nghiệm."], [1916, "Ông nhận ghế giáo sư ở Freiburg. Cùng năm, một người con trai tử trận."], [1928, "Ông nghỉ hưu, Heidegger kế nhiệm."], [1933, "Ông bị tước quyền theo luật của Đức Quốc xã."], [1936, "Phần đầu của *Khủng hoảng của các khoa học châu Âu* được in ở Belgrade."], [1938, "Ông mất ở Freiburg. Bản thảo được đưa sang Leuven."]],
+        ev: [[1887, "Ông bắt đầu dạy ở Halle."], [1900, "Tập đầu *Các khảo cứu logic* ra đời."], [1913, "*Ý niệm I* trình bày hiện tượng học siêu nghiệm."], [1916, "Ông nhận ghế giáo sư ở Freiburg. Cùng năm, một người con trai tử trận."], [1928, "Ông nghỉ hưu, Heidegger kế nhiệm."], [1933, "Ông bị tước quyền theo luật của Đức Quốc xã."], [1936, "Hai phần đầu của *Khủng hoảng của các khoa học châu Âu* được in ở Belgrade."], [1938, "Ông mất ở Freiburg. Bản thảo được đưa sang Leuven."]],
         so: "Ông thấy một châu Âu đo được mọi thứ mà không còn biết mọi thứ có nghĩa gì. Hiện tượng học ra đời từ lo lắng ấy: khoa học mọc lên từ đời sống, và đã quên mất gốc của mình.",
       },
       ideas: [
@@ -247,10 +247,10 @@ const people = [
     sources: [sep("arendt", "Hannah Arendt")],
     depth: {
       ctx: {
-        h: "Mười tám năm không có quốc tịch",
+        h: "Mười tám năm không thuộc về đâu",
         p: [
           "Bà lớn lên trong một gia đình Do Thái ở Königsberg, thành phố của Kant. Ở đại học, bà học với Heidegger, yêu ông, rồi viết luận án với Karl Jaspers. Năm 1933, khi đang thu thập bằng chứng về tuyên truyền bài Do Thái, bà bị bắt giữ tám ngày. Được thả, bà trốn khỏi nước Đức.",
-          "Ở Paris bà giúp đưa trẻ em Do Thái sang Palestine. Năm 1940 chính nước Pháp đưa bà vào trại Gurs. Bà thoát ra lúc hỗn loạn và năm 1941 tới New York với ít tiền và gần như không có tiếng Anh. Mãi tới năm 1951 bà mới có quốc tịch mới. Mười tám năm không thuộc về nước nào dạy bà một điều: mất chỗ trong một cộng đồng thì nhân quyền chỉ còn là giấy.",
+          "Ở Paris bà giúp đưa trẻ em Do Thái sang Palestine. Năm 1940 chính nước Pháp đưa bà vào trại Gurs. Bà thoát ra lúc hỗn loạn và năm 1941 tới New York với ít tiền và gần như không có tiếng Anh. Mãi tới năm 1951 bà mới có quốc tịch mới. Từ ngày bỏ trốn tới lúc ấy là mười tám năm, phần lớn không có quốc tịch nào. Quãng đời ấy dạy bà một điều: mất chỗ trong một cộng đồng thì nhân quyền chỉ còn là giấy.",
         ],
         ev: [[1924, "Bà tới Marburg học với Heidegger."], [1933, "Bà bị bắt giữ rồi trốn khỏi Đức."], [1940, "Bà bị giam ở trại Gurs, miền nam nước Pháp."], [1941, "Bà tới New York."], [1951, "*Nguồn gốc của chủ nghĩa toàn trị* ra đời. Bà thành công dân Mỹ."], [1958, "*Hoàn cảnh con người* ra đời."], [1961, "Bà dự phiên toà Eichmann ở Jerusalem cho tờ *The New Yorker*."], [1963, "*Eichmann ở Jerusalem* gây một cơn bão tranh cãi."], [1975, "Bà mất ở New York, trong máy chữ là trang đầu phần về phán đoán."]],
         so: "Bà không nhận mình là triết gia, vì triết gia hay nghĩ về Con Người viết hoa. Chính trị thì bắt đầu từ một sự thật khác: trên trái đất có nhiều người, và không ai giống ai.",
@@ -474,7 +474,7 @@ export const era = {
   sel: "wittgenstein",
   spot: { descartes: [0, 0], hume: [.13, .2], kant: [0, .4], hegel: [.13, .6], kierkegaard: [0, .8], nietzsche: [.13, 1], russell: [.38, .0], husserl: [.34, .36], wittgenstein: [.68, .0], heidegger: [.56, .58], arendt: [.84, .32], sartre: [.72, .86], beauvoir: [.98, .62], rawls: [1, .12], foucault: [.40, 1] },
   links: [
-    { from: "descartes", to: "husserl", kind: "follow", note: "Husserl đặt tên một cuốn sách là *Những suy niệm kiểu Descartes*: bắt đầu lại từ ý thức, nhưng không rút ra một linh hồn tách rời." },
+    { from: "descartes", to: "husserl", kind: "follow", note: "Husserl đặt tên một cuốn sách là *Suy niệm theo kiểu Descartes*: bắt đầu lại từ ý thức, nhưng không rút ra một linh hồn tách rời." },
     { from: "hume", to: "russell", kind: "follow", note: "Russell nối tiếp kinh nghiệm luận Anh, và vẫn thấy câu hỏi về quy nạp của Hume chưa ai giải xong." },
     { from: "hegel", to: "russell", kind: "oppose", note: "Thời trẻ Russell theo phái Hegel ở Anh, rồi cùng Moore nổi loạn. Ông kể như được ra khỏi nhà kính, thấy lại cỏ thật xanh." },
     { from: "russell", to: "wittgenstein", kind: "follow", note: "Russell thấy ở chàng trai người Vienna mẫu thiên tài trọn vẹn nhất mình từng biết. Lời phê bình của trò sau đó làm thầy bỏ dở một bản thảo." },

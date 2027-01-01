@@ -215,7 +215,7 @@ const people = [
       ],
       impact: {
         before: "Quyền con người được viết ra bởi đàn ông, về đàn ông.", after: "Ai nói “mọi người” thì phải trả lời được: có gồm phụ nữ không?",
-        ripples: [["1848", "Hội nghị Seneca Falls", "Elizabeth Cady Stanton và Lucretia Mott, những người đã đọc bà, đòi quyền bầu cử cho phụ nữ Mỹ."], ["1869", "John Stuart Mill", "viết *Sự khuất phục của phụ nữ*, với nhiều lý lẽ gần với bà."], ["1929", "Virginia Woolf", "viết rằng bà vẫn còn sống, vẫn đang cãi lại và thử nghiệm giữa chúng ta."], ["1949", "Simone de Beauvoir", "nhắc tới bà trong *Giới thứ hai*."]],
+        ripples: [["1848", "Hội nghị Seneca Falls", "Elizabeth Cady Stanton và Lucretia Mott, những người đã đọc bà, đòi quyền bầu cử cho phụ nữ Mỹ."], ["1869", "John Stuart Mill", "viết *Sự khuất phục của phụ nữ*, với nhiều lý lẽ gần với bà."], ["1929", "Virginia Woolf", "viết rằng bà vẫn còn sống, vẫn đang cãi lại và thử nghiệm giữa chúng ta."], ["1949", "Simone de Beauvoir", "nhắc tới bà trong *Giới tính thứ hai*."]],
       },
       src: [],
     },
