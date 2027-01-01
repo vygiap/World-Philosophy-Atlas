@@ -63,6 +63,18 @@ const weights = [
   ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
 ];
 export const demos = {
+  harm: sorter({
+    h: "Có được cấm không?", p: "Theo Mill, chỉ được ép buộc ai đó khi họ gây hại cho người khác. Bạn thử làm người ra luật.",
+    bins: ["Được can thiệp", "Chỉ được khuyên"],
+    items: [["Một người uống rượu say mỗi tối ở nhà mình", 1, "Họ hại mình, và ta có thể buồn, khuyên, tránh xa. Nhưng Mill không cho phép cấm."], ["Một người lính canh uống say trong phiên gác", 0, "Cùng là say, nhưng lần này họ bỏ một bổn phận rõ ràng với người khác. Ví dụ này của chính Mill."], ["Một cuốn sách xúc phạm điều nhiều người coi là thiêng liêng", 1, "Bị xúc phạm khác với bị hại. Nếu cấm điều làm số đông khó chịu thì chẳng còn ai được nghĩ khác."], ["Người kia sắp bước lên cây cầu sắp gãy mà không biết", 0, "Giữ tay họ lại để báo là đúng, vì họ không hề muốn rơi xuống sông. Nhưng nếu họ đã biết rõ mà vẫn muốn đi, Mill nói ta phải để họ đi."], ["Một người muốn tự bán mình làm nô lệ", 0, "Mill cho rằng không được. Dùng tự do để xoá bỏ tự do thì đã phá chính nguyên tắc. Nhiều người thấy đây là chỗ học thuyết của ông căng nhất."]],
+    end: "Nguyên tắc nghe rất gọn. Chỗ khó là quyết định điều gì được tính là hại.",
+  }),
+  recur: sorter({
+    h: "Đạo đức của ai?", p: "Nietzsche cho rằng cùng một việc có thể được gọi bằng hai cái tên, tuỳ người nói mạnh hay yếu, vui hay oán. Mỗi câu dưới đây nghe giống giọng nào?",
+    bins: ["Giọng người cao quý", "Giọng người oán hận"],
+    items: [["Ta vui và ta khoẻ, nên ta gọi đời là tốt", 0, "Bắt đầu từ chính mình, nói vâng trước. Chữ “xấu” chỉ là ý nghĩ tới sau."], ["Họ ác, vậy chúng ta, những người không như họ, là tốt", 1, "Ở đây kẻ thù được nghĩ ra trước, rồi mình mới tốt nhờ khác với nó. Ông gọi đó là đạo đức nói không."], ["Nho còn xanh lắm, tôi đâu có thèm", 1, "Không với tới thì chê. Truyện ngụ ngôn của Aesop gói gọn cả cơ chế oán hận."], ["Tôi quên kẻ đã hại tôi, vì tôi còn việc để làm", 0, "Với ông, quên được là một sức mạnh. Người oán hận thì nhớ mãi, vì họ không có lối nào khác để hành động."], ["Tôi tha thứ cho anh, vì tôi không làm gì được anh", 1, "Ông không chống sự tha thứ. Ông chống việc gọi sự bất lực bằng một cái tên đẹp."]],
+    end: "Đừng vội xếp người khác vào hai hộp này. Ông muốn ta nghe thấy cả hai giọng trong chính mình.",
+  }),
   induct: sorter({
     h: "Logic hay thói quen?", p: "Hume chia mọi điều ta biết làm hai loại. Có loại mà nói ngược lại là tự mâu thuẫn. Có loại mà nói ngược lại vẫn tưởng tượng được.",
     bins: ["Ngược lại là mâu thuẫn", "Ngược lại vẫn tưởng tượng được"],

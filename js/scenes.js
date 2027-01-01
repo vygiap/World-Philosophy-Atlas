@@ -43,6 +43,13 @@ const alt = {
   rousseau: "Hòn đảo nhỏ trồng cây dương với ngôi mộ đá trên mặt hồ, gần bờ có thuyền con và cuốn sách trên bến gỗ",
   kant: "Người đi dạo một mình trên cây cầu có đèn lồng, dưới bầu trời đầy sao của Königsberg",
   wollstonecraft: "Chiếc lồng chim mở cửa trên bàn viết, con chim vừa bay ra khung cửa sổ mở",
+  industry: "Đoàn tàu hơi nước chạy trên cầu vòm gạch, phía sau là nhà máy sáng đèn và ống khói nhả khói lúc hoàng hôn",
+  hegel: "Con cú đậu trên cột đá gãy lúc hoàng hôn, sau lưng là thành phố Berlin lên đèn",
+  schopenhauer: "Con thuyền buồm nhỏ giữa biển đêm sóng lớn, dưới bầu trời nhiều mây",
+  mill: "Cây du lớn mọc giữa Cung điện Pha lê, người đi dạo quanh gốc cây dưới vòm kính",
+  kierkegaard: "Một người đứng bên mép vực ban đêm, bờ bên kia là nhà nguyện nhỏ có cửa sáng đèn",
+  marx: "Máy hơi nước với bánh đà khổng lồ trong nhà xưởng, những người thợ nhỏ bé đứng bên cạnh",
+  nietzsche: "Người lữ hành đứng trên đỉnh núi nhìn ra biển mây lúc bình minh",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 

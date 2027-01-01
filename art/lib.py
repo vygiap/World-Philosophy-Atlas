@@ -61,7 +61,7 @@ def marble(name='marble',base='#efe6d8',vein='#a99a8c',scale=1.1,rough=.28):
     p.inputs['Subsurface Weight'].default_value=.08;return m
 def haze(col,k,skip=()):
     for m in bpy.data.materials:
-        if m.name in skip or not m.node_tree: continue
+        if m.name in skip or m.name.split('.')[0] in skip or not m.node_tree: continue
         t=m.node_tree;out=t.nodes.get('Material Output')
         if not out or not out.inputs[0].links: continue
         src=out.inputs[0].links[0].from_socket
