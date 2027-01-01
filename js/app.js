@@ -81,7 +81,7 @@ function eraPage() {
 
   <section class="band clay" id="thoi-ky"><div class="in">
     <h2>Tám thời kỳ của triết học phương Tây</h2>
-    <p>Mỗi thời kỳ mang phong cách nghệ thuật của riêng nó. Các thời kỳ còn lại sẽ lần lượt được thêm vào.</p>
+    <p>Mỗi thời kỳ mang phong cách nghệ thuật của riêng nó.</p>
     <ol class="eras">${eras.map((e) => `<li><b>${eraBy[e.id] ? `<a href="#${e.id}">${e.name}</a>` : e.name}</b><em>${e.span}</em><em>${e.id === era.id ? "Đang xem" : eraBy[e.id] ? "Đã mở" : "Sắp có"}</em></li>`).join("")}</ol>
     ${next && eraBy[next.id] ? `<p class="onward"><a class="btn" href="#${next.id}">Đi tiếp: ${next.name}</a></p>` : ""}
   </div></section>`;

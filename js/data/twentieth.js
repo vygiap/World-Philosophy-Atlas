@@ -472,7 +472,7 @@ export const era = {
     [["arendt", "rawls", "foucault"], "Sống chung sau thảm hoạ", "Ba câu hỏi cho chính trị hôm nay: ta có còn suy nghĩ không, luật chơi có công bằng không, và ai vẽ ra điều bình thường?"],
   ] },
   sel: "wittgenstein",
-  spot: { descartes: [0, 0], hume: [0, .2], kant: [0, .4], hegel: [0, .6], kierkegaard: [0, .8], nietzsche: [0, 1], russell: [.36, .03], husserl: [.34, .36], wittgenstein: [.68, .0], heidegger: [.56, .58], arendt: [.84, .32], sartre: [.72, .86], beauvoir: [.98, .62], rawls: [1, .12], foucault: [.40, 1] },
+  spot: { descartes: [0, 0], hume: [.13, .2], kant: [0, .4], hegel: [.13, .6], kierkegaard: [0, .8], nietzsche: [.13, 1], russell: [.38, .0], husserl: [.34, .36], wittgenstein: [.68, .0], heidegger: [.56, .58], arendt: [.84, .32], sartre: [.72, .86], beauvoir: [.98, .62], rawls: [1, .12], foucault: [.40, 1] },
   links: [
     { from: "descartes", to: "husserl", kind: "follow", note: "Husserl đặt tên một cuốn sách là *Những suy niệm kiểu Descartes*: bắt đầu lại từ ý thức, nhưng không rút ra một linh hồn tách rời." },
     { from: "hume", to: "russell", kind: "follow", note: "Russell nối tiếp kinh nghiệm luận Anh, và vẫn thấy câu hỏi về quy nạp của Hume chưa ai giải xong." },
