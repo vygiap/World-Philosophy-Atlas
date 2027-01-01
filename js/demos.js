@@ -63,6 +63,18 @@ const weights = [
   ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
 ];
 export const demos = {
+  idols: sorter({
+    h: "Ngẫu tượng nào đang lừa bạn?", p: "Bốn kiểu sai lầm Bacon chỉ ra vẫn còn nguyên trong đời sống hôm nay. Thử gọi tên chúng.",
+    bins: ["Bộ lạc", "Hang động", "Chợ búa", "Nhà hát"],
+    items: [["Thấy mặt người trong đám mây", 0, "Trí óc loài người thích tìm hình quen thuộc, kể cả ở chỗ không có. Ai cũng vậy."], ["Bác sĩ nhìn đâu cũng thấy bệnh, luật sư nhìn đâu cũng thấy kiện tụng", 1, "Mỗi người ngồi trong cái hang riêng, xây bằng nghề nghiệp và thói quen của mình."], ["Cãi nhau cả buổi về “thành công”, hoá ra mỗi người hiểu một kiểu", 2, "Từ ngữ sinh ra nơi chợ búa để dùng cho nhanh, không phải để chính xác."], ["Tin một học thuyết vì nó giải thích được mọi chuyện trên đời", 3, "Như một vở kịch hay, nó gọn gàng hơn đời thật. Chính sự trọn vẹn ấy đáng ngờ."], ["Nhớ lần điềm báo đúng, quên những lần nó sai", 0, "Bacon kể chuyện người ta treo tranh những thuỷ thủ sống sót nhờ cầu nguyện. Có người hỏi: thế tranh những người đã cầu nguyện mà vẫn chết đuối đâu?"]],
+    end: "Ngẫu tượng thì không bỏ hết được. Nhưng gọi được tên nó, bạn đã bớt tin nó một chút.",
+  }),
+  doubt: sorter({
+    h: "Cái gì sống sót qua nghi ngờ?", p: "Giả sử có một kẻ rất mạnh và xảo quyệt đang cố lừa bạn về mọi thứ. Niềm tin nào đổ, niềm tin nào còn đứng?",
+    bins: ["Đổ", "Còn đứng"],
+    items: [["Tôi đang cầm điện thoại hoặc ngồi trước màn hình", 0, "Trong mơ bạn cũng từng tin chắc như thế. Cảm giác không tự chứng minh được."], ["Thế giới đã có từ trước khi tôi sinh ra", 0, "Kẻ lừa dối có thể vừa tạo ra bạn năm phút trước, kèm đủ ký ức."], ["Hai cộng ba bằng năm", 0, "Khó tin nhưng đúng vậy: Descartes cho rằng kẻ ấy có thể làm bạn sai mỗi lần cộng. Sau này ông mới lấy lại toán học."], ["Tôi có hai bàn tay", 0, "Bàn tay cũng là thứ ta biết qua giác quan. Ba thế kỷ sau, G. E. Moore giơ hai tay lên và cãi lại điều này."], ["Tôi đang nghi ngờ, vậy có tôi", 1, "Muốn bị lừa thì phải có mặt. Càng nghi ngờ càng chắc. Đây là chỗ ông dừng lại và bắt đầu xây."]],
+    end: "Descartes không khuyên ta sống trong nghi ngờ. Ông nói việc này mỗi người nên làm một lần trong đời.",
+  }),
   prince: sorter({
     h: "Bạn sẽ là quân vương kiểu nào?", p: "Bạn vừa nắm quyền ở một thành phố nhỏ. Thử chọn, rồi xem Machiavelli nghĩ gì.",
     bins: ["Làm cho dân yêu", "Chấp nhận bị sợ"],

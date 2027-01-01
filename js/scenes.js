@@ -30,6 +30,13 @@ const alt = {
   machiavelli: "Dòng sông dữ cuốn theo gỗ trôi dưới trời giông, bên bờ là con đê đá và thành phố",
   copernicus: "Mô hình hành tinh bằng đồng với mặt trời sáng ở giữa, trước cửa vòm nhìn ra trời sao",
   montaigne: "Thư viện hình tròn trong tháp với kệ sách cong, bàn viết và vệt nắng từ cửa sổ",
+  baroque: "Căn phòng Hà Lan thế kỷ 17 với sàn đen trắng, bản đồ trên tường, quả địa cầu trên bàn phủ thảm và ánh sáng từ cửa sổ",
+  bacon: "Con tàu buồm đi qua giữa hai cây cột đá khổng lồ trên biển lúc mặt trời lên",
+  hobbes: "Người khổng lồ đội vương miện, thân ghép từ hàng trăm người nhỏ, cầm gươm và gậy, đứng sau một thị trấn",
+  descartes: "Chiếc ghế bành và bàn tròn có nến, giấy và sáp chảy, trước lò sưởi đang cháy trong đêm",
+  spinoza: "Bàn mài kính với thấu kính lớn lật ngược hình cửa sổ, bánh xe mài, sách và kính hiển vi",
+  locke: "Tờ giấy trắng, bút lông và quả dứa trên bàn gỗ, ngoài cửa sổ là những con tàu",
+  leibniz: "Hai chiếc đồng hồ quả lắc chỉ cùng một giờ trong hành lang nhìn ra vườn, lá rụng trên sàn",
   cave2: "Hình nộm con ngựa và chậu lửa phía sau bức tường thấp",
 };
 

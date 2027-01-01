@@ -65,5 +65,22 @@ def engrave(k,seed):
     wash=np.where(body[...,None],im,np.array([168,192,176.]));m=.62 if k else .6;col=paper*(1-m*body[...,None]-.28*(~body)[...,None])+np.clip(wash*1.06+18,0,255)*(m*body[...,None]+.28*(~body)[...,None])
     save(frame(col*(1-ln[...,None])+ink*ln[...,None],np.array([240,226,196.]),ink),k)
 
+def oil(k,seed):
+    """Sơn dầu Baroque: nền tối, ánh sáng xiên, vết cọ, rạn sơn, khung vàng."""
+    im,a,head,body=load(k);g=np.random.RandomState(seed)
+    bgc=np.array([46,32,22.])*(1+.55*np.exp(-(((xx-250)/230)**2+((yy-300)/260)**2)))[...,None]*(1+.10*smooth(seed,14)+.05*smooth(seed+1,3))[...,None]
+    L=nd.gaussian_filter(body.astype(float),1.2)[...,None]
+    # ánh sáng từ trái phía trên, nửa phải chìm vào tối
+    hd=nd.gaussian_filter(head.astype(float),26);gy,gx=np.gradient(hd);rel=np.clip(-(gx*-.8+gy*-.5)*60,-1,1)
+    lit=np.clip(1.10-.0021*(xx-300)-.0007*np.maximum(yy-330,0)+.30*rel,.16,1.25);lit=np.where(head,lit,lit*.78)
+    warm=np.array([1.04,.95,.80]);p=nd.gaussian_filter(im,(1.5,1.5,0))*lit[...,None]**1.25*warm*.92
+    out=bgc*(1-L)+p*L
+    # vết cọ: làm nhoè theo hướng rồi gợn
+    u=smooth(seed+2,1.0);st=nd.gaussian_filter(u,(0.6,5));st/=st.std();s2=nd.gaussian_filter(smooth(seed+3,1.0),(4,.8));s2/=s2.std();ori=np.clip(.5+.5*smooth(seed+4,30),0,1);rel2=st*ori+s2*(1-ori);out*=(1+.045*rel2)[...,None]
+    out=nd.median_filter(out,size=(4,4,1))*.6+out*.4;P=g.rand(1500,2)*W;t,i=cKDTree(P).query(np.stack([yy+4*smooth(seed+6,5),xx+4*smooth(seed+7,5)],-1));cr=nd.gaussian_filter(edge(i).astype(float),.6);out*=(1-.22*cr)[...,None]
+    out=out*1.06+6;ang=np.arctan2(yy-360,xx-360);r=rr
+    prof=np.interp(r,[300,306,314,322,330,338,344,352],[.25,.95,.55,1.1,.6,.9,.5,.2]);orn=1+.28*np.sin(ang*60)*(np.abs(r-322)<7)+.12*np.sin(ang*20)*(np.abs(r-338)<6);lg=1+.35*(-np.cos(ang)*.6-np.sin(ang)*.8);gold=np.array([214,164,74.])*(prof*orn*lg)[...,None]*(1+.06*smooth(seed+8,2))[...,None]
+    fr=np.clip((r-299)/2,0,1)[...,None];out=out*(1-fr)+gold*fr;sh=np.clip(1-(r-272)/30,0.45,1);out=np.where((r<300)[...,None],out*sh[...,None],out);save(out,k)
+
 if __name__=='__main__':
     for n,k in enumerate(sys.argv[2:]): globals()[sys.argv[1]](k,11+n*3)

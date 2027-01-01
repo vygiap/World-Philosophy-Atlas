@@ -3,6 +3,7 @@ import { era as greek } from "./data/greek-era.js";
 import { era as roman } from "./data/roman.js";
 import { era as medieval } from "./data/medieval.js";
 import { era as renaissance } from "./data/renaissance.js";
+import { era as baroque } from "./data/baroque.js";
 import { figure, portrait, mark } from "./art.js";
 import { scene } from "./scenes.js";
 import { demos } from "./demos.js";
@@ -10,7 +11,7 @@ import { demos } from "./demos.js";
 const main = document.querySelector("main");
 const $ = (s, el = main) => el.querySelector(s);
 const $$ = (s, el = main) => [...el.querySelectorAll(s)];
-const ready = [greek, roman, medieval, renaissance];
+const ready = [greek, roman, medieval, renaissance, baroque];
 const eraBy = Object.fromEntries(ready.map((e) => [e.id, e]));
 const by = Object.fromEntries(ready.flatMap((e) => e.people.map((p) => [p.id, { ...p, era: e }])));
 const allLinks = ready.flatMap((e) => e.links);
@@ -98,7 +99,7 @@ function timeline() {
       return `${p.name} ${age < 1 ? "vừa ra đời" : `${p.fuzzy.includes("b") ? "khoảng " : ""}${age} tuổi`}`;
     });
     const ev = events.find((e) => e.y === y), prev = events.filter((e) => e.y < y).pop();
-    $(".now p").innerHTML = `${ev ? `<b>${ev.t}.</b> ${ev.d}` : prev ? `Sau năm ${prev.y < 0 ? `${-prev.y} TCN` : prev.y}: ${prev.t}.` : "Thời kỳ này sắp bắt đầu."}${who.length ? `<br>${who.join(", ")}.` : ""}`;
+    $(".now p").innerHTML = md(`${ev ? `<b>${ev.t}.</b> ${ev.d}` : prev ? `Sau năm ${prev.y < 0 ? `${-prev.y} TCN` : prev.y}: ${prev.t}.` : "Thời kỳ này sắp bắt đầu."}${who.length ? `<br>${who.join(", ")}.` : ""}`);
     $(".needle").style.left = `calc(var(--n) + (100% - var(--n)) * ${pct(y) / 100})`;
     input.setAttribute("aria-valuetext", y < 0 ? `${-y} trước Công nguyên` : `năm ${y}`);
     press(ticks, ticks.find((b) => +b.dataset.y === y));
@@ -199,7 +200,7 @@ function personPage(p) {
   </div></section>
   <section class="band glaze"><div class="in saying"><div class="vase">${figure(p.id)}</div><div><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></div></section>
   <section class="band clay" id="thu-nghi"><div class="in two">
-    <div><h2>Thử nghĩ</h2><p class="lede">${p.think.q}</p>
+    <div><h2>Thử nghĩ</h2><p class="lede">${md(p.think.q)}</p>
       <div class="ask">${p.think.a.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div>
       <p class="reply" aria-live="polite">Chọn một câu để xem nó dẫn tới đâu.</p></div>
     <div><h2>Nối với ai?</h2>

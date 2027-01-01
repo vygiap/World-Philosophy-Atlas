@@ -14,6 +14,10 @@
 [data-art=print] { --base: #f0e2c4; --accent: #f0a860; --black: #2b1b12; --dark: #1f4035; --white: #fbf3e0; --line: #6a8a74;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 4L20 12L12 20L4 12ZM0 8L4 12L0 16M24 8L20 12L24 16' fill='none' stroke='%23000' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3C/svg%3E"); }
 [data-art=print] .clay { --wine: #9a3a1e; --soft: #dac79e; } [data-art=print] .glaze { --wine: #9a3a1e; --soft: #356153; }
+/* Thế kỷ 17: sơn dầu Baroque, sáng tối tương phản, khung vàng */
+[data-art=oil] { --base: #dfcba6; --accent: #e2a544; --black: #1c110c; --dark: #33190f; --white: #fbf0da; --line: #8a5c34;
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M0 12C4 4 8 4 12 12C16 20 20 20 24 12M0 12C4 20 8 20 12 12C16 4 20 4 24 12' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-art=oil] .clay { --wine: #7c2217; --soft: #c8b083; } [data-art=oil] .glaze { --wine: #8f2f1e; --soft: #573020; }
 /* Thời kỳ có cảnh mở đầu tối: chữ sáng */
 .vista.night .in { color: var(--white); z-index: 1; } .vista.night::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 8 18 / .82) 0 18%, rgb(8 8 18 / .5) 42%, transparent 68%); }
 * { box-sizing: border-box; min-width: 0; }
