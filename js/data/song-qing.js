@@ -331,7 +331,7 @@ export const extra = {
     daizhen: ["Lý là thớ, là đường nét của chính sự việc, không phải thứ trời đặt sẵn trong lòng người trên.", "Lòng nhân mọc lên từ ham muốn: vì muốn sống nên ta hiểu người khác cũng muốn sống.", "Lời nói về lẽ phải có thể giết người, và không ai dám thương người chết vì nó."],
   },
   work: { zhangzai: [1076], zhuxi: [1190], wangyangming: [1508], lizhi: [1590], huangzongxi: [1662], daizhen: [1777] },
-  tone: { zhangzai: "off", zhuxi: "fffn", wangyangming: "fnff", lizhi: "nff", huangzongxi: "ffo", daizhen: "fofn" },
+  tone: { zhangzai: "off", zhuxi: "fffn", wangyangming: "fnff", lizhi: "foff", huangzongxi: "ffo", daizhen: "off" },
   reading: {
     zhangzai: [["Reflections on Things at Hand, Wing-tsit Chan dịch", "Tiếng Anh, Columbia University Press", "Tuyển tập do Chu Hi và Lữ Tổ Khiêm soạn từ lời Trương Tái và các bậc thầy cùng thời."]],
     zhuxi: [["Learning to Be a Sage, Daniel Gardner tuyển dịch", "Tiếng Anh, University of California Press", "Lời Chu Hi nói với học trò về việc đọc và học. Dễ vào nhất."]],

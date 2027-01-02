@@ -13,4 +13,5 @@ export const eras = [
   { id: "bach-gia", tradition: "east", name: "Bách gia Trung Hoa", span: "551 – 221 TCN" },
   { id: "an-do-kinh-dien", tradition: "east", name: "Ấn Độ thời kinh điển", span: "Khoảng 200 TCN – 660" },
   { id: "han-duong", tradition: "east", name: "Hán tới Đường", span: "206 TCN – 907" },
+  { id: "vedanta", tradition: "east", name: "Vedānta và Tân luận lý", span: "Khoảng 700 – 1400" },
 ];

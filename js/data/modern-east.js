@@ -372,7 +372,7 @@ export const extra = {
     mouzongsan: ["Con người hữu hạn, nhưng trong lòng thiện đang rung động, ta chạm tới điều vô hạn.", "Khoa học và sự tu dưỡng là hai cửa của cùng một tâm, cửa nào cũng cần.", "Lòng tốt phải biết tự lùi lại, để có chỗ cho hiểu biết khách quan và luật pháp."],
   },
   work: { tagore: [1917], gandhi: [1909], ambedkar: [1936], heyinzhen: [1907], hushi: [1919], liangshuming: [1921], mouzongsan: [1975] },
-  tone: { tagore: "ffn", gandhi: "ffon", ambedkar: "nffo", heyinzhen: "nfn", hushi: "onff", liangshuming: "off", mouzongsan: "ffn" },
+  tone: { tagore: "ffn", gandhi: "ffon", ambedkar: "nff", heyinzhen: "nfn", hushi: "oof", liangshuming: "off", mouzongsan: "ffn" },
   reading: {
     tagore: [["Nationalism, Rabindranath Tagore", "Tiếng Anh, đã hết bản quyền", "Ba bài diễn thuyết ngắn. Giọng của một nhà thơ đang giận."]],
     gandhi: [["Hind Swaraj, M. K. Gandhi", "Tiếng Anh, đọc miễn phí trên mkgandhi.org", "Viết theo lối hỏi đáp, đọc trong một buổi chiều.", "https://www.mkgandhi.org/hindswaraj/hindswaraj.php"]],

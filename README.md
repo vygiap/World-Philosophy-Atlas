@@ -1,7 +1,7 @@
 # World-Philosophy-Atlas
 
 Atlas Triết Học: website tương tác bằng tiếng Việt về lịch sử triết học, gồm cánh Tây, cánh Đông và các trang đối thoại giữa hai bên.
-Cánh Tây có tám thời kỳ, từ Hy Lạp cổ đại tới nay. Cánh Đông đã có Ấn Độ cổ đại, Bách gia Trung Hoa, Ấn Độ thời kinh điển và Hán tới Đường. Mỗi thời kỳ lấy phong cách từ mỹ thuật của chính nó.
+Cánh Tây có tám thời kỳ, từ Hy Lạp cổ đại tới nay. Cánh Đông đã có Ấn Độ cổ đại, Bách gia Trung Hoa, Ấn Độ thời kinh điển, Hán tới Đường và Vedānta. Mỗi thời kỳ lấy phong cách từ mỹ thuật của chính nó.
 
 ## Chạy thử
 
@@ -47,10 +47,10 @@ python modern.py 1800 1125 40 modern sartre   # cảnh 3D, ra art/out/
 python towebp.py modern sartre                # đổi sang WebP trong img/
 ```
 
-Cảnh của từng thời kỳ: `scenes.py` (Hy Lạp), `rome.py`, `medieval.py`, `renaissance.py`, `baroque.py` (thế kỷ 17), `enlight.py`, `industry.py` (thế kỷ 19), `modern.py` (thế kỷ 20), `hundred.py` (Bách gia Trung Hoa) và `india.py` (Ấn Độ cổ đại), `kinhdien.py` (Ấn Độ thời kinh điển), `handuong.py` (Hán tới Đường), bốn tệp sau gồm cả cảnh kể tư tưởng.
+Cảnh của từng thời kỳ: `scenes.py` (Hy Lạp), `rome.py`, `medieval.py`, `renaissance.py`, `baroque.py` (thế kỷ 17), `enlight.py`, `industry.py` (thế kỷ 19), `modern.py` (thế kỷ 20), `hundred.py` (Bách gia Trung Hoa) và `india.py` (Ấn Độ cổ đại), `kinhdien.py` (Ấn Độ thời kinh điển), `handuong.py` (Hán tới Đường), `vedanta.py` (Vedānta và Tân luận lý), năm tệp sau gồm cả cảnh kể tư tưởng.
 
 Cảnh kể tư tưởng chính của từng triết gia: `ideas.py` (thế kỷ 19) và `ideas_*.py` cho các thời kỳ khác, dùng chung nhân vật trong `cast.py`. Cảnh của sáu người thêm sau (Protagoras, Maimonides, Berkeley, James, Popper, Nussbaum) nằm trong `six.py`.
-Chân dung: `portraits_*.js` vẽ hình nửa người bằng SVG, rồi `portraits.py` in lại theo lối khảm, kính màu, khắc gỗ, sơn dầu, khắc đồng, áp phích, tranh lụa, phù điêu hoặc bích hoạ. Hy Lạp và thế kỷ 19 có tệp `.py` riêng.
+Chân dung: `portraits_*.js` vẽ hình nửa người bằng SVG, rồi `portraits.py` in lại theo lối khảm, kính màu, khắc gỗ, sơn dầu, khắc đồng, áp phích, tranh lụa, phù điêu, bích hoạ hoặc đồng đúc. Hy Lạp và thế kỷ 19 có tệp `.py` riêng.
 
 ## Về nội dung
 
