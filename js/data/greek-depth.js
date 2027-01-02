@@ -87,7 +87,7 @@ export const depth = {
     ],
     impact: {
       before: "Câu hỏi là thế giới làm từ thứ gì.", after: "Câu hỏi thành: điều gì giữ cho thế giới là một trật tự, khi mọi thứ trong nó đều đổi?",
-      ripples: [["Thế kỷ 4 TCN", "Plato", "nhận rằng thế giới cảm giác luôn trôi, nên đi tìm đối tượng của hiểu biết ở nơi khác."], ["Từ thế kỷ 3 TCN", "Phái Khắc kỷ", "lấy lửa và *logos* của ông làm nền cho vật lý của mình: cả vũ trụ thấm một lý tính chung."], ["Thế kỷ 19", "Hegel", "thấy ở ông người đi trước của phép biện chứng, nơi đối lập đẩy tư tưởng đi tới."], ["Thế kỷ 20", "Triết học quá trình", "cho rằng thực tại gồm những diễn biến, không phải những vật đứng yên."]],
+      ripples: [["Thế kỷ 4 TCN", "Plato", "nhận rằng thế giới cảm giác luôn trôi, nên đi tìm đối tượng của hiểu biết ở nơi khác."], ["Từ thế kỷ 3 TCN", "Zeno xứ Citium và phái Khắc kỷ", "lấy lửa và *logos* của ông làm nền cho vật lý của mình: cả vũ trụ thấm một lý tính chung."], ["Thế kỷ 19", "Hegel", "thấy ở ông người đi trước của phép biện chứng, nơi đối lập đẩy tư tưởng đi tới."], ["Thế kỷ 20", "Triết học quá trình", "cho rằng thực tại gồm những diễn biến, không phải những vật đứng yên."]],
     },
     src: [wp("Ionian_Revolt", "Ionian Revolt")],
   },
@@ -114,7 +114,7 @@ export const depth = {
     ],
     impact: {
       before: "Mỗi người nêu một chất làm nền rồi kể thế giới từ đó ra đời thế nào.", after: "Trước khi kể, phải chứng minh thay đổi là có thể. Ai muốn nói về tự nhiên đều phải trả lời Parmenides trước.",
-      ripples: [["Thế kỷ 5 TCN", "Zeno xứ Elea", "dựng các nghịch lý, như Achilles không đuổi kịp con rùa, để bênh thầy."], ["Thế kỷ 5 TCN", "Các nhà nguyên tử luận", "giữ cái có không đổi, nhưng chia nó thành vô số hạt và thêm khoảng không."], ["Thế kỷ 4 TCN", "Plato", "cho các Ý niệm những nét của cái có: không sinh, không đổi, chỉ nắm được bằng lý trí."], ["Từ đó về sau", "Siêu hình học", "môn học hỏi “có” nghĩa là gì. Parmenides được xem là một người khai sinh ra nó."]],
+      ripples: [["Thế kỷ 5 TCN", "Zeno xứ Elea", "dựng các nghịch lý, như Achilles không đuổi kịp con rùa, để bênh thầy."], ["Thế kỷ 5 TCN", "Democritus và các nhà nguyên tử luận", "giữ cái có không đổi, nhưng chia nó thành vô số hạt và thêm khoảng không."], ["Thế kỷ 4 TCN", "Plato", "cho các Ý niệm những nét của cái có: không sinh, không đổi, chỉ nắm được bằng lý trí."], ["Từ đó về sau", "Siêu hình học", "môn học hỏi “có” nghĩa là gì. Parmenides được xem là một người khai sinh ra nó."]],
     },
     src: [wp("Velia", "Velia")],
   },
@@ -176,7 +176,7 @@ export const depth = {
     ],
     impact: {
       before: "Triết học chủ yếu hỏi về bầu trời và vật chất. Đức hạnh là điều học theo truyền thống.", after: "“Tôi nên sống thế nào?” trở thành câu hỏi của triết học, và truyền thống cũng phải trả lời nó.",
-      ripples: [["Thế kỷ 4 TCN", "Plato, Xenophon và các học trò", "viết những cuộc trò chuyện của ông. Cái chết của ông thành một câu hỏi lớn cho triết học chính trị."], ["Từ thế kỷ 3 TCN", "Phái Khắc kỷ và phái Hoài nghi", "cùng nhận ông là hình mẫu, dù rất khác nhau."], ["1963", "Martin Luther King", "nhắc tới Socrates trong *Thư từ nhà tù Birmingham*, khi bảo vệ việc bất tuân luật bất công."], ["Ngày nay", "Lối dạy Socrates", "thầy hỏi để trò tự tìm ra, thay cho việc đọc câu trả lời."]],
+      ripples: [["Thế kỷ 4 TCN", "Plato, Xenophon và các học trò", "viết những cuộc trò chuyện của ông. Cái chết của ông thành một câu hỏi lớn cho triết học chính trị."], ["Từ thế kỷ 3 TCN", "Zeno xứ Citium, phái Khắc kỷ và phái Hoài nghi", "cùng nhận ông là hình mẫu, dù rất khác nhau."], ["1963", "Martin Luther King", "nhắc tới Socrates trong *Thư từ nhà tù Birmingham*, khi bảo vệ việc bất tuân luật bất công."], ["Ngày nay", "Lối dạy Socrates", "thầy hỏi để trò tự tìm ra, thay cho việc đọc câu trả lời."]],
     },
     src: [democracy, sep("sophists", "The Sophists"), thirty, { title: "The Plague at Athens, 430–427 BCE (World History Encyclopedia)", url: "https://www.worldhistory.org/article/939/the-plague-at-athens-430-427-bce/" }],
   },
@@ -267,7 +267,7 @@ export const depth = {
     ],
     impact: {
       before: "Muốn có hiểu biết chắc chắn, hãy quay khỏi thế giới luôn đổi này.", after: "Hãy quan sát, phân loại, tìm nguyên nhân. Tri thức chia thành các ngành, từ logic, sinh học, chính trị đến phê bình kịch, và cách chia ấy còn trong trường đại học hôm nay.",
-      ripples: [["Thế kỷ 11 và 12", "Avicenna và Averroes", "phát triển và chú giải ông trong thế giới Hồi giáo. Bản dịch tác phẩm của họ góp phần đưa ông trở lại Tây Âu."], ["1255", "Đại học Paris", "buộc sinh viên đọc mọi tác phẩm của Aristotle mà người ta biết."], ["Thế kỷ 13", "Thomas Aquinas", "nối ông với đức tin Kitô giáo, và gọi ông đơn giản là “Triết gia”."], ["Thế kỷ 17", "Galileo và khoa học mới", "phải phản bác vật lý của ông để đi tiếp."], ["Từ 1958", "Đạo đức học đức hạnh", "quay lại câu hỏi của ông: nên trở thành người thế nào, thay vì chỉ nên tuân theo luật nào."]],
+      ripples: [["Thế kỷ 11 và 12", "Ibn Sina và Ibn Rushd", "phát triển và chú giải ông trong thế giới Hồi giáo. Bản dịch tác phẩm của họ góp phần đưa ông trở lại Tây Âu."], ["1255", "Đại học Paris", "buộc sinh viên đọc mọi tác phẩm của Aristotle mà người ta biết."], ["Thế kỷ 13", "Thomas Aquinas", "nối ông với đức tin Kitô giáo, và gọi ông đơn giản là “Triết gia”."], ["Thế kỷ 17", "Galileo và khoa học mới", "phải phản bác vật lý của ông để đi tiếp."], ["Từ 1958", "Đạo đức học đức hạnh", "quay lại câu hỏi của ông: nên trở thành người thế nào, thay vì chỉ nên tuân theo luật nào."]],
     },
     src: [sep("aristotle-politics", "Aristotle’s Political Theory"), { title: "Chaeronea, 338 BCE (Livius)", url: "https://www.livius.org/articles/battle/chaeronea-338-bce/" }, sep("arabic-islamic-influence", "Influence of Arabic and Islamic Philosophy on the Latin West")],
   },
