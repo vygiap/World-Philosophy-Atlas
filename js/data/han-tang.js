@@ -349,7 +349,7 @@ export const era = {
     [["huineng"], "Thấy ngay trong mình"],
   ] },
   sel: "huineng",
-  lone: {
+  lone: { xuanzang: "Huyền Trang nối tiếp Thế Thân và các thầy Duy thức ở Ấn Độ, không nối tiếp ai trong những người Trung Hoa trên trang này.",
     dongzhongshu: "Đổng Trọng Thư nối tiếp Khổng Tử và Mạnh Tử, nhưng cái khung trời đất, âm dương của ông lấy từ nhiều nguồn ngoài Nho gia.",
     banzhao: "Ban Chiêu học từ cha và từ kinh *Lễ*. Bà không đáp lại riêng triết gia nào trên trang này, nhưng đem ý của Nho gia về việc học ra áp cho một nửa loài người mà họ quên.",
   },

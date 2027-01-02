@@ -266,7 +266,7 @@ export const era = {
     [["carvaka"], "Nếu không có kiếp sau"],
   ] },
   sel: "buddha",
-  lone: { uddalaka: "Uddālaka không đứng ở điểm khởi đầu. Trước ông là nhiều thế kỷ thánh ca Veda, trong đó đã có bài thơ hỏi rằng lúc đầu, trước cả có và không có, thì có gì." },
+  lone: { mahavira: "Mahāvīra nối tiếp một dòng tu khổ hạnh có trước ông, truyền thống Jain gắn với tên Pārśva. Các sa-môn cùng thời đáp lại ông nhiều hơn là ông đáp lại ai trên trang này.", uddalaka: "Uddālaka không đứng ở điểm khởi đầu. Trước ông là nhiều thế kỷ thánh ca Veda, trong đó đã có bài thơ hỏi rằng lúc đầu, trước cả có và không có, thì có gì." },
   spot: { uddalaka: [0, .3], yajnavalkya: [.24, .72], mahavira: [.56, .06], buddha: [.66, .58], carvaka: [1, .3] },
   links: [
     { from: "uddalaka", to: "yajnavalkya", kind: "follow", note: "Một đoạn kinh gọi Yājñavalkya là học trò của Uddālaka. Trong cuộc tranh luận ở triều đình Janaka, chính người thầy lại đứng lên chất vấn trò, rồi im lặng." },

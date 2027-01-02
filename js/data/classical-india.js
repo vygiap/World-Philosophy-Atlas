@@ -348,7 +348,7 @@ export const era = {
     [["dignaga", "dharmakirti"], "Dựng lại việc biết"],
   ] },
   sel: "nagarjuna",
-  lone: {
+  lone: { nagarjuna: "Long Thọ đáp lại các học phái Phật giáo thời trước mình, những người liệt kê các phần tử có thật của thế giới. Người ông trở về là Đức Phật, ở trang Ấn Độ cổ đại.",
     gita: "Chí Tôn Ca không trả lời riêng ai ở trang này. Nó gom lời dạy về cái tôi của các Upanishad, kỷ luật của người tập yoga và lòng kính yêu thần Kṛṣṇa vào một cuộc trò chuyện.",
   },
   spot: { gita: [0, .5], nagarjuna: [.3, .9], nyaya: [.34, .1], patanjali: [.54, .0], vasubandhu: [.58, .7], dignaga: [.8, .36], dharmakirti: [1, .7] },

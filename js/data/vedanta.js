@@ -344,7 +344,7 @@ export const era = {
     [["lalla"], "Hát cho mọi người"],
   ] },
   sel: "shankara",
-  lone: {},
+  lone: { shankara: "Śaṅkara đáp lại các Upanishad, phái nghi lễ Mīmāṃsā và các nhà Phật học, những người ở trước thời này.",},
   spot: { shankara: [0, .45], abhinavagupta: [.34, .04], ramanuja: [.5, .62], sriharsha: [.58, .28], madhva: [.78, .92], gangesha: [.9, .46], lalla: [1, .04] },
   links: [
     { from: "shankara", to: "abhinavagupta", kind: "oppose", note: "Cả hai nói chỉ có một ý thức. Với Śaṅkara, nó chỉ chứng kiến, và muôn vật không thật hẳn. Với Abhinavagupta, nó tự do và sáng tạo, và muôn vật là sự hiện ra thật của nó. Ta không chắc ông đã đọc kỹ Śaṅkara." },
