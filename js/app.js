@@ -37,7 +37,6 @@ const eraBy = Object.fromEntries(ready.map((e) => [e.id, e]));
 const by = Object.fromEntries(ready.flatMap((e) => e.people.map((p) => [p.id, { ...p, era: e }])));
 const allLinks = ready.flatMap((e) => e.links);
 const shortName = (id) => by[id].short ?? by[id].name;
-const eastSpan = `${wing("east").length} thời kỳ`, eastNote = "Hai dòng suy tư của Ấn Độ và Trung Hoa, bảy cánh cửa.";
 let era = greek;
 // Năm âm là trước Công nguyên
 const yr = (y) => y < 0 ? `${-y} <small>TCN</small>` : `${y}`;
@@ -61,14 +60,13 @@ function openDoors() {
   });
 }
 function homePage() {
-  const half = (side, to, img, name, span, list) => `<a class="${side}" href="#${to}"><img src="img/${img}-1800.webp" srcset="img/${img}-900.webp 900w, img/${img}-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" alt="" fetchpriority="high"><span><b>${name}</b><i>${span}</i><small>${list}</small></span></a>`;
-  main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết Học</h1><p class="lede">${Object.keys(by).length} người, hai cánh Đông và Tây, và những câu hỏi họ để lại. Chọn một cánh để bước vào.</p>
-    <nav class="ways" aria-label="Cách vào trang"><a href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a><a href="#ban-do-dong">Bản đồ phương Đông</a><a href="#ban-do-tay">Bản đồ phương Tây</a>${meetOpen ? `<a href="#doi-thoai">Đông gặp Tây</a>` : ""}<a href="#tu-dien">Từ điển</a></nav></div>
-    <div class="wings">${half("east", "phuong-dong", "forest", "Phương Đông", `${eastSpan}, ${headOf("east")} triết gia`, "Đức Phật, Mahāvīra, Khổng Tử, Lão Tử, Trang Tử…")}${half("west", "phuong-tay", "hero", "Phương Tây", `8 thời kỳ, ${headOf("west")} triết gia`, "Socrates, Plato, Descartes, Kant, Nietzsche, Arendt…")}</div></section>
-  <section class="wing" id="phuong-dong"><div class="wing-top"><h2>Phương Đông</h2><p>${eastNote}</p></div>${doors("an-do-co-dai")}</section>
-  ${meetOpen ? `<section class="wing meet-band" id="dong-gap-tay"><div class="wing-top"><h2>Đông gặp Tây</h2><p>Hai người ở hai đầu thế giới, cùng một câu hỏi. <a href="#doi-thoai">Xem ai đã thật sự gặp ai</a>.</p></div>${meetCards(by)}</section>` : ""}
-  <section class="wing" id="phuong-tay"><div class="wing-top"><h2>Phương Tây</h2><p>Hơn hai nghìn năm trăm năm, tám cánh cửa.</p></div>${doors("hy-lap")}</section>`;
-  openDoors();
+  // mỗi cánh một hàng cửa; cửa nào cũng hiện tên, rê chuột vào thì rộng ra và hiện câu hỏi của thời ấy
+  const row = (side, id, name, map) => `<section class="wing wing-row ${side}" id="${id}"><div class="row-top"><h2>${name}</h2><p>${wing(side).length} thời kỳ, ${headOf(side)} triết gia</p><a href="#${map}">Xem bản đồ</a></div>
+    <div class="tiles">${wing(side).map((e) => { const d = eraBy[e.id]; return `<a href="#${e.id}"><img src="img/${d.scene}-900.webp" srcset="img/${d.scene}-900.webp 900w, img/${d.scene}-1800.webp 1800w" sizes="(max-width: 1100px) 50vw, 40vw" alt=""><span><b>${e.name}</b><i>${e.span}</i><small>${d.lede.split("?")[0]}?</small></span></a>`; }).join("")}</div></section>`;
+  main.innerHTML = `<section class="home"><div class="intro-home"><div><h1 tabindex="-1">Chọn một thời kỳ để bước vào</h1><p>${Object.keys(by).length} triết gia Đông và Tây, và những câu hỏi họ để lại.</p></div><a class="btn" href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a></div>
+  ${row("east", "phuong-dong", "Phương Đông", "ban-do-dong")}
+  ${row("west", "phuong-tay", "Phương Tây", "ban-do-tay")}</section>
+  ${meetOpen ? `<section class="wing meet-band" id="dong-gap-tay"><div class="wing-top"><h2>Đông gặp Tây</h2><p>Hai người ở hai đầu thế giới, cùng một câu hỏi. <a href="#doi-thoai">Xem ai đã thật sự gặp ai</a>.</p></div>${meetCards(by)}</section>` : ""}`;
 }
 
 /* ---------- Trang thời kỳ ---------- */
