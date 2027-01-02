@@ -25,6 +25,7 @@ import { reading, second } from "./data/reading.js";
 import { kinBand, kinLines } from "./kin.js";
 import { guidePages, books, tagTerms } from "./pages.js";
 import { meetBand, meetCards, meetOpen, meetPage } from "./meet.js";
+import { selfPage } from "./self.js";
 import { rider, originArt, PRINT } from "./look.js";
 
 const main = document.querySelector("main");
@@ -342,7 +343,7 @@ function place() {
   if (!old) history.replaceState({ spot }, "");
   return old ? places[old] : undefined;
 }
-const guides = { ...guidePages({ by, eraBy, west: wing("west"), east: wing("east") }), ...(meetOpen ? { "doi-thoai": meetPage(by) } : {}) };
+const guides = { "cua-ban": selfPage({ by }), ...guidePages({ by, eraBy, west: wing("west"), east: wing("east") }), ...(meetOpen ? { "doi-thoai": meetPage(by) } : {}) };
 function route() {
   const id = location.hash.slice(1), p = by[id], g = Object.keys(guides).find((k) => id === k || id.startsWith(`${k}-`));
   if (id === "noi-dung" && view) return;

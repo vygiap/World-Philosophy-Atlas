@@ -28,6 +28,7 @@ rồi mở <http://localhost:8000>.
 - `js/meet.js`: trang đối thoại Đông và Tây, và dải nối trên trang triết gia. Dữ liệu ở `js/data/dialogues.js`, kiểu dáng ở `css/meet.css`. Mỗi mối nối mang một nhãn: đã gặp, còn tranh cãi, cùng câu hỏi. Đang tạm cất: đổi `meetOpen` trong `js/meet.js` thành `true` để mở lại.
 - Chữ Hán dùng phông `Han`, đã cắt còn những chữ có trong trang. Khi thêm chữ mới, lấy Noto Serif TC độ đậm 600 rồi cắt lại bằng `pyftsubset --text-file` thành `fonts/han-subset-600.woff2`.
 - `js/pages.js`: trang bắt đầu, bản đồ tám thời kỳ phương Tây, từ điển, và nút chạm xem nghĩa. Dữ liệu nằm ở `js/data/guide.js` và `js/data/glossary.js`.
+- `js/self.js`: trang "Bản đồ tư tưởng của bạn" (`#cua-ban`), đang chơi thử nên chưa có lối vào từ thanh trên. Tình huống, lập trường kèm nguồn và các cặp mâu thuẫn ở `js/data/self.js`, kiểu dáng ở `css/self.css`, cảnh 3D ở `art/tinhhuong.py`.
 - `js/data/reading.js`: sách đọc tiếp cho từng triết gia, và nguồn thứ hai.
 - `css/style.css`: khung chung, màu và viền của mỗi thời kỳ, chọn bằng `data-art`. `css/eras.css`: bố cục riêng của từng thời kỳ.
 
