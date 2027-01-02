@@ -7,6 +7,8 @@ import { era as baroque } from "./data/baroque.js";
 import { era as enlightenment } from "./data/enlightenment.js";
 import { era as nineteenth } from "./data/nineteenth.js";
 import { era as twentieth } from "./data/twentieth.js";
+import { era as earlyIndia } from "./data/early-india.js";
+import { era as classicalIndia } from "./data/classical-india.js";
 import { era as hundred } from "./data/hundred.js";
 import { figure, portrait, mark } from "./art.js";
 import { scene } from "./scenes.js";
@@ -24,13 +26,14 @@ import { rider, originArt, PRINT } from "./look.js";
 const main = document.querySelector("main");
 const $ = (s, el = main) => el.querySelector(s);
 const $$ = (s, el = main) => [...el.querySelectorAll(s)];
-const ready = [greek, roman, medieval, renaissance, baroque, enlightenment, nineteenth, twentieth, hundred];
+const ready = [greek, roman, medieval, renaissance, baroque, enlightenment, nineteenth, twentieth, earlyIndia, hundred, classicalIndia];
 const wing = (t) => eras.filter((e) => e.tradition === t), sideOf = (id) => eras.find((e) => e.id === id).tradition;
 const headOf = (t) => wing(t).reduce((n, e) => n + eraBy[e.id].people.length, 0);
 const eraBy = Object.fromEntries(ready.map((e) => [e.id, e]));
 const by = Object.fromEntries(ready.flatMap((e) => e.people.map((p) => [p.id, { ...p, era: e }])));
 const allLinks = ready.flatMap((e) => e.links);
 const shortName = (id) => by[id].short ?? by[id].name;
+const eastSpan = `${wing("east").length} thời kỳ`, eastNote = `${wing("east").map((e) => e.name).join(", ").replace(/, ([^,]+)$/, " và $1")} đã mở. Các thời sau sẽ mở dần.`;
 let era = greek;
 // Năm âm là trước Công nguyên
 const yr = (y) => y < 0 ? `${-y} <small>TCN</small>` : `${y}`;
@@ -57,8 +60,8 @@ function homePage() {
   const half = (side, to, img, name, span, list) => `<a class="${side}" href="#${to}"><img src="img/${img}-1800.webp" srcset="img/${img}-900.webp 900w, img/${img}-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" alt="" fetchpriority="high"><span><b>${name}</b><i>${span}</i><small>${list}</small></span></a>`;
   main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết Học</h1><p class="lede">${Object.keys(by).length} người, hai cánh Đông và Tây, và những câu hỏi họ để lại. Chọn một cánh để bước vào.</p>
     <nav class="ways" aria-label="Cách vào trang"><a href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a><a href="#ban-do">Bản đồ phương Tây</a>${meetOpen ? `<a href="#doi-thoai">Đông gặp Tây</a>` : ""}<a href="#tu-dien">Từ điển</a></nav></div>
-    <div class="wings">${half("east", "phuong-dong", "confucius", "Phương Đông", `${headOf("east")} triết gia đầu tiên`, "Khổng Tử, Lão Tử, Mặc Tử, Trang Tử, Hàn Phi…")}${half("west", "phuong-tay", "hero", "Phương Tây", `8 thời kỳ, ${headOf("west")} triết gia`, "Socrates, Plato, Descartes, Kant, Nietzsche, Arendt…")}</div></section>
-  <section class="wing" id="phuong-dong"><div class="wing-top"><h2>Phương Đông</h2><p>Cánh cửa đầu tiên mở vào thời Bách gia. Ấn Độ và các thời sau của Trung Hoa sẽ mở dần.</p></div>${doors("bach-gia")}</section>
+    <div class="wings">${half("east", "phuong-dong", "forest", "Phương Đông", `${eastSpan}, ${headOf("east")} triết gia`, "Đức Phật, Mahāvīra, Khổng Tử, Lão Tử, Trang Tử…")}${half("west", "phuong-tay", "hero", "Phương Tây", `8 thời kỳ, ${headOf("west")} triết gia`, "Socrates, Plato, Descartes, Kant, Nietzsche, Arendt…")}</div></section>
+  <section class="wing" id="phuong-dong"><div class="wing-top"><h2>Phương Đông</h2><p>${eastNote}</p></div>${doors("an-do-co-dai")}</section>
   ${meetOpen ? `<section class="wing meet-band" id="dong-gap-tay"><div class="wing-top"><h2>Đông gặp Tây</h2><p>Hai người ở hai đầu thế giới, cùng một câu hỏi. <a href="#doi-thoai">Xem ai đã thật sự gặp ai</a>.</p></div>${meetCards(by)}</section>` : ""}
   <section class="wing" id="phuong-tay"><div class="wing-top"><h2>Phương Tây</h2><p>Hơn hai nghìn năm trăm năm, tám cánh cửa.</p></div>${doors("hy-lap")}</section>`;
   openDoors();
@@ -96,7 +99,7 @@ const netBand = (next, east = sideOf(era.id) === "east") => `<section class="ban
 
   <section class="band clay" id="thoi-ky"><div class="in">
     <h2>${east ? meetOpen ? "Trong lúc ấy ở phương Tây" : "Các thời kỳ của triết học phương Đông" : "Tám thời kỳ của triết học phương Tây"}</h2>
-    <p>${east ? meetOpen ? "Khi Khổng Tử dạy học trò, Heraclitus đang viết về dòng sông. Hai bên không biết nhau, nhưng nhiều lần cùng chạm một câu hỏi." : "Bách gia là cánh cửa đầu tiên. Ấn Độ và các thời sau của Trung Hoa sẽ mở dần." : next ? `Cánh cửa tiếp theo là ${next.name}.` : `Bạn đã tới cánh cửa cuối cùng của phương Tây. Còn <a href="#phuong-dong">cánh Đông</a>.`}</p>
+    <p>${east ? meetOpen ? "Khi Khổng Tử dạy học trò, Heraclitus đang viết về dòng sông. Hai bên không biết nhau, nhưng nhiều lần cùng chạm một câu hỏi." : (next ? `Cánh cửa tiếp theo là ${next.name}. ` : "Bạn đang ở cánh cửa mới nhất. ") + "Các thời sau sẽ mở dần." : next ? `Cánh cửa tiếp theo là ${next.name}.` : `Bạn đã tới cánh cửa cuối cùng của phương Tây. Còn <a href="#phuong-dong">cánh Đông</a>.`}</p>
   </div>${east && meetOpen ? `<div class="meet-band"><div class="in">${meetCards(by)}</div></div>` : doors((next ?? era).id)}</section>`;
 
 /* ---------- Phong cách mới: mỗi thời kỳ một bố cục (bắt đầu từ Thế kỷ 19) ---------- */
@@ -116,7 +119,7 @@ const gist = () => {
   const g = eraCore[era.id], as = era.turns.as ?? "panels";
   return `<section class="band glaze gist as-${as}${as === "slips" ? " as-panels" : ""}" id="cot-loi-thoi-ky"><div class="in"><h2>Cốt lõi của thời kỳ</h2><p class="ask-big">${g.ask}</p>${as === "duo" ? `<p class="lede">Kéo thanh trượt để đi từ người này sang người kia.</p>` : ""}</div>
     ${turnArt[as](era.turns.items)}
-    <div class="in"><div class="left"><h3>Điều để lại</h3><p class="lede">${g.left}</p></div></div></section>`;
+    <div class="in"><div class="left"><h3>Điều để lại</h3><p class="lede">${md(g.left)}</p></div></div></section>`;
 };
 
 function eraHtml() {

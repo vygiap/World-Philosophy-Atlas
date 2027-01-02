@@ -25,7 +25,7 @@ export function guidePages({ by, eraBy, eras }) {
       <p>Gặp <b>chữ có gạch chấm</b>, chạm vào là hiện nghĩa. Mọi từ nằm trong <a href="#tu-dien">từ điển</a>.</p></div></div></section>
     <section class="band glaze"><div class="in"><h2>Chọn một đường đi</h2>
       <div class="tours">${tours.map(([t, d, ids]) => `<div><h3>${t}</h3><p>${d}</p><ol>${ids.map((id) => `<li><a href="#${id}">${face(id)}<span>${nm(id)}</span></a></li>`).join("")}</ol></div>`).join("")}</div>
-      <p class="also">Muốn đi theo thứ tự thời gian? <a href="#hy-lap">Bắt đầu từ Hy Lạp cổ đại</a>, hoặc <a href="#bach-gia">từ Bách gia Trung Hoa</a>.</p></div></section>
+      <p class="also">Muốn đi theo thứ tự thời gian? <a href="#hy-lap">Bắt đầu từ Hy Lạp cổ đại</a>, hoặc <a href="#an-do-co-dai">từ Ấn Độ cổ đại</a>.</p></div></section>
     <section class="band clay"><div class="in"><h2>Nếu chỉ mua một cuốn sách</h2>${books(overview)}</div></section>`;
 
   /* ---------- Bản đồ ---------- */
@@ -101,7 +101,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // "Ý niệm" viết hoa là của Plato; "ý niệm" viết thường là nghĩa thường ngày, nên không gắn
 const exact = new Set(["Ý niệm"]);
 // trang mà chữ ấy được dùng theo nghĩa khác
-const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales"], "Nguyên tử": ["the-ky-20"], "Duy lý": ["sextus"], "Chủ nghĩa thực dụng": ["la-ma"] };
+const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales", "buddha"], "Nguyên tử": ["the-ky-20"], "Duy lý": ["sextus"], "Chủ nghĩa thực dụng": ["la-ma"] };
 const plato = ["hy-lap", "plato", "aristotle", "parmenides", "protagoras", "plotinus"];
 const find = new RegExp(`(?<![\\p{L}\\p{N}])(${words.map(({ w }) => exact.has(w) ? esc(w) : `[${w[0].toLowerCase()}${w[0].toUpperCase()}]${esc(w.slice(1))}`).join("|")})(?![\\p{L}\\p{N}])`, "gu");
 const which = (s) => words.find(({ w }) => w === s || (!exact.has(w) && w.toLowerCase() === s.toLowerCase()))?.n;

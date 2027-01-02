@@ -1,6 +1,7 @@
 // Dữ liệu cho hình “Điều đã thay đổi”: ai đi trước, ai theo sau.
 
 // Năm đặt cạnh mỗi người: năm ra tác phẩm chính, hoặc khoảng thời gian họ đang dạy học
+import { eastWork, eastTone } from "./east.js";
 export const work = {
   pythagoras: [-530, "Khoảng 530 TCN"], heraclitus: [-500, "Khoảng 500 TCN"], parmenides: [-475, "Khoảng 475 TCN"],
   protagoras: [-440, "Khoảng 440 TCN"], socrates: [-430, "Khoảng 430 TCN"], democritus: [-420, "Khoảng 420 TCN"],
@@ -14,6 +15,7 @@ export const work = {
   james: [1907], husserl: [1900], russell: [1905], wittgenstein: [1921], heidegger: [1927], popper: [1934],
   sartre: [1943], beauvoir: [1949], arendt: [1958], rawls: [1971], foucault: [1975], nussbaum: [1986],
   confucius: [-495, "Khoảng 500 TCN"], laozi: [-300, "Trước 300 TCN"], mozi: [-430, "Khoảng 430 TCN"], mencius: [-320, "Khoảng 320 TCN"], huishi: [-330, "Khoảng 330 TCN"], zhuangzi: [-319, "Khoảng 320 TCN"], xunzi: [-260, "Khoảng 260 TCN"], hanfei: [-240, "Khoảng 240 TCN"],
+  ...eastWork,
 };
 // Khi lời đáp không nằm ở tác phẩm chính thì ghi năm của chính lời đáp ấy
 export const reply = {
@@ -35,4 +37,5 @@ export const tone = {
   james: "ffff", husserl: "ffff", russell: "ffff", wittgenstein: "fnfn", heidegger: "foff", popper: "oof", sartre: "ffof",
   arendt: "fnfn", beauvoir: "fofn", rawls: "ofof", foucault: "ffff", nussbaum: "nfnn",
   confucius: "ffffo", laozi: "fffn", mozi: "ofof", mencius: "offf", huishi: "onof", zhuangzi: "offn", xunzi: "fffo", hanfei: "ffff",
+  ...eastTone,
 };

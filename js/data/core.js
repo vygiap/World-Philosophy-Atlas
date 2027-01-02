@@ -1,5 +1,6 @@
 /* Phần cốt lõi: ba điều cần nhớ về mỗi triết gia, và tóm lược của từng thời kỳ.
    Câu đầu của mỗi người cũng hiện ở trang thời kỳ, nên phải tự đứng được một mình. */
+import { eastCore, eastEraCore } from "./east.js";
 export const core = {
   thales: [
     "Thế giới có một nguyên lý nằm ngay trong nó, và trí óc con người tìm ra được. Với Thales, đó là nước.",
@@ -326,6 +327,7 @@ export const core = {
     "Ai nắm thưởng và phạt thì người ấy nắm quyền. Xét việc thì so lời nói với kết quả.",
     "Hoàn cảnh đổi thì cách làm phải đổi. Nhưng ông không tìm được cách ràng buộc chính nhà vua.",
   ],
+  ...eastCore,
 };
 
 export const eraCore = {
@@ -365,4 +367,5 @@ export const eraCore = {
     ask: "Thiên hạ loạn, lấy gì để có trật tự?",
     left: "Tám câu trả lời còn sống tới nay: gương sáng, lễ nghi, lợi ích chung, lòng trắc ẩn, sự khéo léo, luật lệ. Về sau nhà Hán tôn Nho gia lên hàng đầu mà vẫn dùng cách của Pháp gia, còn Đạo gia giữ chỗ cho những ai muốn lùi lại một bước.",
   },
+  ...eastEraCore,
 };

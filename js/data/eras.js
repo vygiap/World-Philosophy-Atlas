@@ -9,5 +9,7 @@ export const eras = [
   { id: "khai-sang", tradition: "west", name: "Khai sáng", span: "Thế kỷ 18" },
   { id: "the-ky-19", tradition: "west", name: "Thế kỷ 19", span: "1800 – 1900" },
   { id: "the-ky-20", tradition: "west", name: "Thế kỷ 20 đến nay", span: "Từ 1900" },
+  { id: "an-do-co-dai", tradition: "east", name: "Ấn Độ cổ đại", span: "Khoảng 700 – 250 TCN" },
   { id: "bach-gia", tradition: "east", name: "Bách gia Trung Hoa", span: "551 – 221 TCN" },
+  { id: "an-do-kinh-dien", tradition: "east", name: "Ấn Độ thời kinh điển", span: "Khoảng 200 TCN – 660" },
 ];

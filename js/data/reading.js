@@ -1,5 +1,6 @@
 /* Đọc tiếp: mỗi triết gia một hoặc hai cuốn, [tên sách, bản in hoặc nơi đọc, vì sao nên đọc, địa chỉ nếu đọc miễn phí].
    Bản tiếng Việt chỉ ghi khi đã thấy trong danh mục thư viện, trang báo hoặc nhà xuất bản. */
+import { eastReading } from "./east.js";
 const G = (n) => `https://www.gutenberg.org/ebooks/${n}`;
 const FREE = "Tiếng Anh, đọc miễn phí ở Project Gutenberg";
 const EN = "Tiếng Anh";
@@ -80,6 +81,7 @@ export const reading = {
   zhuangzi: [["Trang Tử Nam Hoa kinh", "Tiếng Việt, Nxb Văn hoá, 2006", "Chỉ cần bảy thiên đầu là đủ cho nhiều năm."], ["Zhuangzi: The Inner Chapters, Robert Eno dịch", "Tiếng Anh, đọc miễn phí trên trang Indiana University", "Bản dịch có chú giải, viết cho sinh viên năm đầu.", "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/5dc89a23-c6bf-4190-a1e4-6762dc5359cc/content"]],
   xunzi: [["Tuân Tử, Giản Chi và Nguyễn Hiến Lê", "Tiếng Việt, Nxb Văn hoá, 1994", "Có phần giới thiệu dài và bản dịch các thiên chính. Nên đọc thiên “Tính ác” và “Thiên luận” trước."]],
   hanfei: [["Hàn Phi tử, Phan Ngọc dịch", "Tiếng Việt, Nxb Văn học, 1990", "Mở thiên “Hai cái cán” và “Năm loại mọt” trước. Ông kể chuyện rất có duyên."]],
+  ...eastReading,
 };
 
 /* Sách đọc cho cả hành trình, hiện ở trang bắt đầu */

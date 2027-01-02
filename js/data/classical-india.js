@@ -92,7 +92,7 @@ const people = [
     },
   },
   {
-    id: "nyaya", name: "Akṣapāda Gautama", short: "Gautama (Nyāya)", native: "Akṣapāda Gautama", lang: "sa-Latn", born: 100, died: 220, fuzzy: "bd", noAge: true,
+    id: "nyaya", name: "Akṣapāda Gautama", short: "Gautama", native: "Akṣapāda Gautama", lang: "sa-Latn", born: 100, died: 220, fuzzy: "bd", noAge: true,
     dates: "Nyāya-sūtra thành hình khoảng năm 200. Không biết gì chắc về chính tác giả", place: "Miền bắc Ấn Độ", school: "Nyāya (Chính lý)",
     tag: "Tin trước, kiểm tra khi có lý do",
     lead: "Nếu cứ phải chứng minh cái dùng để chứng minh, ta sẽ không bao giờ bắt đầu được. Các nhà Nyāya trả lời như những người thợ: hãy dùng cái cân. Khi thấy nó lệch thì đem nó ra cân.",

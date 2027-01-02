@@ -1,7 +1,7 @@
 # World-Philosophy-Atlas
 
 Atlas Triết Học: website tương tác bằng tiếng Việt về lịch sử triết học, gồm cánh Tây, cánh Đông và các trang đối thoại giữa hai bên.
-Cánh Tây có tám thời kỳ, từ Hy Lạp cổ đại tới nay. Cánh Đông mở đầu bằng Bách gia Trung Hoa. Mỗi thời kỳ lấy phong cách từ mỹ thuật của chính nó.
+Cánh Tây có tám thời kỳ, từ Hy Lạp cổ đại tới nay. Cánh Đông đã có Ấn Độ cổ đại, Bách gia Trung Hoa và Ấn Độ thời kinh điển. Mỗi thời kỳ lấy phong cách từ mỹ thuật của chính nó.
 
 ## Chạy thử
 
@@ -23,6 +23,7 @@ rồi mở <http://localhost:8000>.
 - `js/live.js`: khói, lá, sao, đèn chuyển động nhẹ trong cảnh. Tự tắt khi máy chọn giảm chuyển động.
 - `js/scenes.js`: danh sách cảnh và lời mô tả ảnh. Ảnh nằm trong `img/`.
 - `js/figures.js`: chân dung (gốm Hy Lạp dạng SVG, các thời kỳ sau là ảnh `img/bust-*.webp`).
+- `js/data/east.js`: danh sách thời kỳ phương Đông mang sẵn phần đi kèm (cốt lõi, sách đọc tiếp, từ điển, sơ đồ người trước người sau).
 - `js/data/core.js`: ba điều cốt lõi về mỗi triết gia, và tóm lược của từng thời kỳ.
 - `js/meet.js`: trang đối thoại Đông và Tây, và dải nối trên trang triết gia. Dữ liệu ở `js/data/dialogues.js`, kiểu dáng ở `css/meet.css`. Mỗi mối nối mang một nhãn: đã gặp, còn tranh cãi, cùng câu hỏi. Đang tạm cất: đổi `meetOpen` trong `js/meet.js` thành `true` để mở lại.
 - Chữ Hán dùng phông `Han`, đã cắt còn những chữ có trong trang. Khi thêm chữ mới, lấy Noto Serif TC độ đậm 600 rồi cắt lại bằng `pyftsubset --text-file` thành `fonts/han-subset-600.woff2`.
@@ -46,10 +47,10 @@ python modern.py 1800 1125 40 modern sartre   # cảnh 3D, ra art/out/
 python towebp.py modern sartre                # đổi sang WebP trong img/
 ```
 
-Cảnh của từng thời kỳ: `scenes.py` (Hy Lạp), `rome.py`, `medieval.py`, `renaissance.py`, `baroque.py` (thế kỷ 17), `enlight.py`, `industry.py` (thế kỷ 19), `modern.py` (thế kỷ 20), `hundred.py` (Bách gia Trung Hoa, gồm cả cảnh kể tư tưởng).
+Cảnh của từng thời kỳ: `scenes.py` (Hy Lạp), `rome.py`, `medieval.py`, `renaissance.py`, `baroque.py` (thế kỷ 17), `enlight.py`, `industry.py` (thế kỷ 19), `modern.py` (thế kỷ 20), `hundred.py` (Bách gia Trung Hoa) và `india.py` (Ấn Độ cổ đại), `kinhdien.py` (Ấn Độ thời kinh điển), ba tệp sau gồm cả cảnh kể tư tưởng.
 
 Cảnh kể tư tưởng chính của từng triết gia: `ideas.py` (thế kỷ 19) và `ideas_*.py` cho các thời kỳ khác, dùng chung nhân vật trong `cast.py`. Cảnh của sáu người thêm sau (Protagoras, Maimonides, Berkeley, James, Popper, Nussbaum) nằm trong `six.py`.
-Chân dung: `portraits_*.js` vẽ hình nửa người bằng SVG, rồi `portraits.py` in lại theo lối khảm, kính màu, khắc gỗ, sơn dầu, khắc đồng, áp phích hoặc tranh lụa. Hy Lạp và thế kỷ 19 có tệp `.py` riêng.
+Chân dung: `portraits_*.js` vẽ hình nửa người bằng SVG, rồi `portraits.py` in lại theo lối khảm, kính màu, khắc gỗ, sơn dầu, khắc đồng, áp phích, tranh lụa hoặc phù điêu. Hy Lạp và thế kỷ 19 có tệp `.py` riêng.
 
 ## Về nội dung
 

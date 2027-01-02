@@ -1,5 +1,6 @@
 /* Từ điển: [từ, tên tiếng Anh, nghĩa, người nên xem, các cách viết khác trong bài].
    Chữ trong bài khớp với từ (hoặc cách viết khác) sẽ thành nút chạm để xem nghĩa, mỗi từ một lần trong một trang. */
+import { eastTerms } from "./east.js";
 export const glossary = [
   ["Ataraxia", "ataraxia", "Lòng yên, không bị lo sợ khuấy động. Epicurus và các nhà hoài nghi đều coi đó là đích đến, dù đi bằng hai đường khác nhau.", ["epicurus", "sextus"]],
   ["Bản chất", "essence", "Điều làm một vật là chính nó. Mất điều ấy thì nó không còn là nó nữa. Một chiếc ghế sơn lại vẫn là ghế, nhưng ghế không ngồi được thì đáng ngờ.", ["aristotle", "avicenna", "sartre"]],
@@ -68,4 +69,5 @@ export const glossary = [
   ["Quân tử", "exemplary person", "Chữ Hán 君子. Vốn chỉ con nhà quý tộc. Khổng Tử dùng nó cho người đã tự rèn mình thành tốt.", ["confucius", "xunzi"]],
   ["Tứ đoan", "four sprouts", "Chữ Hán 四端. Bốn cái mầm Mạnh Tử thấy trong lòng mỗi người: thương xót, hổ thẹn, nhường nhịn, biết phải trái.", ["mencius"]],
   ["Vô vi", "non-action, wuwei", "Chữ Hán 無為. Không phải ngồi yên, mà là làm không cưỡng ép, không thêm thắt theo lòng tham của mình.", ["laozi", "hanfei"]],
+  ...eastTerms,
 ].map(([t, en, d, who, alt = []]) => ({ t, en, d, who, alt }));

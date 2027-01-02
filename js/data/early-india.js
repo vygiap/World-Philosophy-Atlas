@@ -56,7 +56,7 @@ const people = [
     },
   },
   {
-    id: "yajnavalkya", name: "Yājñavalkya và Gārgī", native: "Yājñavalkya · Gārgī Vācaknavī", lang: "sa-Latn", born: -680, died: -580, fuzzy: "bd", noAge: true,
+    id: "yajnavalkya", name: "Yājñavalkya và Gārgī", short: "Yājñavalkya", native: "Yājñavalkya · Gārgī Vācaknavī", lang: "sa-Latn", born: -680, died: -580, fuzzy: "bd", noAge: true,
     dates: "Nhân vật trong các Upanishad sớm, khoảng thế kỷ 7 – 6 TCN", place: "Xứ Videha, nay thuộc Bihar và Nepal", school: "Upanishad",
     tag: "Ai đang nhìn qua mắt bạn?",
     lead: "Vua treo giải một nghìn con bò sừng đeo vàng cho người thông thái nhất. Chưa ai kịp tranh luận, Yājñavalkya đã bảo học trò dắt bò về. Tám người đứng lên chất vấn ông. Người hỏi sắc nhất là một phụ nữ.",
@@ -279,8 +279,7 @@ export const era = {
   ],
 };
 
-/* Phần đi kèm. Khi thời kỳ này có tranh và được mở trong js/app.js, các mục dưới đây nhập vào
-   core.js, reading.js, glossary.js và kin.js. Trước đó tools/draft.mjs dùng chúng cho bản đọc thử. */
+/* Phần đi kèm: js/data/east.js đưa các mục dưới đây vào core.js, reading.js, glossary.js và kin.js */
 export const extra = {
   ask: "Cái tôi là gì, và làm sao thoát khỏi khổ?",
   left: "Ba chữ mà mọi cuộc tranh luận về sau ở Ấn Độ đều phải nhắc tới: *ātman* (cái tôi), *karma* (việc làm và hậu quả), *mokṣa* (giải thoát). Người sau có thể nhận hay bác, nhưng không thể bỏ qua. Cùng với chúng là một thói quen: trước khi nói điều mình tin, hãy kể lại cho đúng lời của người phản đối.",
@@ -301,13 +300,13 @@ export const extra = {
     carvaka: [["Studies on the Cārvāka/Lokāyata, Ramkrishna Bhattacharya", "Tiếng Anh, Anthem Press", "Gom các câu còn sót và gỡ từng điều người ta hay gán cho phái này."]],
   },
   terms: [
-    ["Ahiṃsā", "non-violence", "Không làm hại sinh vật nào, bằng việc làm, lời nói hay ý nghĩ. Lời nguyện đầu tiên của người tu Jain, và là một điều răn chung của nhiều truyền thống Ấn Độ.", ["mahavira", "buddha"], ["không hại"]],
+    ["Ahiṃsā", "non-violence", "Không làm hại sinh vật nào, bằng việc làm, lời nói hay ý nghĩ. Lời nguyện đầu tiên của người tu Jain, và là một điều răn chung của nhiều truyền thống Ấn Độ.", ["mahavira", "buddha"]],
     ["Ājīvika", "Ajivikas", "Phái của Makkhali Gosāla, tin rằng mọi sự đã được định sẵn. Từng đông người theo dưới thời Maurya, nay không còn kinh sách nào của chính họ.", ["mahavira"]],
     ["Anekāntavāda", "many-sidedness", "Thuyết của các triết gia Jain: thực tại có nhiều mặt, nên mỗi câu nói chỉ đúng theo một mặt nào đó.", ["mahavira"]],
     ["Ātman", "self", "Chữ Sanskrit chỉ cái tôi sâu nhất của một người, khác với thân thể, tên tuổi và tính nết.", ["uddalaka", "yajnavalkya"], ["tự ngã"]],
     ["Brahman", "brahman", "Trong Upanishad, thực tại nền tảng của mọi sự. Đừng lẫn với Bà-la-môn (brahmin), giới tư tế, hay Brahmā, một vị thần.", ["yajnavalkya"]],
     ["Duyên khởi", "dependent arising", "Tiếng Pali: paṭicca-samuppāda. Mọi sự sinh ra nhờ điều kiện và hết khi điều kiện hết.", ["buddha"]],
-    ["Karma (nghiệp)", "karma", "Nghĩa đen là việc làm. Về sau chỉ việc làm cùng hậu quả của nó, kéo dài qua nhiều kiếp. Mỗi học phái hiểu một cách.", ["yajnavalkya", "mahavira", "buddha"], ["karma", "nghiệp"]],
+    ["Karma (nghiệp)", "karma", "Nghĩa đen là việc làm. Về sau chỉ việc làm cùng hậu quả của nó, kéo dài qua nhiều kiếp. Mỗi học phái hiểu một cách.", ["yajnavalkya", "mahavira", "buddha"], ["karma"]],
     ["Neti neti", "not thus, not thus", "“Không phải thế này, không phải thế kia.” Cách nói về cái tôi bằng việc gạt đi những gì nó không phải.", ["yajnavalkya"]],
     ["Sa-môn", "śramaṇa", "Người bỏ nhà sống khất thực để tìm giải thoát, không theo uy quyền của Veda.", ["mahavira", "buddha"]],
     ["Upanishad", "Upaniṣads", "Những bản văn khép lại kho kinh Veda, ghi các cuộc hỏi đáp về cái tôi và thực tại. Các bản cổ nhất có từ khoảng thế kỷ 7 – 6 TCN.", ["uddalaka", "yajnavalkya"]],
