@@ -162,7 +162,7 @@ const people = [
       ],
       impact: {
         before: "Triết học được dạy trong trường, tranh luận giữa các thầy.", after: "Triết học cũng có thể là một cuốn sổ tay: tự nói chuyện với mình để sống tốt hơn mỗi ngày.",
-        ripples: [["1559", "Bản in đầu tiên", "của *Suy tưởng* ra đời, mười bốn thế kỷ sau khi ông viết."], ["Thế kỷ 16", "Montaigne", "viết theo một tinh thần gần gũi: quan sát chính mình. Hai người không nối trực tiếp với nhau."], ["1859", "John Stuart Mill", "nêu ông làm ví dụ trong *Bàn về tự do*: ngay cả người sáng suốt như thế cũng bách hại người khác niềm tin, nên không ai được coi mình là không thể sai."], ["Ngày nay", "Độc giả phổ thông", "vẫn đọc ông nhiều hơn hầu hết triết gia cổ đại khác."]],
+        ripples: [["1558", "Bản in đầu tiên", "của *Suy tưởng* ra đời, mười bốn thế kỷ sau khi ông viết."], ["Thế kỷ 16", "Montaigne", "viết theo một tinh thần gần gũi: quan sát chính mình. Hai người không nối trực tiếp với nhau."], ["1859", "John Stuart Mill", "nêu ông làm ví dụ trong *Bàn về tự do*: ngay cả người sáng suốt như thế cũng bách hại người khác niềm tin, nên không ai được coi mình là không thể sai."], ["Ngày nay", "Độc giả phổ thông", "vẫn đọc ông nhiều hơn hầu hết triết gia cổ đại khác."]],
       },
       src: [wp("Antonine_Plague", "Antonine Plague"), wp("Marcus_Aurelius", "Marcus Aurelius")],
     },

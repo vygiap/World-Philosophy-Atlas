@@ -41,12 +41,13 @@ export function guidePages({ by, eraBy, eras }) {
     const draw = () => {
       const tall = mq.matches, L = 1600, H = tall ? 390 : 560, long = tall ? 1500 : L;
       // thời kỳ có nhiều người trong mạch này thì được rộng hơn
-      const room = eras.map((e) => Math.max(1, .6 * on.steps.filter(([id]) => by[id].era.id === e.id).length)), unit = long / room.reduce((a, b) => a + b);
+      const room = eras.map((e) => Math.max(1.1, .6 * on.steps.filter(([id]) => by[id].era.id === e.id).length)), unit = long / room.reduce((a, b) => a + b);
       const wide = room.map((x) => x * unit), from = wide.map((_, i) => wide.slice(0, i).reduce((a, b) => a + b, 0));
       // vị trí dọc theo thời gian: mỗi thời kỳ một khoang, người trong khoang cách đều nhau
       const spots = (t) => t.steps.map(([id], n) => {
         const e = eras.findIndex((x) => x.id === by[id].era.id), mates = t.steps.filter(([o]) => by[o].era.id === by[id].era.id).map(([o]) => o);
-        const a = from[e] + (mates.indexOf(id) + .5) / mates.length * wide[e] - (tall ? 10 : 0), k = threads.indexOf(t);
+        const raw = from[e] + (mates.indexOf(id) + .5) / mates.length * wide[e] - (tall ? 10 : 0), pad = tall ? 46 : Math.max(52, nm(id).length * 5.6);
+        const a = tall ? Math.max(pad, raw) : Math.min(from[e] + wide[e] - pad, Math.max(from[e] + pad, raw)), k = threads.indexOf(t);
         const mid = tall ? 235 : 300, b = mid + (n % 2 ? 1 : -1) * (tall ? 62 : 92) + Math.sin(k * 2.1 + n * .7) * 16;
         return { id, a, b };
       });
@@ -97,7 +98,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // "Ý niệm" viết hoa là của Plato; "ý niệm" viết thường là nghĩa thường ngày, nên không gắn
 const exact = new Set(["Ý niệm"]);
 // trang mà chữ ấy được dùng theo nghĩa khác
-const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales"], "Nguyên tử": ["the-ky-20"] };
+const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales"], "Nguyên tử": ["the-ky-20"], "Duy lý": ["sextus"], "Chủ nghĩa thực dụng": ["la-ma"] };
 const plato = ["hy-lap", "plato", "aristotle", "parmenides", "protagoras", "plotinus"];
 const find = new RegExp(`(?<![\\p{L}\\p{N}])(${words.map(({ w }) => exact.has(w) ? esc(w) : `[${w[0].toLowerCase()}${w[0].toUpperCase()}]${esc(w.slice(1))}`).join("|")})(?![\\p{L}\\p{N}])`, "gu");
 const which = (s) => words.find(({ w }) => w === s || (!exact.has(w) && w.toLowerCase() === s.toLowerCase()))?.n;
@@ -134,6 +135,13 @@ addEventListener("click", (e) => {
   const below = r.bottom + 10 + h < innerHeight || r.top < h + 70;
   tip.style.left = `${scrollX + Math.max(12, Math.min(wide - w - 12, r.left + r.width / 2 - w / 2))}px`;
   tip.style.top = `${scrollY + (below ? r.bottom + 10 : r.top - h - 10)}px`;
+});
+addEventListener("resize", shut);
+// ô nghĩa nằm cuối trang, nên phím Tab phải đưa vào rồi đưa về đúng chỗ
+addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || !owner) return;
+  if (document.activeElement === owner && !e.shiftKey) { e.preventDefault(); tip.querySelector("a").focus(); }
+  else if (tip.contains(document.activeElement)) { e.preventDefault(); const b = owner; shut(); b.focus(); }
 });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && owner) { const b = owner; shut(); b.focus(); } });
 addEventListener("hashchange", shut);

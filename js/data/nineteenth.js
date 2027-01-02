@@ -101,7 +101,7 @@ const people = [
       ctx: {
         h: "Nước Anh của nhà máy và quốc hội",
         p: [
-          "London thời Mill là thành phố lớn nhất thế giới và bẩn vào loại nhất. Trẻ con làm việc trong nhà máy. Chỉ một phần nhỏ đàn ông có quyền bầu cử. Jeremy Bentham, bạn của cha ông, đề nghị một thước đo đơn giản cho mọi luật lệ: nó đem lại bao nhiêu hạnh phúc cho bao nhiêu người?",
+          "London thời Mill là thành phố lớn nhất thế giới và bẩn vào loại nhất. Trẻ con làm việc trong nhà máy. Chỉ một phần nhỏ đàn ông có quyền bầu cử. Jeremy Bentham, bạn của cha ông và là người thầy của ông, đề nghị một thước đo đơn giản cho mọi luật lệ: nó đem lại bao nhiêu hạnh phúc cho bao nhiêu người?",
           "Cha ông, James Mill, nuôi con theo đúng lý thuyết ấy. Năm hai mươi tuổi, John tự hỏi: nếu mọi cải cách mình mơ đều thành hiện thực, mình có hạnh phúc không? Câu trả lời là không, và ông rơi vào trầm cảm. Thơ của Wordsworth kéo ông ra. Năm 1830 ông gặp Harriet Taylor, đã có chồng. Họ là bạn tri kỷ hai mươi mốt năm trước khi có thể cưới nhau, và ông nói bà cùng nghĩ ra nhiều ý trong sách mình.",
         ],
         ev: [[1809, "Ông bắt đầu học tiếng Hy Lạp, lúc ba tuổi."], [1826, "Ông suy sụp tinh thần."], [1832, "Đạo luật Cải cách mở rộng quyền bầu cử ở Anh thêm một chút."], [1851, "Ông cưới Harriet Taylor. Cùng năm, Đại Triển lãm mở trong Cung điện Pha lê."], [1859, "*Bàn về tự do* ra đời, một năm sau khi Harriet mất. Cùng năm, Darwin in *Nguồn gốc các loài*."], [1865, "Ông vào Quốc hội. Năm sau ông trình kiến nghị đòi quyền bầu cử cho phụ nữ."], [1869, "*Sự khuất phục của phụ nữ* ra đời."]],
@@ -269,7 +269,7 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-19", art: "litho", scene: "industry", night: true, title: "Thế kỷ 19",
+  id: "the-ky-19", art: "litho", scene: "industry", title: "Thế kỷ 19",
   lede: "Lịch sử, xã hội và cá nhân đi về đâu? Đường sắt chạy, ống khói nhả khói, các đế quốc phình ra, và triết học thôi tin rằng mọi sự sẽ tự tốt đẹp.",
   people, min: 1765, max: 1905,
   events: [

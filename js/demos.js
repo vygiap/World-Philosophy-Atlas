@@ -124,22 +124,25 @@ export const demos = {
     end: "Ông không bảo phải bỏ hết phong tục. Ông chỉ muốn ta biết cái nào là cái nào.",
   }),
   retro: {
-    html: `<div><h2>Vì sao Hoả tinh đi lùi?</h2><p>Kéo thanh trượt để thời gian trôi. Đường kẻ nối mắt ta với Hoả tinh và chiếu lên nền sao. Khi trái đất vượt qua ở vòng trong, hình chiếu đổi chiều.</p><input type="range" min="0" max="300" value="60" aria-label="Thời gian"><div class="ends"><span>Trước</span><span>Sau</span></div><p class="verdict" aria-live="polite"></p><p class="about"></p></div>
-      <svg viewBox="0 0 600 460" role="img" aria-label="Sơ đồ mặt trời, trái đất và Hoả tinh"><path d="M560 20V440" stroke="var(--soft)" stroke-width="26"/><g fill="var(--slip)">${Array.from({ length: 14 }, (_, i) => `<circle cx="${553 + (i * 7) % 16}" cy="${34 + i * 30}" r="2.5"/>`).join("")}</g>
+    html: `<div><h2>Vì sao Hoả tinh đi lùi?</h2><p>Kéo thanh trượt để thời gian trôi. Đường kẻ là hướng mắt ta nhìn Hoả tinh. Khung bên phải là nền sao, nơi Hoả tinh để lại vệt đường đi. Khi trái đất vượt qua ở vòng trong, vệt ấy đổi chiều.</p><input type="range" min="0" max="300" value="110" aria-label="Thời gian"><div class="ends"><span>Trước</span><span>Sau</span></div><p class="verdict" aria-live="polite"></p><p class="about"></p></div>
+      <svg viewBox="-10 0 620 460" role="img" aria-label="Sơ đồ mặt trời, trái đất và Hoả tinh, bên cạnh là đường đi của Hoả tinh trên nền sao"><rect x="462" y="34" width="138" height="406" fill="var(--soft)"/><text x="531" y="22" text-anchor="middle" fill="var(--slip)">Nền sao</text><g fill="var(--slip)" opacity=".7">${Array.from({ length: 26 }, (_, i) => `<circle cx="${(470 + (i * .7549 % 1) * 122).toFixed()}" cy="${(46 + (i * .5698 % 1) * 382).toFixed()}" r="${1.4 + i % 3 * .5}"/>`).join("")}</g>
       <circle cx="170" cy="230" r="110" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="170" cy="230" r="172" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="170" cy="230" r="26" fill="var(--fig)"/><text x="170" y="282" text-anchor="middle" fill="var(--slip)">Mặt trời</text>
-      <path class="trail" fill="none" stroke="var(--fig)" stroke-width="3"/><path class="ray" stroke="var(--slip)" stroke-width="2" stroke-dasharray="6 6"/><circle class="e" r="13" fill="#7fb4d8"/><circle class="m" r="10" fill="#e0603a"/><circle class="p" cx="560" r="9" fill="#e0603a" stroke="var(--slip)" stroke-width="3"/></svg>`,
+      <path class="trail" fill="none" stroke="var(--fig)" stroke-width="4" stroke-linecap="round"/><path class="ray" stroke="var(--slip)" stroke-width="2" stroke-dasharray="6 6"/><circle class="e" r="13" fill="#7fb4d8"/><circle class="m" r="10" fill="#e0603a"/><circle class="p" r="9" fill="#e0603a" stroke="var(--slip)" stroke-width="3"/></svg>`,
     run(el) {
       const input = el.querySelector("input"), q = (s) => el.querySelector(s);
+      // Các ngôi sao ở xa vô cùng, nên chỗ của Hoả tinh trên nền sao chỉ tuỳ vào hướng nhìn.
+      // Chiều ngang của khung là thời gian, chiều dọc là hướng nhìn.
       const at = (d) => {
         const a = (d - 150) / 365.25 * 2 * Math.PI, b = (d - 150) / 687 * 2 * Math.PI;
         const ex = 170 + 110 * Math.cos(a), ey = 230 - 110 * Math.sin(a), mx = 170 + 172 * Math.cos(b), my = 230 - 172 * Math.sin(b);
-        return { ex, ey, mx, my, py: 230 + (Math.atan2(my - ey, mx - ex)) * 190 };
+        return { ex, ey, mx, my, px: 476 + d / 300 * 110, py: 237 + Math.atan2(my - ey, mx - ex) * 250 };
       };
       const show = () => {
-        const d = +input.value, c = at(d), v = at(d + 1).py - c.py, back = v > 0.15, still = Math.abs(v) <= 0.15;
-        for (const [k, x, y] of [[".e", c.ex, c.ey], [".m", c.mx, c.my]]) { q(k).setAttribute("cx", x); q(k).setAttribute("cy", y); }
-        q(".p").setAttribute("cy", Math.max(24, Math.min(436, c.py)));
-        q(".ray").setAttribute("d", `M${c.ex} ${c.ey}L${c.mx} ${c.my}L560 ${Math.max(24, Math.min(436, c.py))}`);
+        const d = +input.value, c = at(d), v = at(d + 1).py - c.py, back = v > 0.2, still = Math.abs(v) <= 0.2;
+        for (const [k, x, y] of [[".e", c.ex, c.ey], [".m", c.mx, c.my], [".p", c.px, c.py]]) { q(k).setAttribute("cx", x); q(k).setAttribute("cy", y); }
+        const dx = c.mx - c.ex, dy = c.my - c.ey, far = Math.min((450 - c.ex) / dx, dy ? ((dy > 0 ? 450 : 10) - c.ey) / dy : Infinity);
+        q(".ray").setAttribute("d", `M${c.ex} ${c.ey}L${c.ex + dx * far} ${c.ey + dy * far}`);
+        q(".trail").setAttribute("d", Array.from({ length: Math.floor(d / 3) + 1 }, (_, i) => { const s = at(i * 3); return `${i ? "L" : "M"}${s.px.toFixed(1)} ${s.py.toFixed(1)}`; }).join("") + `L${c.px} ${c.py}`);
         q(".verdict").textContent = still ? "Hoả tinh như dừng lại" : back ? "Hoả tinh đi lùi" : "Hoả tinh đi tới";
         q(".about").textContent = back ? "Hoả tinh vẫn đi đều một chiều. Chính chúng ta đang vượt qua nó." : still ? "Hướng nhìn của ta vừa đổi chiều." : "Trên nền sao, nó tiến dần về một phía.";
       };
