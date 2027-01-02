@@ -281,10 +281,10 @@ export const era = {
     h: "Vì sao Nho gia sống lại?", p: "Năm trăm năm trước đó, trí óc hay nhất ở Trung Hoa phần lớn theo Phật. Đây là năm điều đã đổi.",
     items: [
       { id: "exam", label: "Thi cử", p: "Nhà Tống mở rộng khoa thi. Con nhà thường có thể thành quan bằng việc học.", so: "Hàng trăm nghìn người đọc cùng những cuốn sách. Ai giải thích được chúng thì nói được với cả nước.", but: "Khi lời giải thích thành đáp án, nó chết dần. Vương Dương Minh và Lý Chí lớn lên trong cái chết ấy." },
-      { id: "print", label: "Sách in", p: "Ván khắc làm sách rẻ và nhiều. Học trò nghèo cũng có thể có sách riêng.", so: "Chu Hi viết cho người tự học. Lý Chí trở thành một trong những tác giả ăn khách đầu tiên.", but: "Chu Hi lo rằng sách nhiều quá thì không ai còn đọc kỹ." },
+      { id: "press", label: "Sách in", p: "Ván khắc làm sách rẻ và nhiều. Học trò nghèo cũng có thể có sách riêng.", so: "Chu Hi viết cho người tự học. Lý Chí trở thành một trong những tác giả ăn khách đầu tiên.", but: "Chu Hi lo rằng sách nhiều quá thì không ai còn đọc kỹ." },
       { id: "buddhism", label: "Người thầy không được nhắc tên", p: "Hầu hết các nhà Nho lớn từng học Phật nhiều năm.", so: "Ngồi yên, bản tính trong sáng, lý hiện trong từng vật: họ lấy những thứ ấy về và đặt vào trong gia đình và triều đình.", but: "Họ thường chê đạo Phật rất gắt. Người ta hay gắt nhất với người mình mang ơn." },
       { id: "academy", label: "Học viện", p: "Những ngôi trường tư ở nơi núi non, có nội quy, có sách, có giảng và cãi nhau.", so: "Có chỗ để học mà không chỉ vì thi, và để phê bình triều đình.", but: "Triều đình nhiều lần đóng cửa học viện, nhất là cuối đời Minh." },
-      { id: "loss", label: "Mất nước hai lần", p: "Năm 1127 và năm 1644, người từ phía bắc chiếm trung nguyên.", so: "Mỗi lần như thế, người có học hỏi lại từ gốc. Chu Hi ra đời từ lần thứ nhất, Hoàng Tông Hi từ lần thứ hai.", but: "Đổ cho triết học làm mất nước là quá dễ. Khí hậu, thuế má và quân đội cũng có phần của chúng." },
+      { id: "fallen", label: "Mất nước hai lần", p: "Năm 1127 và năm 1644, người từ phía bắc chiếm trung nguyên.", so: "Mỗi lần như thế, người có học hỏi lại từ gốc. Chu Hi ra đời từ lần thứ nhất, Hoàng Tông Hi từ lần thứ hai.", but: "Đổ cho triết học làm mất nước là quá dễ. Khí hậu, thuế má và quân đội cũng có phần của chúng." },
     ],
   },
   explorer: {

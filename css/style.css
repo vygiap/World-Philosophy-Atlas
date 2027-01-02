@@ -34,6 +34,10 @@
 [data-art=sanchi] { --base: #f0dcba; --accent: #f2b04a; --black: #2a130c; --dark: #213d33; --white: #fdf2dc; --line: #7f9a72;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 5C17 8 17 16 12 19C7 16 7 8 12 5ZM0 5C5 8 5 16 0 19M24 5C19 8 19 16 24 19' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
 [data-art=sanchi] .clay { --wine: #a33d1c; --soft: #dcc093; } [data-art=sanchi] .glaze { --wine: #a8451f; --soft: #355a49; }
+/* Tống, Minh, Thanh: giấy bản, mực, lam chì của núi xa, son của con dấu */
+[data-art=shanshui] { --base: #e9e2cd; --accent: #edb98c; --black: #1c2023; --dark: #2c3b41; --white: #f8f2e2; --line: #8fa5a2;
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M0 18L6 8L10 14L15 5L20 13L24 9M4 18H20' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-art=shanshui] .clay { --wine: #a4331f; --soft: #cbcbb7; } [data-art=shanshui] .glaze { --wine: #a4331f; --soft: #4a6067; }
 /* Vedānta: đồng đúc Chola, đá hoa cương ấm, xanh gỉ đồng */
 [data-art=chola] { --base: #ecd9b8; --accent: #e8a94c; --black: #21150f; --dark: #3d2a24; --white: #fcefd6; --line: #6fa08c;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 4C17 9 17 13 15 18H9C7 13 7 9 12 4ZM0 9C3 12 3 15 2 18M24 9C21 12 21 15 22 18M12 10V15' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
