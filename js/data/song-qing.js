@@ -85,7 +85,7 @@ const people = [
       ],
       impact: {
         before: "Nho gia có năm bộ kinh khó, mỗi người đọc một mảnh.", after: "Có *Tứ thư*, một thứ tự học rõ ràng, và một khung chung để nghĩ về trời, người, vật.",
-        ripples: [["Thế kỷ 14 – 16", "Các nhà Nho Triều Tiên", "như Yi Hwang và Yi I đào sâu thuyết lý khí tới mức tinh tế chưa từng có."], ["Từ thế kỷ 15", "Triều Lê ở Việt Nam", "tổ chức thi cử theo sách của ông. Ba bốn trăm năm học trò Việt đọc Khổng Mạnh qua mắt Chu Hi."], ["Thế kỷ 16", "Vương Dương Minh", "lớn lên với sách của ông, rồi tìm lý ở trong lòng thay vì ở sự vật."], ["Thế kỷ 18", "Đới Chấn", "nói chữ *lý* của ông đã thành thứ vũ khí của người trên."]],
+        ripples: [["Thế kỷ 16", "Các nhà Nho Triều Tiên", "như Yi Hwang và Yi I đào sâu thuyết lý khí tới mức tinh tế chưa từng có."], ["Từ thế kỷ 15", "Triều Lê ở Việt Nam", "tổ chức thi cử theo sách của ông. Ba bốn trăm năm học trò Việt đọc Khổng Mạnh qua mắt Chu Hi."], ["Thế kỷ 16", "Vương Dương Minh", "lớn lên với sách của ông, rồi tìm lý ở trong lòng thay vì ở sự vật."], ["Thế kỷ 18", "Đới Chấn", "nói chữ *lý* của ông đã thành thứ vũ khí của người trên."]],
       },
       src: [{ title: "Zhu Xi (Encyclopedia.com)", url: "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/zhu-xi" }],
     },
@@ -137,7 +137,7 @@ const people = [
     dates: "1527 – 1602", place: "Tuyền Châu, rồi Ma Thành ở Hồ Bắc", school: "Nhánh tả của Tâm học",
     tag: "Giữ tấm lòng trẻ nhỏ",
     lead: "Ông đặt tên sách là *Để đốt*, vì biết người ta sẽ đốt nó. Ông cạo đầu như nhà sư mà để râu như nhà Nho, sống trong chùa mà vẫn ăn thịt. Năm bảy mươi lăm tuổi, ông ngồi tù vì những điều mình viết, và tự kết thúc đời mình ở đó.",
-    quote: { text: "Nói mắt người có nam có nữ thì được. Nói cái thấy có nam có nữ thì có được không?", note: "Thư trả lời ý kiến cho rằng đàn bà thấy gần nên không học đạo được, trong *Phần thư* (焚書, “Sách để đốt”). Dịch ý." },
+    quote: { text: "Nói con người có nam có nữ thì được. Nói cái thấy có nam có nữ thì có được không?", note: "Thư trả lời ý kiến cho rằng đàn bà thấy gần nên không học đạo được, trong *Phần thư* (焚書, “Sách để đốt”). Dịch ý." },
     think: { q: "Một người nói rất hay, trích toàn lời thánh hiền. Bạn thấy tin hơn hay ngờ hơn?", a: [
       ["Tin hơn. Họ có học", "Lý Chí bảo coi chừng. Khi lời của người khác đã lấp đầy lòng ta thì ta nói lời giả, làm việc giả, viết văn giả, mà không hay. Càng có học, lớp giả càng dày."],
       ["Ngờ hơn. Nghe như thuộc lòng", "Ông cười và gật đầu. Nhưng hãy cẩn thận với chính ông: khi mọi người đều khoe mình thật lòng, sự thật lòng cũng thành một kiểu để diễn."],
@@ -326,7 +326,7 @@ export const extra = {
     zhangzai: ["Muôn vật là khí tụ lại, chết là khí tan ra. Thay đổi không có nghĩa là hư ảo.", "Ai cũng có bản tính tốt, chỉ khác nhau ở khí chất. Học là để biến đổi khí chất ấy.", "Trời đất là cha mẹ chung. Người khốn khổ là anh em trong nhà của ta."],
     zhuxi: ["Mỗi vật có lý của nó, và mọi lý rốt cuộc là một, như một mặt trăng in xuống muôn dòng sông.", "Học là xem xét từng điều cho tới nơi, lâu ngày sẽ thông suốt.", "Trong từng việc nhỏ, hãy hỏi: tới đâu là lẽ phải, từ đâu là ý riêng?"],
     wangyangming: ["Biết thật thì đã làm. Biết mà không làm là chưa biết.", "Ai cũng có sẵn lương tri, cái biết phải trái không cần dạy.", "Việc học là đừng dối lương tri ấy, và đem nó vào từng việc đang làm."],
-    lizhi: ["Hãy giữ tấm lòng trẻ nhỏ. Lời thánh hiền thuộc lòng có thể biến ta thành người giả.", "Mắt có nam nữ, cái thấy thì không. Phụ nữ bị cho là thấy gần vì họ bị nhốt trong nhà.", "Đạo lý của con người không ở ngoài áo mặc cơm ăn."],
+    lizhi: ["Hãy giữ tấm lòng trẻ nhỏ. Lời thánh hiền thuộc lòng có thể biến ta thành người giả.", "Con người có nam nữ, cái thấy thì không. Phụ nữ bị cho là thấy gần vì họ bị nhốt trong nhà.", "Đạo lý của con người không ở ngoài áo mặc cơm ăn."],
     huangzongxi: ["Thiên hạ là chủ, vua chỉ là khách. Cái hại lớn nhất là coi cả nước như của riêng một nhà.", "Cần khuôn phép tốt trước, rồi người giỏi mới trị nước được.", "Phải trái không do vua định. Trường học phải là nơi vua ngồi nghe phê bình."],
     daizhen: ["Lý là thớ, là đường nét của chính sự việc, không phải thứ trời đặt sẵn trong lòng người trên.", "Lòng nhân mọc lên từ ham muốn: vì muốn sống nên ta hiểu người khác cũng muốn sống.", "Lời nói về lẽ phải có thể giết người, và không ai dám thương người chết vì nó."],
   },

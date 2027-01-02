@@ -9,6 +9,7 @@
 [data-art=greek] .wall { display: flex; gap: 0; padding: 0; margin-top: clamp(-120px, -8vw, -60px); border-top: 10px solid var(--accent); background: var(--black); align-items: stretch; }
 [data-art=greek] .wall a { flex: 1; min-width: 0; transform: none; padding: 0; box-shadow: none; background: var(--base); overflow: hidden; transition: flex .5s cubic-bezier(.2, .8, .3, 1); } [data-art=greek] .wall a:hover, [data-art=greek] .wall a:focus-visible { flex: 1.9; } [data-art=greek] .wall a:focus-visible { outline-offset: -5px; }
 [data-art=greek] .wall .poster { height: clamp(240px, 27vw, 430px); object-fit: cover; object-position: 50% 30%; } [data-art=greek] .wall span { padding: .8rem .8rem 1rem; border-top: 8px solid var(--black); min-height: 8.2rem; } [data-art=greek] .wall a:hover b { color: inherit; }
+@media (min-width: 861px) and (max-width: 1260px) { [data-art=greek] .wall b { font-size: clamp(.95rem, 1.85vw, 1.3rem); } [data-art=greek] .wall span { padding-inline: .55rem; } }
 /* sóng dưới mạn thuyền */
 [data-art=greek] .rail::before { border: 0; height: 14px; top: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 14'%3E%3Cpath d='M0 12C10 12 9 2 18 2C26 2 26 10 20 10C16 10 17 6 20 6M17 12H34' fill='none' stroke='%23dd8248' stroke-width='2.400'/%3E%3C/svg%3E") 0 0 / 34px 14px repeat-x; }
 /* đáy chén rượu */

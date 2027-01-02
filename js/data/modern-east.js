@@ -41,7 +41,7 @@ const people = [
       ],
       impact: {
         before: "Hiện đại hoá là bắt chước người mạnh, hoặc là quay về xưa.", after: "Có thể nhận từ mọi nơi mà không quỳ trước ai, kể cả trước chính dân tộc mình.",
-        ripples: [["1921", "Gandhi", "đáp lại bài phê bình của ông: nhà đang cháy thì thi sĩ cũng phải xách nước. Hai người vẫn kính trọng nhau tới cuối đời."], ["1924", "Giới trẻ Trung Hoa", "phát truyền đơn phản đối khi ông tới giảng, vì họ cần máy móc và dân chủ hơn là tinh thần phương Đông. Hồ Thích xin họ để ông nói."], ["Từ 1981", "Amartya Sen và Martha Nussbaum", "nhiều lần nhắc tới ông khi bàn về tự do và giáo dục."]],
+        ripples: [["1921", "Gandhi", "đáp lại bài phê bình của ông: nhà đang cháy thì thi sĩ cũng phải xách nước. Hai người vẫn kính trọng nhau tới cuối đời."], ["1924", "Giới trẻ Trung Hoa", "phát truyền đơn phản đối khi ông tới giảng, vì họ cần máy móc và dân chủ hơn là tinh thần phương Đông. Hồ Thích xin họ để ông nói."], ["Từ thập niên 1990", "Amartya Sen và Martha Nussbaum", "nhiều lần nhắc tới ông khi bàn về tự do và giáo dục."]],
       },
       src: [],
     },
@@ -286,7 +286,7 @@ const people = [
           steps: ["Với cái tâm đang phân tích, cây tre là một vật đứng đối diện: có chiều cao, có loài, có nguyên nhân. Đó là thế giới của khoa học.", "Với cái tâm không bám chấp, tre và ta không còn là hai phía. Nó chỉ là nó, trọn vẹn.", "Ông mượn một cuốn luận Phật giáo để nói: *một tâm mở hai cửa*.", "Cả hai cửa đều cần. Thiếu cửa thứ nhất thì bất lực trước đời, thiếu cửa thứ hai thì đời không có gốc."],
           why: "Ông cho khoa học và sự tu dưỡng mỗi thứ một chỗ, mà không bắt thứ nào phải quỳ trước thứ kia.",
           doubt: "Cửa thứ hai mở cho ai? Ta kiểm tra thế nào khi một người nói mình đã qua? Học giả cũng tranh cãi ông có đọc đúng các nguồn Phật giáo không." },
-        { h: "Lương tri tự lùi xuống", p: "Đây là ý nổi tiếng và bị bàn nhiều nhất: *lương tri tự khảm hãm*, lương tri tự giới hạn mình.",
+        { h: "Lương tri tự lùi xuống", p: "Đây là ý nổi tiếng và bị bàn nhiều nhất: *lương tri tự ngã khảm hãm*, lương tri tự giới hạn mình.",
           steps: ["Lương tri thấy người đau thì muốn giúp. Nhưng muốn giúp thì phải biết thuốc, biết cầu đường, biết luật.", "Muốn biết những thứ ấy, phải lùi lại, nhìn lạnh, phân tích. Người bác sĩ đang mổ không được khóc.", "Trong chính trị cũng thế. Người có đức phải rời chỗ trên cao, đứng ngang với người khác dưới cùng một luật.", "Sự lùi ấy không phải là mất đạo đức. Nó là điều chính đạo đức đòi hỏi, rồi sau đó sẽ quay về."],
           why: "Ông cho người theo Nho gia một lý do từ *bên trong* để muốn khoa học và dân chủ, không phải vì bị ép hay vì thua trận.",
           doubt: "Dân chủ có cần một tổ tiên siêu hình như vậy không? Nhiều nước có nó mà không cần ai tự khảm hãm. Học trò của học trò ông cũng hỏi: nói mọi thứ đều từ lương tri mà ra thì có phải vẫn đặt thánh nhân lên trên luật không?" },
@@ -372,7 +372,7 @@ export const extra = {
     mouzongsan: ["Con người hữu hạn, nhưng trong lòng thiện đang rung động, ta chạm tới điều vô hạn.", "Khoa học và sự tu dưỡng là hai cửa của cùng một tâm, cửa nào cũng cần.", "Lòng tốt phải biết tự lùi lại, để có chỗ cho hiểu biết khách quan và luật pháp."],
   },
   work: { tagore: [1917], gandhi: [1909], ambedkar: [1936], heyinzhen: [1907], hushi: [1919], liangshuming: [1921], mouzongsan: [1975] },
-  tone: { tagore: "ffn", gandhi: "ffon", ambedkar: "nff", heyinzhen: "nfn", hushi: "oof", liangshuming: "off", mouzongsan: "ffn" },
+  tone: { tagore: "fon", gandhi: "ffon", ambedkar: "nff", heyinzhen: "nfn", hushi: "oof", liangshuming: "off", mouzongsan: "ffn" },
   reading: {
     tagore: [["Nationalism, Rabindranath Tagore", "Tiếng Anh, đã hết bản quyền", "Ba bài diễn thuyết ngắn. Giọng của một nhà thơ đang giận."]],
     gandhi: [["Hind Swaraj, M. K. Gandhi", "Tiếng Anh, đọc miễn phí trên mkgandhi.org", "Viết theo lối hỏi đáp, đọc trong một buổi chiều.", "https://www.mkgandhi.org/hindswaraj/hindswaraj.php"]],
@@ -385,7 +385,7 @@ export const extra = {
   terms: [
     ["Bạch thoại", "vernacular Chinese", "Chữ Hán 白話. Thứ văn viết theo tiếng nói hằng ngày, thay cho văn ngôn từ sau 1917.", ["hushi"]],
     ["Dalit", "Dalit", "Nghĩa đen là bị nghiền nát. Tên mà những người từng bị gọi là “tiện dân” ở Ấn Độ tự chọn cho mình.", ["ambedkar"]],
-    ["Lương tri tự khảm hãm", "self-restriction of innate knowing", "Chữ Hán 良知自我坎陷. Ý của Mâu Tông Tam: lương tri tự lùi lại để có khoa học và dân chủ.", ["mouzongsan"]],
+    ["Lương tri tự ngã khảm hãm", "self-restriction of innate knowing", "Chữ Hán 良知自我坎陷. Ý của Mâu Tông Tam: lương tri tự lùi lại để có khoa học và dân chủ.", ["mouzongsan"]],
     ["Nam nữ (nannü)", "nannü", "Với Hà Ân Chấn, cặp chữ không chỉ gọi hai giới mà dựng nên hai bậc trên dưới trong xã hội.", ["heyinzhen"]],
     ["Ngũ Tứ", "May Fourth Movement", "Phong trào bắt đầu từ cuộc xuống đường của sinh viên Bắc Kinh ngày 4 tháng 5 năm 1919, đòi khoa học, dân chủ và văn hoá mới.", ["hushi", "liangshuming"]],
     ["Satyāgraha", "satyagraha", "Nghĩa đen là nắm giữ sự thật. Cách chống điều sai bằng việc công khai không tuân theo và chịu khổ, không làm hại đối thủ.", ["gandhi"]],

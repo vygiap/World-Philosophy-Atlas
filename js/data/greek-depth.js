@@ -141,7 +141,7 @@ export const depth = {
       { h: "Ai cũng có phần trong việc nước", p: "Trong đối thoại mang tên ông, Plato để Protagoras kể một thần thoại về buổi đầu của loài người.",
         steps: ["Prometheus cho con người lửa và nghề nghiệp. Nhưng khi tụ lại, họ hại nhau, rồi lại tản ra và chết dần.", "Zeus sai Hermes đem xuống lòng tôn trọng và ý thức về lẽ phải.", "Hermes hỏi: chia cho vài người, như nghề y, hay chia cho tất cả?", "Cho tất cả. Một thành phố không đứng được nếu chỉ vài người có chúng."],
         why: "Đây là một trong những lời biện hộ cổ nhất cho nền dân chủ. Đóng giày thì hỏi thợ giày, nhưng về công bằng thì ai cũng có quyền góp lời. Và vì đức hạnh học được, giáo dục là việc của cả thành phố.",
-        doubt: "Ta chỉ biết bài nói này qua Plato, đối thủ của ông. Ngay sau đó Socrates hỏi vặn: nếu đức hạnh dạy được, sao cha giỏi lại có con hư?" },
+        doubt: "Ta chỉ biết bài nói này qua Plato, đối thủ của ông. Trước đó Socrates đã hỏi vặn: nếu đức hạnh dạy được, sao cha giỏi lại có con hư? Protagoras đáp rằng ai cũng được dạy đức hạnh, chỉ là năng khiếu mỗi người mỗi khác." },
     ],
     impact: {
       before: "Người khôn ngoan nói cho ta biết thế giới thật ra thế nào.", after: "Người ta phải hỏi thêm: thật đối với ai, và vì sao tôi nên tin lý lẽ này hơn lý lẽ kia?",
@@ -212,7 +212,7 @@ export const depth = {
     ctx: {
       h: "Chàng quý tộc bỏ chính trị",
       p: [
-        "Plato sinh ra giữa chiến tranh, trong một gia đình quyền thế. Con đường tự nhiên của ông là chính trị. Khi Athens thua trận, họ hàng ông là Critias và Charmides nằm trong nhóm Ba mươi bạo chúa và mời ông tham gia. Ông chờ xem, rồi kinh hoàng trước những gì họ làm.",
+        "Plato sinh ra giữa chiến tranh, trong một gia đình quyền thế. Con đường tự nhiên của ông là chính trị. Khi Athens thua trận, họ hàng ông là Critias cầm đầu nhóm Ba mươi bạo chúa, còn Charmides là một trong mười người được nhóm này cử cai quản cảng Piraeus. Họ mời ông tham gia. Ông chờ xem, rồi kinh hoàng trước những gì họ làm.",
         "Dân chủ trở lại, ông lại hy vọng. Nhưng chính nền dân chủ ấy giết Socrates, người mà ông coi là công chính nhất thời đó. *Bức thư thứ bảy*, được cho là của Plato, kết luận: các thành bang sẽ chưa hết khổ chừng nào người yêu hiểu biết thật sự chưa nắm quyền.",
         "Ông thử điều đó ngoài đời. Ba lần ông tới Syracuse ở Sicily. Hai lần sau, ông cố dạy vị vua trẻ nơi này thành người cai trị tốt, và thất bại. Thứ còn lại là ngôi trường ông lập ở Athens.",
       ],
@@ -235,7 +235,7 @@ export const depth = {
     ],
     impact: {
       before: "Có những người khôn ngoan, mỗi người hỏi một loại câu hỏi.", after: "Có một môn học tên là *triết học*, nối đạo đức, chính trị, tri thức và thực tại thành một cuộc tìm hiểu có phương pháp.",
-      ripples: [["Thế kỷ 3", "Plotinus", "biến Ý niệm thành một hệ thống tâm linh, về sau gọi là phái Tân Plato."], ["Khoảng năm 400", "Augustine", "đọc các tác giả theo Plato và dùng họ để suy nghĩ về Thượng đế và linh hồn."], ["Thế kỷ 17", "Kepler", "coi hình học là khuôn mẫu mà thế giới được dựng theo."], ["1929", "A. N. Whitehead", "viết rằng triết học châu Âu, nói chung, là một chuỗi chú thích cho Plato."]],
+      ripples: [["Thế kỷ 3", "Plotinus", "biến Ý niệm thành một hệ thống tâm linh, về sau gọi là phái Tân Plato."], ["386", "Augustine", "đọc các tác giả theo Plato và dùng họ để suy nghĩ về Thượng đế và linh hồn."], ["Thế kỷ 17", "Kepler", "coi hình học là khuôn mẫu mà thế giới được dựng theo."], ["1929", "A. N. Whitehead", "viết rằng triết học châu Âu, nói chung, là một chuỗi chú thích cho Plato."]],
     },
     src: [{ title: "Bức thư thứ bảy, bản tiếng Anh (Internet Classics Archive, MIT)", url: "https://classics.mit.edu/Plato/seventh_letter.html" }, thirty, sep("kepler", "Johannes Kepler")],
   },

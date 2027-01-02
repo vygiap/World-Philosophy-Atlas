@@ -177,7 +177,7 @@ const people = [
     id: "madhva", name: "Madhva", native: "मध्व · Ānandatīrtha", lang: "sa", born: 1238, died: 1317, fuzzy: "bd",
     dates: "1238 – 1317. Có sách ghi 1199 – 1278", place: "Vùng Udupi, nay thuộc Karnataka", school: "Dvaita Vedānta (nhị nguyên)",
     tag: "Ngươi không phải là cái ấy",
-    lead: "Câu kinh nổi tiếng nhất của Upanishad nói “ngươi là cái ấy”. Madhva thêm một chữ *a* vào chỗ nối giữa hai từ, và câu kinh trở thành “ngươi không phải là cái ấy”.",
+    lead: "Câu kinh nổi tiếng nhất của Upanishad nói “ngươi là cái ấy”. Madhva tách chữ ở chỗ nối theo cách khác, *atat* thay vì *tat*, và câu kinh trở thành “ngươi không phải là cái ấy”.",
     quote: { text: "Thực tại có hai loại: tự lập và lệ thuộc.", note: "Câu mở đầu một tác phẩm ngắn liệt kê các loại thực tại. Chỉ Viṣṇu là tự lập." },
     think: { q: "Người thầy giỏi nhất bảo bạn rằng thế giới trước mắt là ảo. Mắt bạn nói nó có thật. Tin ai?", a: [
       ["Tin mắt mình", "Madhva đứng cạnh bạn. Ông còn nói thêm: bạn biết lời thầy cũng nhờ tai. Nếu giác quan không đáng tin từ gốc thì lời thầy, và cả kinh Veda, cũng không tới được bạn."],
@@ -361,7 +361,7 @@ export const era = {
 /* Phần đi kèm, xem ghi chú trong early-india.js */
 export const extra = {
   ask: "Một hay nhiều?",
-  left: "Năm cách đọc cùng một kho kinh, và một ngôn ngữ chính xác để tranh luận về chúng. Khi người Anh tới, đây là truyền thống đang sống mà Tagore, Gandhi và Ambedkar thừa hưởng, yêu quý, hoặc đòi phải trả lời về những người nó đã để ngoài cửa.",
+  left: "Nhiều cách đọc cùng một kho kinh, những con đường của người thờ Śiva ở Kashmir, và một ngôn ngữ chính xác để tranh luận về chúng. Khi người Anh tới, đây là truyền thống đang sống mà Tagore, Gandhi và Ambedkar thừa hưởng, yêu quý, hoặc đòi phải trả lời về những người nó đã để ngoài cửa.",
   core: {
     shankara: ["Ta khổ vì nhận lầm mình là thân và tâm. Người biết chúng không phải là chúng.", "Giải thoát không phải là đạt được điều mới. Đó là nhận ra điều vẫn luôn đúng.", "Thế giới hằng ngày có giá trị ở mức của nó, nhưng không phải là sự thật cuối cùng."],
     abhinavagupta: ["Ý thức không chỉ soi sáng mọi vật. Nó tự biết mình, tự do và sáng tạo.", "Ta không cần đi tìm cái tôi thật, chỉ cần nhận ra nó, như nhận ra người mình vẫn mong.", "Nghệ thuật cho ta nếm một cảm xúc không còn là của riêng ai."],

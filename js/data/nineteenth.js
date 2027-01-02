@@ -17,7 +17,7 @@ const people = [
       ctx: {
         h: "Cách mạng cưỡi ngựa qua cửa sổ",
         p: [
-          "Hegel mười tám tuổi, đang học thần học ở Tübingen cùng nhà thơ Hölderlin và triết gia Schelling, thì Cách mạng Pháp nổ ra. Ba người bạn vui mừng. Rồi tới máy chém, rồi tới Napoleon. Một lời hứa tự do đã đi qua khủng bố để thành đế chế. Phải hiểu điều ấy thế nào?",
+          "Hegel mười tám tuổi, đang học thần học ở Tübingen cùng nhà thơ Hölderlin, thì Cách mạng Pháp nổ ra. Năm sau triết gia Schelling vào trường và ở chung phòng với họ. Ba người bạn đều mừng cho nước Pháp. Rồi tới máy chém, rồi tới Napoleon. Một lời hứa tự do đã đi qua khủng bố để thành đế chế. Phải hiểu điều ấy thế nào?",
           "Tháng 10 năm 1806, ông đang viết những trang cuối của cuốn sách lớn đầu tiên ở Jena thì quân Pháp kéo vào. Ông viết cho bạn rằng mình đã thấy hoàng đế, “linh hồn của thế giới”, cưỡi ngựa ra khỏi thành. Sau trận đánh, ông mất việc, đi làm báo, làm hiệu trưởng trường trung học, và chỉ tới năm bốn mươi sáu tuổi mới có ghế giáo sư thật sự.",
         ],
         ev: [[1789, "Cách mạng Pháp. Ông là sinh viên ở Tübingen."], [1806, "Napoleon đánh bại quân Phổ ở Jena khi ông đang viết xong bản thảo."], [1807, "*Hiện tượng học tinh thần* ra đời."], [1812, "Ông bắt đầu in *Khoa học logic* khi làm hiệu trưởng ở Nuremberg."], [1818, "Ông nhận ghế giáo sư ở Berlin và trở thành triết gia nổi tiếng nhất nước Đức."], [1821, "*Triết học pháp quyền* ra đời."], [1831, "Ông mất giữa một trận dịch tả ở Berlin."]],
@@ -280,7 +280,7 @@ export const era = {
     { y: 1848, t: "Mùa xuân của các dân tộc", d: "Cách mạng nổ ra từ Paris tới Vienna, rồi bị dập tắt gần hết trong một năm." },
     { y: 1851, t: "Cung điện Pha lê ở London", d: "Sáu triệu lượt người tới xem máy móc và hàng hoá của cả thế giới dưới mái kính." },
     { y: 1858, t: "Liên quân Pháp và Tây Ban Nha đánh Đà Nẵng", d: "Việt Nam bước vào thời thuộc địa. Cùng thời gian ấy, châu Âu bàn rất nhiều về tự do." },
-    { y: 1859, t: "Darwin in Nguồn gốc các loài", d: "Sự sống có lịch sử, và không cần người thiết kế để giải thích nó." },
+    { y: 1859, t: "Darwin in *Nguồn gốc các loài*", d: "Sự sống có lịch sử, và không cần người thiết kế để giải thích nó." },
     { y: 1865, t: "Nội chiến Mỹ kết thúc", d: "Chế độ nô lệ bị xoá bỏ trên toàn nước Mỹ." },
     { y: 1871, t: "Công xã Paris và nước Đức thống nhất", d: "Cùng một năm, hai tương lai khác nhau của châu Âu hiện ra." },
     { y: 1879, t: "Edison trình diễn bóng đèn", d: "Đêm thôi là giới hạn của công việc." },

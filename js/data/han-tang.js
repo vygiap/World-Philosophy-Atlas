@@ -137,7 +137,7 @@ const people = [
     dates: "226 – 249", place: "Lạc Dương, kinh đô nước Nguỵ", school: "Huyền học",
     tag: "Được ý thì quên lời",
     lead: "Ông mất năm hai mươi ba tuổi. Khi ấy ông đã viết xong lời bình cho *Lão Tử* và *Kinh Dịch*, và hơn một nghìn bảy trăm năm qua, phần lớn người đọc hai cuốn sách ấy đã đọc qua mắt ông.",
-    quote: { text: "Được ý thì quên hình tượng. Được hình tượng thì quên lời.", note: "*Chu Dịch lược lệ* (周易略例), thiên “Làm rõ hình tượng”: 得意而忘象，得象而忘言。" },
+    quote: { text: "Được hình tượng thì quên lời. Được ý thì quên hình tượng.", note: "*Chu Dịch lược lệ* (周易略例), thiên “Làm rõ hình tượng”: 得象而忘言……得意而忘象。" },
     think: { q: "Một cái bánh xe gồm vành, nan hoa và trục. Cái gì làm nó quay được?", a: [
       ["Các bộ phận ấy, không thiếu cái nào", "Đúng, nhưng thử lấp đầy lỗ trục xem. Theo Lão Tử và Vương Bật, chỗ không có gì ở giữa mới cho mọi bộ phận cơ hội làm việc của chúng."],
       ["Cái lỗ rỗng ở giữa", "Đó là lối nghĩ của Vương Bật: cái *có* được nhờ vào cái *không*. Nhưng Quách Tượng, một người cùng dòng, sẽ hỏi lại: không thì làm sao sinh ra có? Cái lỗ chỉ là lỗ vì có bánh xe quanh nó."],
@@ -148,7 +148,7 @@ const people = [
         h: "Sau khi trời cũ sập",
         p: [
           "Nhà Hán sụp năm 220, sau nhiều năm nông dân nổi dậy, dịch bệnh và quân phiệt đánh nhau. Cùng với nó, cả hệ thống tư tưởng nối Trời với người, âm dương với triều đình, cũng mất người tin. Bao nhiêu điềm báo đã không cứu được nhà Hán. Ba nước Nguỵ, Thục, Ngô chia nhau thiên hạ.",
-          "Ở Lạc Dương, giới trẻ nhà quyền quý gặp nhau để *thanh đàm*, những cuộc nói chuyện mà chỉ lý lẽ được tính điểm. Vương Bật vào cuộc khi còn thiếu niên, và cả những người hơn tuổi như Hà Án cũng chịu thua. Năm 249, tướng Tư Mã Ý làm đảo chính. Hà Án bị giết, Vương Bật mất chức, và cùng năm ấy ông bệnh mất.",
+          "Ở Lạc Dương, giới trẻ nhà quyền quý gặp nhau để *thanh đàm*, những cuộc nói chuyện mà chỉ lý lẽ được tính điểm. Vương Bật vào cuộc khi còn thiếu niên, và cả những người hơn tuổi như Hà Yến cũng chịu thua. Năm 249, tướng Tư Mã Ý làm đảo chính. Hà Yến bị giết, Vương Bật mất chức, và cùng năm ấy ông bệnh mất.",
         ],
         ev: [[220, "Nhà Hán chấm dứt, nước Nguỵ lập ở phía bắc."], [226, "Vương Bật ra đời trong một gia đình có kho sách lớn."], [245, "Khi khoảng hai mươi tuổi, ông viết lời bình *Lão Tử*."], [249, "Tư Mã Ý đảo chính. Vương Bật mất cùng năm."]],
         so: "Khi những bảng liệt kê điềm trời, ngũ hành và con số đã mất thiêng, người ta có thể bỏ hết kinh điển. Vương Bật chọn cách khác: đọc lại chúng như thể chúng đang nói về một điều đơn giản hơn nhiều.",
@@ -162,7 +162,7 @@ const people = [
           steps: ["Lời dùng để làm rõ hình tượng. Hình tượng dùng để giữ lấy ý.", "Hiểu được hình tượng rồi mà còn bám vào lời thì chưa thật hiểu hình tượng.", "Hiểu được ý rồi mà còn bám vào hình tượng thì chưa thật hiểu ý.", "Nếu ý là *mạnh mẽ* thì đâu nhất thiết phải là con ngựa. Nếu ý là *nhu thuận* thì đâu nhất thiết phải là con bò."],
           why: "Ông giải phóng việc đọc. Một cuốn sách cổ không còn là mật mã để dò, mà là lời người đang cố nói một điều. Cách đọc tìm nghĩa này thắng cách đọc tìm con số trong nhiều thế kỷ.",
           doubt: "Khi đã được phép quên lời, lấy gì để biết ta hiểu đúng ý người xưa chứ không phải ý mình? Lời là sợi dây duy nhất nối ta với họ. Người phê bình nói Vương Bật viết rất hay về Vương Bật." },
-        { h: "Thánh nhân cũng biết buồn", p: "Bạn ông là Hà Án cho rằng thánh nhân không có vui, giận, thương, mừng. Ông phản đối, khi mới khoảng hai mươi tuổi.",
+        { h: "Thánh nhân cũng biết buồn", p: "Bạn ông là Hà Yến cho rằng thánh nhân không có vui, giận, thương, mừng. Ông phản đối, khi mới khoảng hai mươi tuổi.",
           steps: ["Thánh nhân hơn người ở chỗ sáng suốt, không phải ở chỗ thiếu tình cảm.", "Có tình cảm thì gặp việc phải vui, phải buồn. Khổng Tử mừng khi gặp Nhan Hồi và khóc khi Nhan Hồi mất.", "Chỗ khác là thánh nhân đáp lại sự việc mà không bị sự việc trói.", "Thấy không bị trói rồi kết luận là không có tình cảm thì sai xa."],
           why: "Ông vẽ ra một lý tưởng có thể sống được: không phải người đá, mà là người có lòng đầy đặn nhưng không bị cuốn đi. Người đọc Việt Nam gặp lại ý này trong rất nhiều thơ văn.",
           doubt: "Khóc cho người thân mà “không bị trói” là khóc kiểu gì? Nếu nỗi buồn không làm ta xáo động chút nào, nó có còn là nỗi buồn không? Ông nêu ra được lý tưởng, chưa nói làm sao tới được đó." },

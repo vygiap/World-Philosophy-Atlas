@@ -98,7 +98,7 @@ const people = [
       ctx: {
         h: "Nước Ý bị xâu xé",
         p: [
-          "Nước Ý lúc ấy gồm nhiều thành bang giàu có nhưng yếu về quân sự. Năm 1494 quân Pháp tràn xuống, và trong nhiều chục năm, Pháp, Tây Ban Nha và giáo hoàng biến bán đảo thành chiến trường. Chính quyền ở Florence đổi liên tục: nhà Medici, rồi thầy tu Savonarola, rồi cộng hoà, rồi lại Medici.",
+          "Nước Ý lúc ấy gồm nhiều thành bang giàu có nhưng yếu về quân sự. Năm 1494 quân Pháp tràn xuống, và trong nhiều chục năm, Pháp, Tây Ban Nha và giáo hoàng biến bán đảo thành chiến trường. Chính quyền ở Florence đổi liên tục: nhà Medici, rồi nền cộng hoà, mấy năm đầu theo lời thầy tu Savonarola, rồi lại Medici.",
           "Mười bốn năm liền, Machiavelli làm thư ký cho nước cộng hoà, đi sứ tới vua Pháp, hoàng đế Đức, và gặp Cesare Borgia, người vừa tàn nhẫn vừa tài giỏi. Năm 1512 nhà Medici trở lại. Ông mất việc, bị bắt, bị tra tấn bằng cách kéo tay lên trần. Được thả, ông về quê. Ban ngày ông chơi bài với chủ quán và bác hàng thịt, tối mặc áo đẹp vào để “nói chuyện” với các tác giả cổ đại.",
         ],
         ev: [[1494, "Quân Pháp vào nước Ý. Nhà Medici bị đuổi khỏi Florence."], [1498, "Savonarola bị thiêu. Ông được bổ làm thư ký của nước cộng hoà."], [1502, "Ông đi sứ gặp Cesare Borgia."], [1513, "Ông bị bắt và tra tấn, rồi viết *Quân vương* ở quê."], [1527, "Quân của hoàng đế cướp phá Rome. Ông mất vài tuần sau đó."]],
@@ -202,7 +202,7 @@ const people = [
       ],
       impact: {
         before: "Triết học đi tìm điều chắc chắn và phổ quát.", after: "Triết học cũng có thể là một cuộc trò chuyện thành thật với chính mình, không cần kết luận.",
-        ripples: [["1595", "Marie de Gournay", "biên tập ấn bản cuối của *Tiểu luận*. Về sau bà viết bảo vệ sự bình đẳng nam nữ."], ["Khoảng 1610", "Shakespeare", "dùng gần như nguyên văn một đoạn trong “Về những kẻ ăn thịt người” cho vở *Giông tố*."], ["1637", "Descartes", "bắt đầu từ cùng mối ngờ vực ấy, nhưng quyết tìm cho ra một điểm chắc chắn."], ["Thế kỷ 17", "Pascal", "vừa chống ông vừa không dứt ra được. Nhiều trang *Suy tưởng* là lời đáp cho ông."], ["Thế kỷ 20", "Claude Lévi-Strauss", "xem ông như một người mở đầu cho các khoa học về con người."]],
+        ripples: [["1595", "Marie de Gournay", "biên tập ấn bản đầu tiên của *Tiểu luận* sau khi ông mất. Về sau bà viết bảo vệ sự bình đẳng nam nữ."], ["Khoảng 1610", "Shakespeare", "dùng gần như nguyên văn một đoạn trong “Về những kẻ ăn thịt người” cho vở *Giông tố*."], ["1637", "Descartes", "bắt đầu từ cùng mối ngờ vực ấy, nhưng quyết tìm cho ra một điểm chắc chắn."], ["Thế kỷ 17", "Pascal", "vừa chống ông vừa không dứt ra được. Nhiều trang *Suy tưởng* là lời đáp cho ông."], ["Thế kỷ 20", "Claude Lévi-Strauss", "xem ông như một người mở đầu cho các khoa học về con người."]],
       },
       src: [],
     },

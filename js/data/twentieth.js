@@ -381,10 +381,10 @@ const people = [
       ctx: {
         h: "Người con gái ngoan đi ra khỏi nhà",
         p: [
-          "Bà sinh trong một gia đình tư sản Paris sa sút. Không có của hồi môn, bà phải đi làm, và đó lại là may mắn. Năm 1929, hai mươi mốt tuổi, bà đỗ thứ nhì kỳ thi thạc sĩ triết học rất khó của Pháp, trẻ nhất từ trước tới khi ấy. Người đỗ đầu là Sartre, thi lần thứ hai. Hai người là bạn đời suốt năm mươi năm, không cưới, không ở chung nhà.",
+          "Bà sinh trong một gia đình tư sản Paris sa sút. Không có của hồi môn, bà phải đi làm, và đó lại là may mắn. Năm 1929, hai mươi mốt tuổi, bà đỗ thứ nhì *agrégation* triết học, kỳ thi rất khó để tuyển giáo viên của Pháp, trẻ nhất từ trước tới khi ấy. Người đỗ đầu là Sartre, thi lần thứ hai. Hai người là bạn đời suốt năm mươi năm, không cưới, không ở chung nhà.",
           "Phụ nữ Pháp tới năm 1944 mới có quyền bầu cử. Tới 1965, người vợ mới được tự mở tài khoản và đi làm mà không cần chồng đồng ý. Trong bối cảnh ấy *Giới tính thứ hai* bán hơn hai mươi nghìn bản tuần đầu, Vatican cấm đọc, và bà nhận những lá thư tục tĩu. Chuyện riêng của bà cũng có phần tối: bà từng có quan hệ với học trò, và một người đã kể lại mình bị tổn thương.",
         ],
-        ev: [[1929, "Bà đỗ kỳ thi thạc sĩ triết học và gặp Sartre."], [1943, "Bà mất việc dạy học dưới thời Pháp bị chiếm. Tiểu thuyết đầu tay được in."], [1947, "*Vì một nền đạo đức của sự hàm hồ*."], [1949, "*Giới tính thứ hai* ra đời."], [1954, "Giải Goncourt cho tiểu thuyết *Những viên quan*."], [1970, "*Tuổi già* hỏi vì sao xã hội giấu người già đi."], [1971, "Bà viết và ký tuyên ngôn của 343 phụ nữ đòi quyền phá thai."], [1986, "Bà mất ở Paris, sáu năm sau Sartre."]],
+        ev: [[1929, "Bà đỗ kỳ thi *agrégation* triết học và gặp Sartre."], [1943, "Bà mất việc dạy học dưới thời Pháp bị chiếm. Tiểu thuyết đầu tay được in."], [1947, "*Vì một nền đạo đức của sự hàm hồ*."], [1949, "*Giới tính thứ hai* ra đời."], [1954, "Giải Goncourt cho tiểu thuyết *Những viên quan*."], [1970, "*Tuổi già* hỏi vì sao xã hội giấu người già đi."], [1971, "Bà viết và ký tuyên ngôn của 343 phụ nữ đòi quyền phá thai."], [1986, "Bà mất ở Paris, sáu năm sau Sartre."]],
         so: "Bà định viết về bản thân, và thấy câu đầu tiên phải viết là “tôi là một phụ nữ”. Một người đàn ông viết về mình sẽ không bắt đầu như thế. Từ chỗ lệch nhỏ ấy, cả cuốn sách mở ra.",
       },
       ideas: [
@@ -479,7 +479,7 @@ const people = [
           "Cha ông là bác sĩ phẫu thuật, muốn con theo nghề. Ông lên Paris học triết, khổ sở, từng tìm cách tự tử. Người đồng tính khi ấy bị coi là bệnh, và pháp luật cũng xử khác. Ông học cả tâm lý học và làm việc trong một bệnh viện tâm thần ở Paris, chỗ ông nói mình đứng giữa nhân viên và bệnh nhân.",
           "Tháng 5 năm 1968, sinh viên và công nhân làm tê liệt nước Pháp. Nhà trường, nhà máy, nhà tù, bệnh viện đều bị đem ra hỏi: ai cho các người quyền? Ông cùng bạn lập một nhóm đưa tiếng nói tù nhân ra ngoài. Bốn năm sau ông viết *Giám sát và trừng phạt*. Ông mất vì AIDS năm 1984, khi căn bệnh mới có tên được hai năm.",
         ],
-        ev: [[1946, "Ông vào trường Sư phạm Paris."], [1961, "*Lịch sử điên rồ* ra đời từ luận án."], [1966, "*Từ và vật* thành sách bán chạy bất ngờ."], [1970, "Ông đọc bài giảng mở đầu ở Collège de France."], [1971, "Ông cùng lập Nhóm thông tin về nhà tù."], [1975, "*Giám sát và trừng phạt* ra đời."], [1976, "Tập một *Lịch sử tính dục*."], [1984, "Hai tập sau được in, và ông mất ở Paris."]],
+        ev: [[1946, "Ông vào trường Sư phạm Paris."], [1961, "*Lịch sử điên rồ* ra đời từ luận án."], [1966, "*Từ và vật* thành sách bán chạy bất ngờ."], [1970, "Ông đọc bài giảng mở đầu ở Collège de France."], [1971, "Ông cùng lập Nhóm thông tin về nhà tù."], [1975, "*Giám sát và trừng phạt* ra đời."], [1976, "Tập một *Lịch sử tính dục*."], [1984, "Tập hai và tập ba được in, và ông mất ở Paris."]],
         so: "Ông biết từ bên trong cảm giác bị một ngành khoa học gọi tên là bệnh. Vì thế ông không hỏi “họ sai ở đâu” trước. Ông hỏi: làm sao người ta có được quyền nói thế?",
       },
       ideas: [

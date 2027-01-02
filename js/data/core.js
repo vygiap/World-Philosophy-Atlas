@@ -365,7 +365,7 @@ export const eraCore = {
   },
   "bach-gia": {
     ask: "Thiên hạ loạn, lấy gì để có trật tự?",
-    left: "Tám câu trả lời còn sống tới nay: gương sáng, lễ nghi, lợi ích chung, lòng trắc ẩn, sự khéo léo, luật lệ. Về sau nhà Hán tôn Nho gia lên hàng đầu mà vẫn dùng cách của Pháp gia, còn Đạo gia giữ chỗ cho những ai muốn lùi lại một bước.",
+    left: "Tám câu trả lời còn sống tới nay: gương sáng, bớt cưỡng ép, lợi ích chung, lòng trắc ẩn, đổi cỡ nhìn, đổi chỗ đứng, lễ nghi, luật lệ. Về sau nhà Hán tôn Nho gia lên hàng đầu mà vẫn dùng cách của Pháp gia, còn Đạo gia giữ chỗ cho những ai muốn lùi lại một bước.",
   },
   ...eastEraCore,
 };

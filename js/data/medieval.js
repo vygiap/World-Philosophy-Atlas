@@ -187,7 +187,7 @@ const people = [
           "Ông sinh ở Córdoba, thành phố của Ibn Rushd, khi người Do Thái ở đó còn sống tương đối yên. Năm 1148 phái Almohad tới và buộc người khác đạo phải cải đạo, ra đi hoặc chết. Gia đình ông lang bạt qua miền nam Tây Ban Nha, sang Fez, ghé Đất Thánh, rồi dừng lại ở Ai Cập.",
           "Em trai ông là David buôn đá quý để nuôi cả nhà, cho ông yên tâm học. Rồi David chết đuối trên Ấn Độ Dương. Ông nằm liệt giường gần một năm vì đau buồn. Để sống, ông hành nghề y, và trở thành thầy thuốc ở triều đình của Saladin. Ông viết sách vào những giờ còn lại.",
         ],
-        ev: [[1148, "Phái Almohad chiếm Córdoba."], [1160, "Gia đình ông tới Fez, ở Morocco."], [1166, "Ông tới Ai Cập và định cư ở Fustat."], [1180, "Ông viết xong *Mishneh Torah*, bộ sách sắp xếp lại toàn bộ luật Do Thái."], [1190, "Ông viết xong *Chỉ dẫn cho người bối rối* bằng tiếng Ả Rập viết chữ Do Thái."], [1204, "Ông mất ở Fustat."]],
+        ev: [[1148, "Phái Almohad chiếm Córdoba."], [1160, "Gia đình ông tới Fez, ở Ma-rốc."], [1166, "Ông tới Ai Cập và định cư ở Fustat."], [1180, "Ông viết xong *Mishneh Torah*, bộ sách sắp xếp lại toàn bộ luật Do Thái."], [1190, "Ông viết xong *Chỉ dẫn cho người bối rối* bằng tiếng Ả Rập viết chữ Do Thái."], [1204, "Ông mất ở Fustat."]],
         so: "Ông sống giữa ba tôn giáo cùng nói về một Thượng đế, và đọc các triết gia Hy Lạp qua tiếng Ả Rập. Học trò ông là người ngoan đạo đã học logic và thấy Kinh Thánh nói Thượng đế có tay, có giận. Cuốn *Chỉ dẫn* viết cho đúng nỗi bối rối ấy.",
       },
       ideas: [
@@ -229,7 +229,7 @@ const people = [
           "Thế kỷ 13 là lúc châu Âu thay da đổi thịt. Thành thị lớn lên, nhà thờ Gothic vươn cao, và một thứ mới ra đời: trường đại học. Ở Paris và Oxford, sinh viên học bằng tranh luận. Thầy nêu câu hỏi, liệt kê mọi lý lẽ chống lại mình, rồi mới trả lời.",
           "Đúng lúc ấy Aristotle quay về, qua tiếng Ả Rập và tiếng Hy Lạp. Một người ngoại đạo giải thích được gần như mọi thứ mà không cần Kinh Thánh. Có người muốn cấm, có người muốn theo hết. Gia đình Thomas thì chỉ muốn ông làm tu viện trưởng giàu có. Khi ông đòi vào dòng tu khất thực Đa Minh, các anh bắt ông về nhốt khoảng một năm.",
         ],
-        ev: [[1244, "Ông vào dòng Đa Minh. Gia đình bắt giữ ông."], [1248, "Ông theo học Albert Cả ở Cologne."], [1265, "Ông bắt đầu viết *Tổng luận thần học*, khoảng năm này."], [1270, "Giám mục Paris lên án một số luận điểm của những người theo Ibn Rushd."], [1273, "Sau một lễ sáng, ông ngừng viết và nói mọi điều đã viết chỉ như rơm rạ."]],
+        ev: [[1244, "Ông vào dòng Đa Minh. Gia đình bắt giữ ông."], [1248, "Ông theo học Albertus Magnus ở Cologne."], [1265, "Ông bắt đầu viết *Tổng luận thần học*, khoảng năm này."], [1270, "Giám mục Paris lên án một số luận điểm của những người theo Ibn Rushd."], [1273, "Sau một lễ sáng, ông ngừng viết và nói mọi điều đã viết chỉ như rơm rạ."]],
         so: "Ông chọn con đường khó: không cấm, cũng không chịu để đức tin và lý trí sống ly thân. Nếu cả hai cùng đến từ một Thiên Chúa thì chúng không thể thật sự chống nhau. Cách viết của ông, luôn bắt đầu bằng lý lẽ của đối phương, là hơi thở của trường đại học thời ấy.",
       },
       ideas: [

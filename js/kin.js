@@ -8,7 +8,7 @@ const md = (s) => s.replace(/\*(.+?)\*/g, "<i>$1</i>");
 
 const when = (w) => {
   if (!/\d/.test(w) || /về sau/.test(w)) return 3000;
-  const n = +w.match(/\d+/)[0], y = /hế kỷ/.test(w) ? n * 100 - (/Cuối/.test(w) ? 10 : /Đầu/.test(w) ? 95 : 50) : n;
+  const n = +w.match(/\d+/)[0], y = /hế kỷ/.test(w) ? n * 100 - (/Cuối/.test(w) ? (/TCN/.test(w) ? 90 : 10) : /Đầu/.test(w) ? (/TCN/.test(w) ? 5 : 95) : 50) : n;
   return /TCN/.test(w) ? -y : y;
 };
 
