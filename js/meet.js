@@ -1,6 +1,9 @@
 /* Đối thoại Đông và Tây: trang mục lục, từng trang đối chiếu, và dải nối trên trang triết gia */
 import { labels, pages, ledger } from "./data/dialogues.js";
 
+/* Phần Đông gặp Tây đang tạm cất. Đổi thành true để mở lại mọi lối vào. */
+export const meetOpen = false;
+
 const md = (s) => s.replace(/\*(.+?)\*/g, "<i>$1</i>");
 const pic = (name, sizes) => `<img src="img/${name}-900.webp" srcset="img/${name}-900.webp 900w, img/${name}-1800.webp 1800w" sizes="${sizes}" alt="" loading="lazy">`;
 const face = (id) => id ? `<img class="face" src="img/bust-${id}.webp" width="640" height="640" alt="" loading="lazy">` : "";
@@ -17,6 +20,7 @@ const row = (by) => ([k, e, eid, w, wid, when, t, url]) => {
 
 /* Dải trên trang triết gia: người này gặp ai ở cánh bên kia? */
 export function meetBand(p, by) {
+  if (!meetOpen) return "";
   const mine = pages.filter((d) => d.a === p.id || d.b === p.id), ties = ledger.filter((l) => l[2] === p.id || l[4] === p.id);
   if (!mine.length && !ties.length) return "";
   return `<section class="band meet-band" id="dong-tay"><div class="in"><h2>${p.era.art === "silk" ? "Nhìn sang phương Tây" : "Nhìn sang phương Đông"}</h2>

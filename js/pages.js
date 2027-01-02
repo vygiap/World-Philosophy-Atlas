@@ -1,7 +1,10 @@
 /* Ba trang đứng ngoài các thời kỳ: bắt đầu, bản đồ, từ điển; và nút chạm xem nghĩa dùng ở mọi trang */
-import { threads, bridges, tours } from "./data/guide.js";
+import { threads, bridges, tours as allTours } from "./data/guide.js";
+import { meetOpen } from "./meet.js";
 import { overview } from "./data/reading.js";
 import { glossary } from "./data/glossary.js";
+
+const tours = allTours.filter(([t]) => meetOpen || t !== "Đông gặp Tây");
 
 const md = (s) => s.replace(/\*(.+?)\*/g, "<i>$1</i>");
 export const books = (list) => `<ul class="books">${list.map(([t, ed, why, url]) => `<li><b>${url ? `<a href="${url}">${t}</a>` : t}</b><em>${md(ed)}</em>${why ? `<span>${md(why)}</span>` : ""}</li>`).join("")}</ul>`;

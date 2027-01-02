@@ -18,7 +18,7 @@ import { core, eraCore } from "./data/core.js";
 import { reading, second } from "./data/reading.js";
 import { kinBand, kinLines } from "./kin.js";
 import { guidePages, books, tagTerms } from "./pages.js";
-import { meetBand, meetCards, meetPage } from "./meet.js";
+import { meetBand, meetCards, meetOpen, meetPage } from "./meet.js";
 import { rider, originArt, PRINT } from "./look.js";
 
 const main = document.querySelector("main");
@@ -56,10 +56,10 @@ function openDoors() {
 function homePage() {
   const half = (side, to, img, name, span, list) => `<a class="${side}" href="#${to}"><img src="img/${img}-1800.webp" srcset="img/${img}-900.webp 900w, img/${img}-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" alt="" fetchpriority="high"><span><b>${name}</b><i>${span}</i><small>${list}</small></span></a>`;
   main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết Học</h1><p class="lede">${Object.keys(by).length} người, hai cánh Đông và Tây, và những câu hỏi họ để lại. Chọn một cánh để bước vào.</p>
-    <nav class="ways" aria-label="Cách vào trang"><a href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a><a href="#ban-do">Bản đồ phương Tây</a><a href="#doi-thoai">Đông gặp Tây</a><a href="#tu-dien">Từ điển</a></nav></div>
+    <nav class="ways" aria-label="Cách vào trang"><a href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a><a href="#ban-do">Bản đồ phương Tây</a>${meetOpen ? `<a href="#doi-thoai">Đông gặp Tây</a>` : ""}<a href="#tu-dien">Từ điển</a></nav></div>
     <div class="wings">${half("east", "phuong-dong", "confucius", "Phương Đông", `${headOf("east")} triết gia đầu tiên`, "Khổng Tử, Lão Tử, Mặc Tử, Trang Tử, Hàn Phi…")}${half("west", "phuong-tay", "hero", "Phương Tây", `8 thời kỳ, ${headOf("west")} triết gia`, "Socrates, Plato, Descartes, Kant, Nietzsche, Arendt…")}</div></section>
   <section class="wing" id="phuong-dong"><div class="wing-top"><h2>Phương Đông</h2><p>Cánh cửa đầu tiên mở vào thời Bách gia. Ấn Độ và các thời sau của Trung Hoa sẽ mở dần.</p></div>${doors("bach-gia")}</section>
-  <section class="wing meet-band" id="dong-gap-tay"><div class="wing-top"><h2>Đông gặp Tây</h2><p>Hai người ở hai đầu thế giới, cùng một câu hỏi. <a href="#doi-thoai">Xem ai đã thật sự gặp ai</a>.</p></div>${meetCards(by)}</section>
+  ${meetOpen ? `<section class="wing meet-band" id="dong-gap-tay"><div class="wing-top"><h2>Đông gặp Tây</h2><p>Hai người ở hai đầu thế giới, cùng một câu hỏi. <a href="#doi-thoai">Xem ai đã thật sự gặp ai</a>.</p></div>${meetCards(by)}</section>` : ""}
   <section class="wing" id="phuong-tay"><div class="wing-top"><h2>Phương Tây</h2><p>Hơn hai nghìn năm trăm năm, tám cánh cửa.</p></div>${doors("hy-lap")}</section>`;
   openDoors();
 }
@@ -95,9 +95,9 @@ const netBand = (next, east = sideOf(era.id) === "east") => `<section class="ban
   </div></section>
 
   <section class="band clay" id="thoi-ky"><div class="in">
-    <h2>${east ? "Trong lúc ấy ở phương Tây" : "Tám thời kỳ của triết học phương Tây"}</h2>
-    <p>${east ? "Khi Khổng Tử dạy học trò, Heraclitus đang viết về dòng sông. Hai bên không biết nhau, nhưng nhiều lần cùng chạm một câu hỏi." : next ? `Cánh cửa tiếp theo là ${next.name}.` : `Bạn đã tới cánh cửa cuối cùng của phương Tây. Còn <a href="#phuong-dong">cánh Đông</a>.`}</p>
-  </div>${east ? `<div class="meet-band"><div class="in">${meetCards(by)}</div></div>` : doors((next ?? era).id)}</section>`;
+    <h2>${east ? meetOpen ? "Trong lúc ấy ở phương Tây" : "Các thời kỳ của triết học phương Đông" : "Tám thời kỳ của triết học phương Tây"}</h2>
+    <p>${east ? meetOpen ? "Khi Khổng Tử dạy học trò, Heraclitus đang viết về dòng sông. Hai bên không biết nhau, nhưng nhiều lần cùng chạm một câu hỏi." : "Bách gia là cánh cửa đầu tiên. Ấn Độ và các thời sau của Trung Hoa sẽ mở dần." : next ? `Cánh cửa tiếp theo là ${next.name}.` : `Bạn đã tới cánh cửa cuối cùng của phương Tây. Còn <a href="#phuong-dong">cánh Đông</a>.`}</p>
+  </div>${east && meetOpen ? `<div class="meet-band"><div class="in">${meetCards(by)}</div></div>` : doors((next ?? era).id)}</section>`;
 
 /* ---------- Phong cách mới: mỗi thời kỳ một bố cục (bắt đầu từ Thế kỷ 19) ---------- */
 const poster = (id, eager) => `<img class="poster" src="img/pt-${id}.webp" width="900" height="1200" alt="Chân dung ${by[id].name}, tranh tưởng tượng" ${eager ? "" : 'loading="lazy"'}>`;
@@ -318,7 +318,7 @@ function personPage(p) {
 
 /* ---------- Điều hướng bằng #ten ---------- */
 let view;
-const guides = { ...guidePages({ by, eraBy, eras: wing("west") }), "doi-thoai": meetPage(by) };
+const guides = { ...guidePages({ by, eraBy, eras: wing("west") }), ...(meetOpen ? { "doi-thoai": meetPage(by) } : {}) };
 function route() {
   const id = location.hash.slice(1), p = by[id], g = Object.keys(guides).find((k) => id === k || id.startsWith(`${k}-`));
   if (id === "noi-dung" && view) return;

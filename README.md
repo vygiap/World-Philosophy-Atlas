@@ -24,7 +24,7 @@ rồi mở <http://localhost:8000>.
 - `js/scenes.js`: danh sách cảnh và lời mô tả ảnh. Ảnh nằm trong `img/`.
 - `js/figures.js`: chân dung (gốm Hy Lạp dạng SVG, các thời kỳ sau là ảnh `img/bust-*.webp`).
 - `js/data/core.js`: ba điều cốt lõi về mỗi triết gia, và tóm lược của từng thời kỳ.
-- `js/meet.js`: trang đối thoại Đông và Tây, và dải nối trên trang triết gia. Dữ liệu ở `js/data/dialogues.js`, kiểu dáng ở `css/meet.css`. Mỗi mối nối mang một nhãn: đã gặp, còn tranh cãi, cùng câu hỏi.
+- `js/meet.js`: trang đối thoại Đông và Tây, và dải nối trên trang triết gia. Dữ liệu ở `js/data/dialogues.js`, kiểu dáng ở `css/meet.css`. Mỗi mối nối mang một nhãn: đã gặp, còn tranh cãi, cùng câu hỏi. Đang tạm cất: đổi `meetOpen` trong `js/meet.js` thành `true` để mở lại.
 - Chữ Hán dùng phông `Han`, đã cắt còn những chữ có trong trang. Khi thêm chữ mới, lấy Noto Serif TC độ đậm 600 rồi cắt lại bằng `pyftsubset --text-file` thành `fonts/han-subset-600.woff2`.
 - `js/pages.js`: trang bắt đầu, bản đồ tám thời kỳ phương Tây, từ điển, và nút chạm xem nghĩa. Dữ liệu nằm ở `js/data/guide.js` và `js/data/glossary.js`.
 - `js/data/reading.js`: sách đọc tiếp cho từng triết gia, và nguồn thứ hai.
