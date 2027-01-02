@@ -63,7 +63,7 @@ function openDoors() {
 function homePage() {
   const half = (side, to, img, name, span, list) => `<a class="${side}" href="#${to}"><img src="img/${img}-1800.webp" srcset="img/${img}-900.webp 900w, img/${img}-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 60vw" alt="" fetchpriority="high"><span><b>${name}</b><i>${span}</i><small>${list}</small></span></a>`;
   main.innerHTML = `<section class="home"><div class="intro-home"><h1 tabindex="-1">Atlas Triết Học</h1><p class="lede">${Object.keys(by).length} người, hai cánh Đông và Tây, và những câu hỏi họ để lại. Chọn một cánh để bước vào.</p>
-    <nav class="ways" aria-label="Cách vào trang"><a href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a><a href="#ban-do">Bản đồ phương Tây</a>${meetOpen ? `<a href="#doi-thoai">Đông gặp Tây</a>` : ""}<a href="#tu-dien">Từ điển</a></nav></div>
+    <nav class="ways" aria-label="Cách vào trang"><a href="#bat-dau">Mới làm quen? Bắt đầu từ đây</a><a href="#ban-do-dong">Bản đồ phương Đông</a><a href="#ban-do-tay">Bản đồ phương Tây</a>${meetOpen ? `<a href="#doi-thoai">Đông gặp Tây</a>` : ""}<a href="#tu-dien">Từ điển</a></nav></div>
     <div class="wings">${half("east", "phuong-dong", "forest", "Phương Đông", `${eastSpan}, ${headOf("east")} triết gia`, "Đức Phật, Mahāvīra, Khổng Tử, Lão Tử, Trang Tử…")}${half("west", "phuong-tay", "hero", "Phương Tây", `8 thời kỳ, ${headOf("west")} triết gia`, "Socrates, Plato, Descartes, Kant, Nietzsche, Arendt…")}</div></section>
   <section class="wing" id="phuong-dong"><div class="wing-top"><h2>Phương Đông</h2><p>${eastNote}</p></div>${doors("an-do-co-dai")}</section>
   ${meetOpen ? `<section class="wing meet-band" id="dong-gap-tay"><div class="wing-top"><h2>Đông gặp Tây</h2><p>Hai người ở hai đầu thế giới, cùng một câu hỏi. <a href="#doi-thoai">Xem ai đã thật sự gặp ai</a>.</p></div>${meetCards(by)}</section>` : ""}
@@ -341,7 +341,7 @@ function place() {
   if (!old) history.replaceState({ spot }, "");
   return old ? places[old] : undefined;
 }
-const guides = { ...guidePages({ by, eraBy, eras: wing("west") }), ...(meetOpen ? { "doi-thoai": meetPage(by) } : {}) };
+const guides = { ...guidePages({ by, eraBy, west: wing("west"), east: wing("east") }), ...(meetOpen ? { "doi-thoai": meetPage(by) } : {}) };
 function route() {
   const id = location.hash.slice(1), p = by[id], g = Object.keys(guides).find((k) => id === k || id.startsWith(`${k}-`));
   if (id === "noi-dung" && view) return;

@@ -351,3 +351,8 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 .saying blockquote i { font-style: normal; }
 @media (max-width: 700px) { .top .wide { display: none; } }
 @media (max-width: 520px) { .tours ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .6rem; } .tours li { width: auto; } }
+
+/* bản đồ hai cánh */
+.sides { display: flex; gap: 0; margin-bottom: 1.2rem; } .sides a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 1.1rem; border: 2px solid currentColor; font-weight: 700; text-decoration: none; } .sides a + a { border-left: 0; } .sides a[aria-current] { background: #fbeede; color: #17110e; border-color: #fbeede; } .sides a[href]:hover { text-decoration: underline; }
+.lines .cross { stroke-width: 4; stroke-dasharray: 2 11; stroke-linecap: round; }
+.ask-head.band { padding-block: 2.2rem 1.6rem; } .ask-head h2 { margin: 0; } .ask-head p { margin: .5rem 0 0; }

@@ -1,5 +1,5 @@
 /* Ba trang đứng ngoài các thời kỳ: bắt đầu, bản đồ, từ điển; và nút chạm xem nghĩa dùng ở mọi trang */
-import { threads, bridges, tours as allTours } from "./data/guide.js";
+import { threads as westThreads, bridges, eastThreads, eastBridges, isIndia, tours as allTours } from "./data/guide.js";
 import { meetOpen } from "./meet.js";
 import { overview } from "./data/reading.js";
 import { glossary } from "./data/glossary.js";
@@ -11,14 +11,22 @@ export const books = (list) => `<ul class="books">${list.map(([t, ed, why, url])
 const img = (name) => `<img src="img/${name}-900.webp" srcset="img/${name}-900.webp 900w, img/${name}-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 50vw" alt="" loading="lazy">`;
 const face = (id) => `<img src="img/bust-${id}.webp" width="640" height="640" alt="" loading="lazy">`;
 
-export function guidePages({ by, eraBy, eras }) {
+export function guidePages({ by, eraBy, west, east }) {
+  // mỗi cánh một bản đồ; địa chỉ #ban-do-<câu hỏi> cho biết đang ở cánh nào
+  const wings = {
+    west: { title: "Bản đồ tám thời kỳ phương Tây", eras: west, threads: westThreads, lede: "Chọn một câu hỏi để xem nó đi qua hai nghìn sáu trăm năm như thế nào.", links: bridges.map(([h, p], i) => [west[i].id, west[i + 1].id, h, p]) },
+    east: { title: "Bản đồ bảy thời kỳ phương Đông", eras: east, threads: eastThreads, lede: "Ấn Độ và Trung Hoa phần lớn nghĩ riêng, nên mỗi câu hỏi có hai đường. Nét chấm là chỗ tư tưởng đã thật sự đi từ bên này sang bên kia.", links: eastBridges },
+  };
+  const wingFor = (pick) => wings[pick === "dong" || eastThreads.some((t) => t.id === pick) ? "east" : "west"];
+  const asks = (list) => `<section class="asks">${list.map((t) => `<a href="#ban-do-${t.id}">${img(t.img)}<div><h2>${t.q}</h2><p>${t.eg}</p><small>Tên gọi: ${t.name} (${t.en})</small></div></a>`).join("")}</section>`;
   const nm = (id) => by[id].short ?? by[id].name;
 
   /* ---------- Bắt đầu ---------- */
   const start = () => `<section class="band glaze begin"><div class="in"><h1 tabindex="-1">Triết học hỏi gì?</h1>
       <p class="lede">Trẻ con hỏi vì sao cho tới khi người lớn hết câu trả lời. Triết học là hỏi tiếp từ chỗ đó, và trả lời bằng lý lẽ mà người khác có thể cãi lại.</p>
-      <p>Bạn không cần biết gì trước. Hai nghìn sáu trăm năm triết học phần lớn xoay quanh sáu câu hỏi dưới đây.</p></div></section>
-    <section class="asks">${threads.map((t) => `<a href="#ban-do-${t.id}">${img(t.img)}<div><h2>${t.q}</h2><p>${t.eg}</p><small>Tên gọi: ${t.name} (${t.en})</small></div></a>`).join("")}</section>
+      <p>Bạn không cần biết gì trước. Hãy chọn một câu hỏi dưới đây làm bạn tò mò, rồi xem người ta đã trả lời nó ra sao qua hơn hai nghìn năm.</p></div></section>
+    <section class="band clay ask-head"><div class="in"><h2>Sáu câu hỏi của phương Tây</h2></div></section>${asks(westThreads)}
+    <section class="band clay ask-head"><div class="in"><h2>Sáu câu hỏi của phương Đông</h2><p>Có câu gần giống, có câu đặt từ một chỗ khác hẳn. Ở Ấn Độ, người ta hay bắt đầu từ cái khổ. Ở Trung Hoa, hay bắt đầu từ việc sống với nhau.</p></div></section>${asks(eastThreads)}
     <section class="band clay"><div class="in"><h2>Đọc trang này thế nào?</h2>
       <div class="how"><p>Mỗi <b>thời kỳ</b> là một cánh cửa. Vào trong, bạn thấy ai sống cùng ai, việc gì đang xảy ra, và cốt lõi của cả thời ấy.</p>
       <p>Mỗi <b>triết gia</b> có một trang: bối cảnh, từng tư tưởng kèm lý lẽ và lời phản bác, rồi ba điều nên nhớ. Nếu vội, hãy bấm thẳng vào “Cốt lõi”.</p>
@@ -29,42 +37,54 @@ export function guidePages({ by, eraBy, eras }) {
     <section class="band clay"><div class="in"><h2>Nếu chỉ mua một cuốn sách</h2>${books(overview)}</div></section>`;
 
   /* ---------- Bản đồ ---------- */
-  const map = () => `<section class="band glaze chart"><div class="in"><h1 tabindex="-1">Bản đồ tám thời kỳ phương Tây</h1>
-      <p class="lede">Chọn một câu hỏi để xem nó đi qua hai nghìn sáu trăm năm như thế nào.</p>
-      <div class="pick">${threads.map((t) => `<button data-id="${t.id}" aria-pressed="false" style="--c:${t.c}">${t.q}</button>`).join("")}</div></div>
-      <svg class="lines" role="group" aria-label="Đường đi của câu hỏi qua tám thời kỳ"></svg>
+  const map = (pick) => { const m = wingFor(pick), isEast = m === wings.east, n = Object.fromEntries(m.eras.map((e) => [e.id, e.name]));
+    return `<section class="band glaze chart"><div class="in">
+      <nav class="sides" aria-label="Chọn bản đồ">${[["dong", "Phương Đông", isEast], ["tay", "Phương Tây", !isEast]].map(([to, t, on]) => on ? `<a aria-current="page">${t}</a>` : `<a href="#ban-do-${to}">${t}</a>`).join("")}</nav>
+      <h1 tabindex="-1">${m.title}</h1>
+      <p class="lede">${m.lede}</p>
+      <div class="pick">${m.threads.map((t) => `<button data-id="${t.id}" aria-pressed="false" style="--c:${t.c}">${t.q}</button>`).join("")}</div></div>
+      <svg class="lines" role="group" aria-label="Đường đi của câu hỏi qua các thời kỳ"></svg>
       <div class="in"><ol class="walk" aria-live="polite"></ol></div></section>
     <section class="band clay"><div class="in"><h2>Điều gì đi từ thời này sang thời kia?</h2>
-      <ol class="bridges">${bridges.map(([h, p], i) => `<li><a href="#${eras[i + 1].id}">${img(eraBy[eras[i + 1].id].scene)}<span>${eras[i + 1].name}</span></a><div><em>${eras[i].name} sang ${eras[i + 1].name}</em><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ol></div></section>`;
+      <ol class="bridges">${m.links.map(([a, b, h, p, pic]) => `<li><a href="#${b}">${img(pic ?? eraBy[b].scene)}<span>${n[b]}</span></a><div><em>${n[a]} sang ${n[b]}</em><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ol></div></section>`; };
 
   function drawMap(pick) {
     const svg = document.querySelector(".lines"), walk = document.querySelector(".walk"), btns = [...document.querySelectorAll(".pick button")];
-    const mq = matchMedia("(max-width: 760px)");
+    const mq = matchMedia("(max-width: 760px)"), { eras, threads } = wingFor(pick), two = eras === east;
+    const india = (id) => isIndia(id, by[id].era.id);
     let on = threads.find((t) => t.id === pick) ?? threads[0];
     const draw = () => {
-      const tall = mq.matches, L = 1600, H = tall ? 390 : 560, long = tall ? 1500 : L;
+      const tall = mq.matches, L = 1600, H = tall ? 390 : 560, long = tall ? two ? 1900 : 1500 : L;
       // thời kỳ có nhiều người trong mạch này thì được rộng hơn
       const room = eras.map((e) => Math.max(1.1, .6 * on.steps.filter(([id]) => by[id].era.id === e.id).length)), unit = long / room.reduce((a, b) => a + b);
       const wide = room.map((x) => x * unit), from = wide.map((_, i) => wide.slice(0, i).reduce((a, b) => a + b, 0));
       // vị trí dọc theo thời gian: mỗi thời kỳ một khoang, người trong khoang cách đều nhau
       const spots = (t) => t.steps.map(([id], n) => {
         const e = eras.findIndex((x) => x.id === by[id].era.id), mates = t.steps.filter(([o]) => by[o].era.id === by[id].era.id).map(([o]) => o);
-        const raw = from[e] + (mates.indexOf(id) + .5) / mates.length * wide[e] - (tall ? 10 : 0), pad = tall ? 46 : Math.max(52, nm(id).length * 5.6);
+        const raw = from[e] + (mates.indexOf(id) + .5) / mates.length * wide[e] - (tall ? 10 : 0), pad = tall ? 46 : Math.min(two ? 68 : 99, Math.max(52, nm(id).length * 5.6));
         const a = tall ? Math.max(pad, raw) : Math.min(from[e] + wide[e] - pad, Math.max(from[e] + pad, raw)), k = threads.indexOf(t);
+        // phương Đông: người Ấn Độ một hàng, người Trung Hoa một hàng
+        const row = t.steps.filter(([o]) => india(o) === india(id)).findIndex(([o]) => o === id);
+        const i = mates.indexOf(id), last = mates.length - 1;
+        if (two) return { id, a: tall ? from[e] + (last ? 76 + i / last * (wide[e] - 146) : wide[e] / 2 + 6) : Math.min(a, L - 78), up: !(row % 2), b: (tall ? india(id) ? 108 : 282 : india(id) ? 205 : 400) + (row % 2 ? 1 : -1) * (tall ? 24 : 34) };
         const mid = tall ? 235 : 300, b = mid + (n % 2 ? 1 : -1) * (tall ? 62 : 92) + Math.sin(k * 2.1 + n * .7) * 16;
-        return { id, a, b };
+        return { id, a, b, up: !(n % 2) };
       });
       const at = (s) => tall ? [s.b, s.a] : [s.a, s.b];
       const curve = (ps) => ps.map((s, n) => { const [x, y] = at(s); if (!n) return `M${x} ${y}`; const q = ps[n - 1], m = (q.a + s.a) / 2, [x1, y1] = at({ a: m, b: q.b }), [x2, y2] = at({ a: m, b: s.b }); return `C${x1} ${y1} ${x2} ${y2} ${x} ${y}`; }).join("");
-      const r = tall ? 36 : 44, mine = spots(on);
+      // các đường của một câu hỏi: phương Tây một, phương Đông hai
+      const runs = (ps) => two ? [ps.filter((s) => india(s.id)), ps.filter((s) => !india(s.id))] : [ps];
+      const r = tall ? 36 : 44, mine = spots(on), met = (on.cross ?? []).map((pair) => pair.map((id) => mine.find((s) => s.id === id)));
       svg.setAttribute("viewBox", tall ? `0 0 ${H} ${long}` : `0 0 ${L} ${H}`);
       svg.innerHTML = `<defs><clipPath id="face" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath></defs>` +
         eras.map((e, i) => { const [x, y, w, h] = tall ? [0, from[i], H, wide[i]] : [from[i], 0, wide[i], H];
-          return `<svg x="${x}" y="${y}" width="${w - (tall ? 0 : 3)}" height="${h - (tall ? 3 : 0)}" viewBox="0 0 ${w} ${h}"><image href="img/${eraBy[e.id].scene}-900.webp" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect width="${w}" height="${h}" fill="#120c0a" opacity=".62"/></svg>` +
-            (tall ? `<text class="era" x="12" y="${y + 24}">${e.name}</text>` : `<text class="era" x="${x + 14}" y="34">${e.name.replace(/ (và|đến) .+/, (m) => `<tspan x="${x + 14}" dy="25">${m.trim()}</tspan>`)}</text><text class="span" x="${x + 14}" y="${/ (và|đến) /.test(e.name) ? 83 : 58}">${e.span}</text>`); }).join("") +
-        threads.filter((t) => t !== on).map((t) => `<path class="faint" d="${curve(spots(t))}" stroke="${t.c}"/>`).join("") +
-        `<path class="main" pathLength="1" d="${curve(mine)}" stroke="${on.c}"/>` +
-        mine.map((s, n) => { const [x, y] = at(s); const up = !(n % 2);
+          return `<svg x="${x}" y="${y}" width="${w - (tall ? 0 : 3)}" height="${h - (tall ? 3 : 0)}" viewBox="0 0 ${w} ${h}"><image href="img/${eraBy[e.id].scene}-900.webp" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect width="${w}" height="${h}" fill="#120c0a" opacity=".62"/></svg>`; }).join("") +
+        threads.filter((t) => t !== on).flatMap((t) => runs(spots(t)).map((ps) => `<path class="faint" d="${curve(ps)}" stroke="${t.c}"/>`)).join("") +
+        met.map((ps) => `<path class="cross" d="${curve(ps)}" stroke="${on.c}"/>`).join("") +
+        runs(mine).map((ps) => `<path class="main" pathLength="1" d="${curve(ps)}" stroke="${on.c}"/>`).join("") +
+        // tên thời kỳ nằm trên các đường, để không bị gạch ngang
+        eras.map((e, i) => { const x = tall ? 0 : from[i], y = tall ? from[i] : 0; return (tall ? `<text class="era" x="12" y="${y + 24}">${e.name}</text>` : `<text class="era" x="${x + 14}" y="34">${e.name.replace(/ (và|đến|thời|Trung|Thanh)( .+|$)/, (m) => `<tspan x="${x + 14}" dy="25">${m.trim()}</tspan>`)}</text><text class="span" x="${x + 14}" y="${/ (và|đến|thời|Trung|Thanh)( |$)/.test(e.name) ? 83 : 58}">${e.span}</text>`); }).join("") +
+        mine.map((s) => { const [x, y] = at(s), { up } = s;
           return `<a href="#${s.id}" aria-label="${by[s.id].name}"><circle cx="${x}" cy="${y}" r="${r + 4}" fill="${on.c}"/><image href="img/bust-${s.id}.webp" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" clip-path="url(#face)"/>` +
             `<text x="${x}" y="${tall ? y + r + 22 : up ? y - r - 14 : y + r + 28}">${nm(s.id)}</text></a>`; }).join("");
       walk.style.setProperty("--c", on.c);
@@ -90,7 +110,7 @@ export function guidePages({ by, eraBy, eras }) {
 
   return {
     "bat-dau": { title: "Triết học hỏi gì?", html: start },
-    "ban-do": { title: "Bản đồ tám thời kỳ phương Tây", html: map, run: drawMap },
+    "ban-do": { title: (pick) => wingFor(pick).title, html: map, run: drawMap },
     "tu-dien": { title: "Từ điển", html: dict, run: search },
   };
 }
