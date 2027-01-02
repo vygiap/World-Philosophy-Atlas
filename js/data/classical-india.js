@@ -25,7 +25,7 @@ const people = [
           "Mấy thế kỷ trước, đạo Phật và đạo Jain đã cho thấy một người có thể rời nhà để tìm giải thoát. Ý ấy hấp dẫn, và cũng đáng lo. Nếu người giỏi nhất đều vào rừng thì ai cai trị, ai nuôi con, ai giữ làng? Những cuốn sách về *dharma*, bổn phận theo vị trí của mỗi người, được soạn trong chính thời kỳ này.",
           "Chí Tôn Ca nằm trong sử thi khổng lồ *Mahābhārata*, được nhiều thế hệ kể và thêm vào. Theo truyền thống, tác giả là hiền giả Vyāsa. Học giả ngày nay thường thấy trong đó nhiều lớp và nhiều bàn tay. Câu chuyện nền là hai nhánh của một dòng họ giành ngai vàng, và một cuộc chiến mà bên nào thắng cũng mất gần hết người thân.",
         ],
-        ev: [[-150, "Trong khoảng thế kỷ 2 – 1 TCN, phần lớn bài thơ có lẽ đã thành hình. Có đề nghị sớm hơn và muộn hơn vài trăm năm."], [800, "Khoảng năm này, Śaṅkara viết lời bình cổ nhất còn giữ được, và đọc bài thơ như sách dạy về trí tuệ."], [1785, "Charles Wilkins in bản dịch tiếng Anh đầu tiên ở London."], [1925, "Gandhi viết về ý nghĩa của bài thơ trên báo *Young India*. Với ông, chiến trường là lòng người."]],
+        ev: [[-150, "Trong khoảng thế kỷ 2 – 1 TCN, phần lớn bài thơ có lẽ đã thành hình. Có đề nghị sớm hơn và muộn hơn vài trăm năm."], [750, "Khoảng nửa đầu thế kỷ 8, Śaṅkara viết lời bình cổ nhất còn giữ được, và đọc bài thơ như sách dạy về trí tuệ."], [1785, "Charles Wilkins in bản dịch tiếng Anh đầu tiên ở London."], [1925, "Gandhi viết về ý nghĩa của bài thơ trên báo *Young India*. Với ông, chiến trường là lòng người."]],
         so: "Arjuna muốn bỏ cung để đi khất thực, và lý do của chàng rất đáng nể: không muốn giết người thân để lấy một vương quốc. Câu hỏi của bài thơ vì thế là câu hỏi của cả thời đại: có cách nào sống giữa đời, làm việc của đời, mà vẫn không bị nó trói?",
       },
       ideas: [
@@ -44,7 +44,7 @@ const people = [
       ],
       impact: {
         before: "Muốn giải thoát thì phải rời bỏ đời thường.", after: "Giải thoát có thể ở ngay giữa công việc, nếu thôi bám vào phần thưởng.",
-        ripples: [["Khoảng năm 800", "Śaṅkara", "đặt hiểu biết lên cao nhất, coi việc làm chỉ là bước chuẩn bị."], ["Thế kỷ 11 – 12", "Rāmānuja", "đọc cùng bài thơ và thấy lòng yêu kính Thượng đế mới là đỉnh."], ["Đầu thế kỷ 20", "Gandhi", "lấy câu “làm mà không bám vào kết quả” làm kỷ luật cho cuộc tranh đấu không bạo lực."], ["Giữa thế kỷ 20", "B. R. Ambedkar", "phê phán bài thơ vì bênh vực đẳng cấp và chiến tranh."]],
+        ripples: [["Thế kỷ 8", "Śaṅkara", "đặt hiểu biết lên cao nhất, coi việc làm chỉ là bước chuẩn bị."], ["Thế kỷ 11 – 12", "Rāmānuja", "đọc cùng bài thơ và thấy lòng yêu kính Thượng đế mới là đỉnh."], ["Đầu thế kỷ 20", "Gandhi", "lấy câu “làm mà không bám vào kết quả” làm kỷ luật cho cuộc tranh đấu không bạo lực."], ["Giữa thế kỷ 20", "B. R. Ambedkar", "phê phán bài thơ vì bênh vực đẳng cấp và chiến tranh."]],
       },
       src: [{ title: "Gita – Chí Tôn Ca trong triết lý chính trị của Mahatma Gandhi (Tạp chí Nghiên cứu Tôn giáo)", url: "https://vjol.info.vn/rsr/article/view/85483" }, { title: "Ambedkar và Gītā (ThePrint)", url: "https://theprint.in/opinion/ambedkar-and-gita-there-is-a-reason-why-narendra-modi-will-never-mention-them-together/200449" }],
     },

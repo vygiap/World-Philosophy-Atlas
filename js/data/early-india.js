@@ -134,7 +134,7 @@ const people = [
       ],
       impact: {
         before: "Giết thú đúng nghi lễ là việc thiêng, có thể đưa người ta lên trời.", after: "Giết hại là giết hại, dù nhân danh điều gì. Nỗi đau của con vật cũng được tính.",
-        ripples: [["Khoảng thế kỷ 2 – 5", "Umāsvāti", "được coi là người gom tư tưởng Jain vào một cuốn sách ngắn, *Tattvārtha Sūtra*."], ["Khoảng năm 800", "Śaṅkara", "phê phán rằng thuyết nhiều mặt dẫn tới mâu thuẫn và nghi ngờ không dứt."], ["Thế kỷ 20", "Gandhi", "lớn lên ở vùng có nhiều người Jain, và đưa *ahiṃsā* từ lời nguyện của người tu vào tranh đấu chính trị."]],
+        ripples: [["Khoảng thế kỷ 2 – 5", "Umāsvāti", "được coi là người gom tư tưởng Jain vào một cuốn sách ngắn, *Tattvārtha Sūtra*."], ["Thế kỷ 8", "Śaṅkara", "phê phán rằng thuyết nhiều mặt dẫn tới mâu thuẫn và nghi ngờ không dứt."], ["Thế kỷ 20", "Gandhi", "lớn lên ở vùng có nhiều người Jain, và đưa *ahiṃsā* từ lời nguyện của người tu vào tranh đấu chính trị."]],
       },
       src: [wp("Mahavira", "Mahavira"), { title: "Devadaha Sutta, câu hỏi cho người khổ hạnh (Trung bộ 101)", url: "https://accesstoinsight.org/tipitaka/mn/mn.101.than.html" }, wp("%C4%80j%C4%ABvika", "Ājīvika, phái của Gosāla"), wp("Anekantavada", "Anekantavada"), { title: "Central Philosophy of Jainism, đoạn Mahāvīra trả lời Jamāli (Jain eLibrary)", url: "https://jainqq.org/pagetext/Central_Philosophy_of_Jainism_Anekanta_Vada/001129/28" }],
     },
