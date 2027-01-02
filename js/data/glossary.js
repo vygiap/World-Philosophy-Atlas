@@ -1,5 +1,6 @@
 /* Từ điển: [từ, tên tiếng Anh, nghĩa, người nên xem, các cách viết khác trong bài].
    Chữ trong bài khớp với từ (hoặc cách viết khác) sẽ thành nút chạm để xem nghĩa, mỗi từ một lần trong một trang. */
+import { eastTerms } from "./east.js";
 export const glossary = [
   ["Ataraxia", "ataraxia", "Lòng yên, không bị lo sợ khuấy động. Epicurus và các nhà hoài nghi đều coi đó là đích đến, dù đi bằng hai đường khác nhau.", ["epicurus", "sextus"]],
   ["Bản chất", "essence", "Điều làm một vật là chính nó. Mất điều ấy thì nó không còn là nó nữa. Một chiếc ghế sơn lại vẫn là ghế, nhưng ghế không ngồi được thì đáng ngờ.", ["aristotle", "avicenna", "sartre"]],
@@ -53,4 +54,20 @@ export const glossary = [
   ["Ý chí tự do", "free will", "Khả năng thật sự chọn khác đi. Nếu mọi việc đều có nguyên nhân từ trước, liệu ta có còn khả năng ấy?", ["erasmus", "spinoza", "james"]],
   ["Ý hướng tính", "intentionality", "Đặc điểm của ý thức: nó luôn hướng về một cái gì. Không có nỗi sợ trống không, chỉ có sợ điều gì đó.", ["husserl"], ["tính ý hướng", "ý hướng"]],
   ["Ý thức hệ", "ideology", "Một bộ niềm tin về xã hội. Theo nghĩa của Marx, nó làm cho trật tự có lợi cho một nhóm trông như lẽ tự nhiên.", ["marx", "arendt"]],
+  ["Bách gia", "Hundred Schools", "Cách gọi chung các học phái Trung Hoa từ khoảng thế kỷ 6 tới thế kỷ 3 TCN. “Trăm nhà” là nói cho nhiều, không phải đếm đúng một trăm.", ["confucius", "mozi", "xunzi"]],
+  ["Chiến Quốc", "Warring States", "Giai đoạn khoảng từ thế kỷ 5 TCN tới năm 221 TCN, khi bảy nước lớn đánh nhau cho tới lúc nước Tần thắng hết.", ["mencius", "hanfei"]],
+  ["Chính danh", "rectification of names", "Chữ Hán 正名. Làm cho người và việc xứng với tên gọi: đã gọi là vua thì phải cư xử ra vua.", ["confucius", "mencius", "xunzi"]],
+  ["Danh gia", "School of Names", "Chữ Hán 名家. Tên người đời Hán đặt cho những nhà tranh luận thích hỏi lời nói gắn với sự vật ra sao.", ["huishi"]],
+  ["Đạo (道)", "dao, the Way", "Nghĩa đen là con đường. Với nhiều phái, đó là lối sống đúng. Với Lão Tử và Trang Tử, đó còn là nguồn và lối đi của cả trời đất.", ["laozi", "zhuangzi", "confucius"]],
+  ["Đạo gia", "Daoism", "Chữ Hán 道家. Tên gọi chung, do đời Hán đặt, cho dòng tư tưởng của Lão Tử và Trang Tử. Nó khác với Đạo giáo, một tôn giáo hình thành về sau.", ["laozi", "zhuangzi"]],
+  ["Kiêm ái", "inclusive care", "Chữ Hán 兼愛. Chủ trương của Mặc Tử: quan tâm tới mọi người mà không chia phe nhà mình với nhà người.", ["mozi", "mencius"]],
+  ["Lễ (禮)", "ritual, propriety", "Những khuôn phép trong đời sống chung, từ tang lễ, tế lễ tới cách chào hỏi, ăn uống.", ["confucius", "xunzi"]],
+  ["Mặc gia", "Mohism", "Chữ Hán 墨家. Học phái của Mặc Tử, có tổ chức chặt chẽ, giỏi giữ thành và giỏi lý luận. Họ suy tàn dưới thời Tần.", ["mozi"], ["phái Mặc"]],
+  ["Nhân (仁)", "ren, benevolence", "Lòng hướng về người khác, biết thương và biết nghĩ cho họ. Đức lớn nhất với Khổng Tử và Mạnh Tử.", ["confucius", "mencius"]],
+  ["Nho gia", "Confucianism", "Chữ Hán 儒家. Dòng tư tưởng lấy Khổng Tử làm thầy, coi trọng việc tu thân, lễ và tình thân trong gia đình.", ["confucius", "mencius", "xunzi"], ["nhà Nho"]],
+  ["Pháp gia", "Legalism", "Chữ Hán 法家. Tên người đời sau đặt cho những người bàn về luật, thưởng phạt và cách điều khiển quan lại.", ["hanfei"]],
+  ["Quân tử", "exemplary person", "Chữ Hán 君子. Vốn chỉ con nhà quý tộc. Khổng Tử dùng nó cho người đã tự rèn mình thành tốt.", ["confucius", "xunzi"]],
+  ["Tứ đoan", "four sprouts", "Chữ Hán 四端. Bốn cái mầm Mạnh Tử thấy trong lòng mỗi người: thương xót, hổ thẹn, nhường nhịn, biết phải trái.", ["mencius"]],
+  ["Vô vi", "non-action, wuwei", "Chữ Hán 無為. Không phải ngồi yên, mà là làm không cưỡng ép, không thêm thắt theo lòng tham của mình.", ["laozi", "hanfei"]],
+  ...eastTerms,
 ].map(([t, en, d, who, alt = []]) => ({ t, en, d, who, alt }));

@@ -1,5 +1,6 @@
 /* Phần cốt lõi: ba điều cần nhớ về mỗi triết gia, và tóm lược của từng thời kỳ.
    Câu đầu của mỗi người cũng hiện ở trang thời kỳ, nên phải tự đứng được một mình. */
+import { eastCore, eastEraCore } from "./east.js";
 export const core = {
   thales: [
     "Thế giới có một nguyên lý nằm ngay trong nó, và trí óc con người tìm ra được. Với Thales, đó là nước.",
@@ -286,6 +287,47 @@ export const core = {
     "Cảm xúc không mù. Nó chứa phán đoán về điều gì quan trọng với đời ta.",
     "Công lý phải tính tới cả người khuyết tật, người ở nước khác và loài vật, những ai không có sức mặc cả.",
   ],
+  confucius: [
+    "Muốn người khác sống đúng thì hãy tự sống đúng trước. Gương sáng đi xa hơn hình phạt.",
+    "*Nhân* là lòng hướng về người khác, *lễ* là cách tỏ lòng ấy ra. Thiếu một bên thì bên kia hỏng.",
+    "Ai chịu học cũng có thể thành quân tử. Phẩm giá đến từ việc tự rèn, không đến từ dòng máu.",
+  ],
+  laozi: [
+    "Làm quá tay thường sinh ra chính điều ta muốn tránh. Bớt cưỡng ép, mọi vật tự tìm được lối của nó.",
+    "Cái trống, cái mềm, cái thấp có sức mạnh riêng, và ta hay bỏ qua vì chỉ nhìn cái đầy, cái cứng, cái cao.",
+    "Đạo là lối đi chung của trời đất. Lời nói nào về nó cũng chỉ là gần đúng.",
+  ],
+  mozi: [
+    "Một việc là đúng khi nó có lợi cho mọi người, không phải vì cha ông vẫn làm thế.",
+    "Loạn sinh ra vì ta chỉ thương người phe mình. Hãy quan tâm tới người khác mà không chia phe.",
+    "Ý kiến nào cũng phải qua phép thử mà ai cũng kiểm tra được.",
+  ],
+  mencius: [
+    "Ai cũng có sẵn mầm thiện. Ta giật mình khi thấy đứa trẻ sắp rơi xuống giếng, trước cả khi kịp tính toán.",
+    "Mầm thì phải nuôi. Người ta hoá xấu vì bị bỏ mặc, như ngọn núi bị đốn trụi cây.",
+    "Dân quý hơn vua. Kẻ cầm quyền tàn bạo đã tự làm mất ngôi của mình.",
+  ],
+  huishi: [
+    "Xa và gần, giống và khác đều tuỳ vào chỗ đứng và cỡ nhìn của người nói.",
+    "Từ đó ông đi tới lời khuyên: hãy quan tâm tới muôn vật, vì trời đất là một thể.",
+    "Lý lẽ của ông đã mất. Mọi cách giải thích mười mệnh đề đều là dựng lại.",
+  ],
+  zhuangzi: [
+    "Phải và trái luôn được nói từ một chỗ đứng. Biết vậy, ta bớt cứng và học được cách đổi chỗ nhìn.",
+    "Ranh giới giữa mình và vật, mơ và thức, sống và chết có lẽ không chắc như ta tưởng.",
+    "Có thứ hiểu biết nằm trong tay người làm lâu, không nói ra thành quy tắc được.",
+  ],
+  xunzi: [
+    "Ta sinh ra chưa tốt. Điều thiện là công trình của việc học, như gỗ cong được nắn cho thẳng.",
+    "Lễ do con người đặt ra để ham muốn không vét cạn của cải và người ta sống chung được.",
+    "Trời có lối đi riêng, không thưởng cũng không phạt ai. Trị hay loạn là việc của con người.",
+  ],
+  hanfei: [
+    "Đừng trông vào người tốt. Hãy dựng luật lệ khiến người thường cũng phải làm đúng.",
+    "Ai nắm thưởng và phạt thì người ấy nắm quyền. Xét việc thì so lời nói với kết quả.",
+    "Hoàn cảnh đổi thì cách làm phải đổi. Nhưng ông không tìm được cách ràng buộc chính nhà vua.",
+  ],
+  ...eastCore,
 };
 
 export const eraCore = {
@@ -321,4 +363,9 @@ export const eraCore = {
     ask: "Ý nghĩa đến từ đâu: trải nghiệm, ngôn ngữ, lựa chọn hay quyền lực?",
     left: "Không còn một hệ thống chung cho mọi người. Thay vào đó là những công cụ: phân tích lời nói, mô tả trải nghiệm, lần lại lịch sử của điều tưởng là hiển nhiên, và hỏi ai bị bỏ quên.",
   },
+  "bach-gia": {
+    ask: "Thiên hạ loạn, lấy gì để có trật tự?",
+    left: "Tám câu trả lời còn sống tới nay: gương sáng, lễ nghi, lợi ích chung, lòng trắc ẩn, sự khéo léo, luật lệ. Về sau nhà Hán tôn Nho gia lên hàng đầu mà vẫn dùng cách của Pháp gia, còn Đạo gia giữ chỗ cho những ai muốn lùi lại một bước.",
+  },
+  ...eastEraCore,
 };
