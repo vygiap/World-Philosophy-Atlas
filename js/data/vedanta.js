@@ -6,7 +6,7 @@ const wp = (slug, title) => ({ title: `${title} (Wikipedia)`, url: `https://en.w
 
 const people = [
   {
-    id: "shankara", name: "Śaṅkara", native: "Śaṅkara · tiếng Sanskrit", lang: "sa-Latn", born: 700, died: 750, fuzzy: "bd", noAge: true,
+    id: "shankara", name: "Śaṅkara", native: "शङ्कर", lang: "sa", born: 700, died: 750, fuzzy: "bd", noAge: true,
     dates: "Có lẽ nửa đầu thế kỷ 8. Cách tính cũ là 788 – 820", place: "Theo truyền thống, sinh ở Kālaḍi, nay thuộc Kerala", school: "Advaita Vedānta (bất nhị)",
     tag: "Sợi dây và con rắn",
     lead: "Chạng vạng, bạn thấy một con rắn giữa lối đi, tim đập thình thịch. Mang đèn lại gần thì là sợi dây. Con rắn đã đi đâu? Śaṅkara nói cả thế gian bạn đang lo sợ cũng giống như vậy.",
@@ -48,7 +48,7 @@ const people = [
     },
   },
   {
-    id: "abhinavagupta", name: "Abhinavagupta", native: "Abhinavagupta · tiếng Sanskrit", lang: "sa-Latn", born: 950, died: 1016, fuzzy: "bd",
+    id: "abhinavagupta", name: "Abhinavagupta", native: "अभिनवगुप्त", lang: "sa", born: 950, died: 1016, fuzzy: "bd",
     dates: "Khoảng 950 – 1016", place: "Kashmir", school: "Śiva giáo Kashmir, phái Nhận Ra (Pratyabhijñā)",
     tag: "Nhận ra người mình vẫn mong",
     lead: "Ông mất mẹ từ năm hai tuổi, học với hơn mười lăm người thầy, kể cả thầy của các phái ông không theo. Ông hỏi một câu mà ít triết gia nào coi là nghiêm túc: vì sao ta lại thích xem một vở kịch làm mình khóc?",
@@ -90,7 +90,7 @@ const people = [
     },
   },
   {
-    id: "ramanuja", name: "Rāmānuja", native: "Rāmānuja · tiếng Tamil và Sanskrit", lang: "sa-Latn", born: 1077, died: 1157, fuzzy: "bd", noAge: true,
+    id: "ramanuja", name: "Rāmānuja", native: "रामानुज", lang: "sa", born: 1077, died: 1157, fuzzy: "bd", noAge: true,
     dates: "Có lẽ khoảng 1077 – 1157. Truyền thống ghi 1017 – 1137", place: "Kāñcīpuram và Śrīraṅgam, nay thuộc Tamil Nadu", school: "Viśiṣṭādvaita (bất nhị có phân biệt)",
     tag: "Thế giới là thân thể của Thượng đế",
     lead: "Nếu tôi và Thượng đế là một, thì ai yêu ai? Rāmānuja là thầy tế ở một ngôi đền đông người hành hương, và ông không chịu một triết học khiến những giọt nước mắt của họ thành ảo ảnh.",
@@ -132,7 +132,7 @@ const people = [
     },
   },
   {
-    id: "sriharsha", name: "Śrīharṣa", native: "Śrīharṣa · tiếng Sanskrit", lang: "sa-Latn", born: 1125, died: 1180, fuzzy: "bd", noAge: true,
+    id: "sriharsha", name: "Śrīharṣa", native: "श्रीहर्ष", lang: "sa", born: 1125, died: 1180, fuzzy: "bd", noAge: true,
     dates: "Hoạt động trong thế kỷ 12. Không rõ năm sinh, năm mất", place: "Bắc Ấn Độ, có lẽ ở Kannauj", school: "Advaita, hay hoài nghi? Vẫn còn tranh cãi",
     tag: "Kẹo ngọt làm bằng sự bác bỏ",
     lead: "Ông đặt tên sách triết học là *Kẹo bác bỏ*. Trong đó ông mời các nhà logic tài giỏi nhất định nghĩa giúp vài chữ đơn giản: biết là gì, khác nhau là gì. Rồi ông bẻ từng định nghĩa một, rất lễ phép.",
@@ -174,7 +174,7 @@ const people = [
     },
   },
   {
-    id: "madhva", name: "Madhva", native: "Madhva · Ānandatīrtha", lang: "sa-Latn", born: 1238, died: 1317, fuzzy: "bd",
+    id: "madhva", name: "Madhva", native: "मध्व · Ānandatīrtha", lang: "sa", born: 1238, died: 1317, fuzzy: "bd",
     dates: "1238 – 1317. Có sách ghi 1199 – 1278", place: "Vùng Udupi, nay thuộc Karnataka", school: "Dvaita Vedānta (nhị nguyên)",
     tag: "Ngươi không phải là cái ấy",
     lead: "Câu kinh nổi tiếng nhất của Upanishad nói “ngươi là cái ấy”. Madhva thêm một chữ *a* vào chỗ nối giữa hai từ, và câu kinh trở thành “ngươi không phải là cái ấy”.",

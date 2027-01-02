@@ -8,7 +8,7 @@ const EPI = sep("epistemology-india", "Epistemology in Classical Indian Philosop
 
 const people = [
   {
-    id: "gita", name: "Chí Tôn Ca", native: "Bhagavad Gītā · tiếng Sanskrit", lang: "sa-Latn", born: -200, died: 100, fuzzy: "bd", noAge: true,
+    id: "gita", name: "Chí Tôn Ca", native: "भगवद्गीता · Bhagavad Gītā", lang: "sa", born: -200, died: 100, fuzzy: "bd", noAge: true,
     dates: "Nhiều học giả đặt vào thế kỷ 2 – 1 TCN, có người đặt muộn hơn", place: "Miền bắc Ấn Độ", school: "Một phần của sử thi Mahābhārata",
     tag: "Làm hết lòng, buông kết quả",
     lead: "Giữa hai đạo quân sắp xông vào nhau, người cung thủ giỏi nhất buông cung ngồi xuống. Ở hàng bên kia là thầy, là chú bác, là anh em họ. Người đánh xe quay lại nói chuyện với chàng. Bảy trăm câu thơ là cuộc trò chuyện ấy.",

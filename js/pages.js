@@ -101,21 +101,26 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // "Ý niệm" viết hoa là của Plato; "ý niệm" viết thường là nghĩa thường ngày, nên không gắn
 const exact = new Set(["Ý niệm", "Thiền"]);
 // trang mà chữ ấy được dùng theo nghĩa khác
-const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales", "buddha"], "Nguyên tử": ["the-ky-20"], "Duy lý": ["sextus"], "Chủ nghĩa thực dụng": ["la-ma"] };
+const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales", "buddha"], "Tứ thư": ["banzhao"], "Nguyên tử": ["the-ky-20"], "Duy lý": ["sextus"], "Chủ nghĩa thực dụng": ["la-ma"] };
 const plato = ["hy-lap", "plato", "aristotle", "parmenides", "protagoras", "plotinus"];
+// chữ của riêng mạch Trung Hoa; ở trang khác, hoặc trong "vũ khí", "tâm lý học", thì là chữ thường ngày
+const chinese = { "Khí": /(vũ|không|tính|binh|cơ)\s$/iu, "Lý học": /(tâm|sinh|vật|địa)\s$/iu, "Tâm học": /(yên|phân)\s$/iu, "Cách vật": /$^/ };
+const sino = new Set(["bach-gia", "han-duong", "tong-minh-thanh"]);
 const find = new RegExp(`(?<![\\p{L}\\p{N}])(${words.map(({ w }) => exact.has(w) ? esc(w) : `[${w[0].toLowerCase()}${w[0].toUpperCase()}]${esc(w.slice(1))}`).join("|")})(?![\\p{L}\\p{N}])`, "gu");
 const which = (s) => words.find(({ w }) => w === s || (!exact.has(w) && w.toLowerCase() === s.toLowerCase()))?.n;
-export function tagTerms(root, page) {
+export function tagTerms(root, page, home = page) {
   const seen = new Set(), walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, (t) =>
-    t.parentElement.closest("a, button, details, h1, h2, h3, label, svg, blockquote, .books, .src, .dict, .walk, .bridges, .facts, .begin, .asks, .notes, .reply, .duo, output, dt") ? NodeFilter.FILTER_REJECT : t.parentElement.closest("p, dd, li") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP);
+    t.parentElement.closest("a, button, details, h1, h2, h3, label, svg, blockquote, .books, .src, .dict, .walk, .bridges, .facts, .begin, .asks, .notes, .reply, .duo, .hint, .wing-top, #thoi-ky, output, dt") ? NodeFilter.FILTER_REJECT : t.parentElement.closest("p, dd, li") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP);
   const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
   for (const t of texts) {
     let from = 0; const out = [], s = t.data;
     for (const m of s.matchAll(find)) {
       const n = which(m[0]);
-      if (n === undefined || seen.has(n) || skip[glossary[n].t]?.includes(page) || (glossary[n].t === "Ý niệm" && !plato.includes(page))) continue;
+      const own = n !== undefined && chinese[glossary[n].t];
+      if (n === undefined || (own && (!sino.has(home) || own.test(s.slice(0, m.index)))) || seen.has(n) || skip[glossary[n].t]?.includes(page) || (glossary[n].t === "Ý niệm" && !plato.includes(page))) continue;
       seen.add(n);
-      const b = document.createElement("button"); b.type = "button"; b.className = "term"; b.dataset.n = n; b.textContent = m[0];
+      // span chứ không phải button, để dấu phẩy theo sau không rơi xuống đầu dòng
+      const b = document.createElement("span"); b.setAttribute("role", "button"); b.tabIndex = 0; b.setAttribute("aria-expanded", false); b.className = "term"; b.dataset.n = n; b.textContent = m[0];
       out.push(s.slice(from, m.index), b); from = m.index + m[0].length;
     }
     if (out.length) t.replaceWith(...out, s.slice(from));
@@ -140,6 +145,7 @@ addEventListener("click", (e) => {
   tip.style.top = `${scrollY + (below ? r.bottom + 10 : r.top - h - 10)}px`;
 });
 addEventListener("resize", shut);
+addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".term")) { e.preventDefault(); e.target.click(); } });
 // ô nghĩa nằm cuối trang, nên phím Tab phải đưa vào rồi đưa về đúng chỗ
 addEventListener("keydown", (e) => {
   if (e.key !== "Tab" || !owner) return;

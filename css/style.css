@@ -229,7 +229,7 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 .foot { background: var(--black); color: var(--white); padding-bottom: 2.5rem; } .foot .meander { -webkit-mask-image: var(--key); mask-image: var(--key); --ink: var(--accent); } .foot p { margin: 1.8rem max(5vw, 16px) 0; font-size: 1rem; max-width: 75ch; }
 
 /* Tám cánh cửa */
-[data-art=home] { --black: #17110e; --dark: #17110e; } [data-art=home] .inner, [data-art=meet] .inner { display: none; }
+[data-art=home] { --black: #17110e; --dark: #17110e; } .vista .jump { margin-top: 1.2rem; max-width: 560px; } .vista .jump button:not(:hover) { background: rgb(8 8 18 / .66); }
 .home { background: #17110e; min-height: calc(100vh - 56px); min-height: calc(100dvh - 56px); display: flex; flex-direction: column; } .intro-home { padding: clamp(1.4rem, 3vw, 2.4rem) max(5vw, 16px) clamp(1.2rem, 2vw, 1.8rem); display: grid; grid-template-columns: auto minmax(0, 44ch); gap: .6rem clamp(1.5rem, 5vw, 5rem); align-items: end; } .intro-home p { margin: 0; } .intro-home h1:focus { outline: none; } @media (min-width: 861px) { .intro-home h1 { white-space: nowrap; font-size: clamp(2.4rem, 4.2vw, 4.5rem); } } @media (max-width: 1180px) { .intro-home { grid-template-columns: minmax(0, 1fr); } }
 .gates { display: flex; gap: 3px; height: clamp(440px, calc(100vh - 230px), 900px); background: #000; }
 .gate { position: relative; flex: 1; overflow: hidden; color: #fdf3e2; text-decoration: none; transition: flex .7s cubic-bezier(.2, .7, .2, 1); background: #2a211c; }
@@ -309,7 +309,6 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }
-  .tours ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .6rem; } .tours li { width: auto; }
   .top nav { font-size: .95rem; } .brand { font-size: 1.1rem; } .brand span { display: none; }
   .now { grid-template-columns: minmax(0, 1fr); min-height: 15rem; align-content: start; }
   .scrub { --n: 92px; } .row { font-size: .98rem; }
@@ -344,10 +343,11 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 .bridges a span { position: absolute; left: 0; bottom: 0; padding: .4rem 1rem; background: #17110e; font: 700 1.15rem Alegreya, serif; } .bridges em { font-style: normal; font-weight: 700; font-size: .98rem; } .bridges p { margin: 0; }
 .dict label { display: grid; gap: .3rem; max-width: 420px; font-weight: 700; } .dict input { font: inherit; font-weight: 400; min-height: 48px; padding: .3rem .9rem; background: var(--white); color: var(--black); border: 0; }
 .dict dl { columns: 2 380px; column-gap: clamp(2rem, 5vw, 5rem); margin: 2rem 0 0; } .dict dl > div { break-inside: avoid; padding-bottom: 1.5rem; } .dict dt { font: 700 1.4rem/1.2 Alegreya, serif; } .dict dt small { margin-left: .6rem; font: 400 1rem "Alegreya Sans", sans-serif; opacity: .8; } .dict dd { margin: .2rem 0 0; } .dict dd span { display: block; font-size: .98rem; opacity: .9; } .dict .none { margin-top: 1rem; }
-.term { display: inline; text-align: inherit; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: .22em; font-weight: inherit; } .term:hover, .term[aria-expanded=true] { text-decoration-style: solid; }
+.term { display: inline; cursor: pointer; text-align: inherit; text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: .22em; font-weight: inherit; } .term:hover, .term[aria-expanded=true] { text-decoration-style: solid; }
 .tip { position: absolute; z-index: 8; width: min(340px, calc(100vw - 24px)); padding: 1rem 1.1rem .7rem; background: #fdf6e6; color: #1b1411; box-shadow: 0 10px 34px rgb(0 0 0 / .45); font-size: 1rem; line-height: 1.45; } .tip b { font: 700 1.25rem Alegreya, serif; } .tip p { margin: .3rem 0 .2rem; } .tip a { min-height: 40px; display: inline-flex; align-items: center; }
 @media (max-width: 900px) { .asks { grid-template-columns: minmax(0, 1fr); } .asks a { grid-column: 1; min-height: 330px; } .how, .tours { grid-template-columns: minmax(0, 1fr); } .bridges li { grid-template-columns: minmax(0, 1fr); gap: .8rem; } .bridges li:nth-child(even) a { order: 0; } }
 @media (prefers-reduced-motion: reduce) { .lines .main { animation: none; } .asks img, .bridges img { transition: none; } }
 .ends { display: flex; justify-content: space-between; font-size: .95rem; margin: -.2rem 0 .8rem; }
 .saying blockquote i { font-style: normal; }
-@media (max-width: 760px) { .top .inner { display: none; } }
+@media (max-width: 700px) { .top .wide { display: none; } }
+@media (max-width: 520px) { .tours ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .6rem; } .tours li { width: auto; } }

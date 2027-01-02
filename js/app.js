@@ -37,7 +37,7 @@ const eraBy = Object.fromEntries(ready.map((e) => [e.id, e]));
 const by = Object.fromEntries(ready.flatMap((e) => e.people.map((p) => [p.id, { ...p, era: e }])));
 const allLinks = ready.flatMap((e) => e.links);
 const shortName = (id) => by[id].short ?? by[id].name;
-const eastSpan = `${wing("east").length} thời kỳ`, eastNote = `${wing("east").map((e) => e.name).join(", ").replace(/, ([^,]+)$/, " và $1")} đều đã mở.`;
+const eastSpan = `${wing("east").length} thời kỳ`, eastNote = "Hai dòng suy tư của Ấn Độ và Trung Hoa, bảy cánh cửa.";
 let era = greek;
 // Năm âm là trước Công nguyên
 const yr = (y) => y < 0 ? `${-y} <small>TCN</small>` : `${y}`;
@@ -72,11 +72,14 @@ function homePage() {
 }
 
 /* ---------- Trang thời kỳ ---------- */
+// các nút nhảy tới từng phần, dùng ở trang thời kỳ và trang triết gia
+const jump = (list) => `<div class="jump">${list.map(([id, t]) => `<button data-to="${id}">${t}</button>`).join("")}</div>`;
+const jumps = () => $$(".jump button").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.to).scrollIntoView()));
 const pct = (y) => ((y - era.min) / (era.max - era.min)) * 100;
 
 function eraPage() {
   main.innerHTML = eraHtml();
-  timeline(); whyHere(); carriage(); network(); openDoors();
+  timeline(); whyHere(); carriage(); network(); openDoors(); jumps();
   $$(".duo input").forEach((r) => r.addEventListener("input", () => r.closest("article").style.setProperty("--c", `${100 - r.value}%`)));
 }
 
@@ -130,7 +133,7 @@ function eraHtml() {
   const { people, origins, explorer } = era, side = wing(sideOf(era.id)), next = side[side.findIndex((e) => e.id === era.id) + 1];
   return `
   <section class="hero fresh" id="${era.id}">
-    <div class="vista night"><div class="live" data-live="${era.scene}">${scene(era.scene, true)}</div><div class="in"><h1 tabindex="-1">${era.title}</h1><p class="lede">${era.lede}</p></div></div>
+    <div class="vista night"><div class="live" data-live="${era.scene}">${scene(era.scene, true)}</div><div class="in"><h1 tabindex="-1">${era.title}</h1><p class="lede">${era.lede}</p>${jump([["dong-thoi-gian", "Cùng thời"], ["vi-sao", "Bối cảnh"], ["cot-loi-thoi-ky", "Cốt lõi"], ["anh-huong", "Ảnh hưởng"], ["thoi-ky", "Thời kỳ khác"]])}</div></div>
     <div class="wall" style="--count:${people.length}" role="group" aria-label="Chọn một triết gia">${people.map((p) => `<a href="#${p.id}">${poster(p.id, true)}<span><b>${p.name}</b>${p.tag}</span></a>`).join("")}</div>
   </section>
 
@@ -289,7 +292,7 @@ function personPage(p) {
       <h1 tabindex="-1">${p.name}</h1>${p.native === p.name ? "" : `<p class="gr" lang="${p.lang}">${p.native}</p>`}
       <p class="lede">${md(p.lead)}</p>
       <dl class="facts"><dt>Thời gian</dt><dd>${p.dates}</dd><dt>Nơi sống</dt><dd>${p.place}</dd><dt>Trường phái</dt><dd>${p.school}</dd></dl>
-      <div class="jump">${[["boi-canh", "Bối cảnh"], ["tu-tuong", "Tư tưởng"], ["thay-doi", "Điều đã thay đổi"], ["cot-loi", "Cốt lõi"], ...(meetBand(p, by) ? [["dong-tay", "Đông và Tây"]] : []), ["thu-nghi", "Thử nghĩ"]].map(([id, t]) => `<button data-to="${id}">${t}</button>`).join("")}</div></div>
+      ${jump([["boi-canh", "Bối cảnh"], ["tu-tuong", "Tư tưởng"], ["thay-doi", "Điều đã thay đổi"], ["cot-loi", "Cốt lõi"], ...(meetBand(p, by) ? [["dong-tay", "Đông và Tây"]] : []), ["thu-nghi", "Thử nghĩ"]])}</div>
   </div></section>
   <section class="band clay setting" id="boi-canh"><div class="in">
     <div class="sit">${poster(p.id)}<p class="hint">Chân dung tưởng tượng, theo lối ${PRINT[era.art]}.</p></div><h2>${ctx.h}</h2>
@@ -315,7 +318,7 @@ function personPage(p) {
     <div class="more"><h2>Đọc tiếp về ${shortName(p.id)}</h2>${books(reading[p.id])}</div>
     <div class="src"><h3 style="margin-top:2rem">Nguồn</h3><ul>${sources.map((s) => `<li><a href="${s.url}">${s.title}</a></li>`).join("")}</ul></div>
   </div></section>`;
-  $$(".jump button").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.to).scrollIntoView()));
+  jumps();
   const asks = $$(".try .ask button");
   asks.forEach((b, n) => b.addEventListener("click", () => { press(asks, b); $(".try .reply").innerHTML = md(p.think.a[n][1]); }));
   if (p.demo) demos[p.demo].run($(".demo"));
@@ -349,7 +352,7 @@ function route() {
   const want = home ? "trang-chu" : g ? id : p ? p.id : era.id, first = !view, changed = want !== view;
   document.body.dataset.art = home ? "home" : g ? guides[g].art ?? "home" : (p ? p.era : era).art;
   document.body.classList.toggle("fresh", !home);
-  if (changed) { netWatch?.disconnect(); dropStory?.(); dropStory = null; view = want; if (g) { main.innerHTML = guides[g].html(rest); guides[g].run?.(rest); } else home ? homePage() : p ? personPage(p) : eraPage(); live(main); tagTerms(main, want); }
+  if (changed) { netWatch?.disconnect(); dropStory?.(); dropStory = null; view = want; if (g) { main.innerHTML = guides[g].html(rest); guides[g].run?.(rest); } else home ? homePage() : p ? personPage(p) : eraPage(); live(main); tagTerms(main, want, home || g ? want : era.id); }
   document.title = home ? "Atlas Triết Học" : `${g ? typeof guides[g].title === "function" ? guides[g].title(rest) : guides[g].title : p ? p.name : era.title} · Atlas Triết Học`;
   const wingAt = !home ? null : document.getElementById(id);
   if (back !== undefined) scrollTo({ top: back, behavior: "instant" });

@@ -14,7 +14,7 @@ const ACAR = (n, t) => ({ title: `Ācārāṅga Sūtra ${t}, bản dịch Herman
 
 const people = [
   {
-    id: "uddalaka", name: "Uddālaka Āruṇi", native: "Uddālaka Āruṇi · tiếng Sanskrit", lang: "sa-Latn", born: -700, died: -600, fuzzy: "bd", noAge: true,
+    id: "uddalaka", name: "Uddālaka Āruṇi", native: "उद्दालक आरुणि", lang: "sa", born: -700, died: -600, fuzzy: "bd", noAge: true,
     dates: "Nhân vật trong các Upanishad sớm, khoảng thế kỷ 7 – 6 TCN", place: "Xứ Kuru-Pañcāla, miền bắc Ấn Độ", school: "Upanishad",
     tag: "Con không thấy, nhưng nó có đó",
     lead: "Cậu con trai đi học mười hai năm, về nhà tự phụ vì đã thuộc hết kinh. Người cha chỉ hỏi một câu mà cậu không trả lời được. Rồi ông dạy lại từ đầu, bằng đất sét, hạt đa và một nhúm muối.",
