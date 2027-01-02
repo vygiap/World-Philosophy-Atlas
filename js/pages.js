@@ -71,7 +71,7 @@ export function guidePages({ by, eraBy, eras }) {
       walk.innerHTML = on.steps.map(([id, t]) => `<li><a href="#${id}">${face(id)}<b>${nm(id)}</b><em>${by[id].era.title}</em></a><p>${t}</p></li>`).join("");
       btns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === on.id));
     };
-    btns.forEach((b) => b.addEventListener("click", () => { on = threads.find((t) => t.id === b.dataset.id); history.replaceState(null, "", `#ban-do-${on.id}`); draw(); }));
+    btns.forEach((b) => b.addEventListener("click", () => { on = threads.find((t) => t.id === b.dataset.id); history.replaceState(history.state, "", `#ban-do-${on.id}`); draw(); }));
     const redraw = () => svg.isConnected ? draw() : mq.removeEventListener("change", redraw);
     mq.addEventListener("change", redraw);
     draw();

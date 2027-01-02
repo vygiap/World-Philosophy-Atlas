@@ -325,10 +325,24 @@ function personPage(p) {
 
 /* ---------- Điều hướng bằng #ten ---------- */
 let view;
+// Bấm "quay lại" thì về đúng chỗ đang đọc; mở trang mới thì bắt đầu từ đầu trang
+history.scrollRestoration = "manual";
+const places = (() => { try { return JSON.parse(sessionStorage.getItem("cho-dang-doc")) ?? {}; } catch { return {}; } })();
+let spot;
+const keep = () => { if (spot) places[spot] = scrollY; };
+addEventListener("pagehide", () => { keep(); try { sessionStorage.setItem("cho-dang-doc", JSON.stringify(places)); } catch {} });
+function place() {
+  keep();
+  const old = history.state?.spot;
+  spot = old ?? `${Date.now()}`;
+  if (!old) history.replaceState({ spot }, "");
+  return old ? places[old] : undefined;
+}
 const guides = { ...guidePages({ by, eraBy, eras: wing("west") }), ...(meetOpen ? { "doi-thoai": meetPage(by) } : {}) };
 function route() {
   const id = location.hash.slice(1), p = by[id], g = Object.keys(guides).find((k) => id === k || id.startsWith(`${k}-`));
   if (id === "noi-dung" && view) return;
+  const back = place();
   // các mục nằm trong trang thời kỳ; mọi địa chỉ lạ đều về trang chủ
   const part = ["dong-thoi-gian", "vi-sao", "cot-loi-thoi-ky", "anh-huong", "thoi-ky"].includes(id), home = !p && !eraBy[id] && !part && !g, rest = g ? id.slice(g.length + 1) : "";
   if (eraBy[id]) era = eraBy[id];
@@ -338,7 +352,8 @@ function route() {
   if (changed) { netWatch?.disconnect(); dropStory?.(); dropStory = null; view = want; if (g) { main.innerHTML = guides[g].html(rest); guides[g].run?.(rest); } else home ? homePage() : p ? personPage(p) : eraPage(); live(main); tagTerms(main, want); }
   document.title = home ? "Atlas Triết Học" : `${g ? typeof guides[g].title === "function" ? guides[g].title(rest) : guides[g].title : p ? p.name : era.title} · Atlas Triết Học`;
   const wingAt = !home ? null : document.getElementById(id);
-  if (part) document.getElementById(id).scrollIntoView();
+  if (back !== undefined) scrollTo({ top: back, behavior: "instant" });
+  else if (part) document.getElementById(id).scrollIntoView();
   else if (wingAt?.matches(".wing")) wingAt.scrollIntoView();
   else if (changed || eraBy[id]) scrollTo({ top: 0, behavior: changed ? "instant" : "smooth" });
   if (changed && !first && !part) $("h1").focus({ preventScroll: true });
