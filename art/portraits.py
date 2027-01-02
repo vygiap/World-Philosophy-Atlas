@@ -1,0 +1,78 @@
+"""Chuyển chân dung phẳng (portraits_*.js) sang lối mỹ thuật từng thời. python portraits.py LOI ten ...
+LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối)
+Đọc out/pt-TÊN.png, ghi img/pt-TÊN.webp (900x1200) và img/bust-TÊN.webp (640x640, cắt quanh mặt)."""
+import os,sys,zlib
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+H=os.path.dirname(os.path.abspath(__file__))
+def load(k,w=900): return np.asarray(Image.open(f'{H}/out/pt-{k}.png').convert('RGB').resize((w,w*4//3),Image.LANCZOS)).astype(float)
+def nz(g,h,w,s): a=nd.zoom(g.randn(int(h/s)+3,int(w/s)+3),s,order=3)[:h,:w];return (a-a.mean())/a.std()
+def lum(a): return (a@np.array([.3,.59,.11]))/255
+def warp(im,g,amp,s):
+    h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w];a,b=amp*nz(g,h,w,s),amp*nz(g,h,w,s);return np.stack([nd.map_coordinates(im[...,c],[yy+a,xx+b],order=1,mode='nearest') for c in range(3)],-1)
+def kham(k,g):
+    from mosaic import tiles
+    return tiles(Image.fromarray(load(k).astype(np.uint8)),zlib.crc32(k.encode())%999)
+def grad(im,s=1.2):
+    L=nd.gaussian_filter(im,(s,s,0));return np.sqrt(sum(nd.sobel(L[...,c],0)**2+nd.sobel(L[...,c],1)**2 for c in range(3)))
+def kinh(k,g):
+    """Kính màu: mảnh kính chia theo Voronoi, viền chì quanh mảng lớn, sáng từ phía sau."""
+    from scipy.spatial import cKDTree
+    im=load(k);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w];f=((xx-.52*w)/(.19*w))**2+((yy-.40*h)/(.19*h))**2
+    P=g.rand(330,2)*[h,w];_,i=cKDTree(P).query(np.stack([yy,xx],-1),workers=2);e=np.zeros((h,w),bool);e[:,1:]|=i[:,1:]!=i[:,:-1];e[1:]|=i[1:]!=i[:-1];e&=f>1.25
+    big=nd.gaussian_filter(im,(5,5,0));G=grad(im,2.2);edge=(G>(95+120*np.exp(-f*.8)));L,n=nd.label(edge);sz=nd.sum(edge,L,range(1,n+1));edge&=np.isin(L,1+np.nonzero(sz>900)[0]);edge=nd.binary_dilation(edge,iterations=1)
+    lead=np.maximum(nd.gaussian_filter(nd.binary_dilation(e,iterations=2).astype(float),1.1),nd.gaussian_filter((edge&(f>.9)).astype(float),1.3)*1.1)
+    tone=(.72+.6*g.rand(330))[i][...,None];tone=np.where((f<1.25)[...,None],.8,tone);hsv=im.mean(2,keepdims=True);sat=hsv+(im-hsv)*1.32
+    out=sat*tone*(1+.06*nz(g,h,w,22)+.04*nz(g,h,w,4))[...,None];r=np.hypot((xx-.5*w)/w,(yy-.36*h)/h);out*=(1.22-.62*r)[...,None]
+    dark=lum(im)<.13;ld=np.clip(lead,0,1)[...,None];bulb=nd.gaussian_filter(out*(1-ld)*(~dark)[...,None],(16,16,0))*.26
+    return out*(1-ld)+np.array([20,18,24.])*ld+bulb
+def hat(t,xx,yy,ang,step,wob=0):
+    u=xx*np.cos(ang)+yy*np.sin(ang)+wob;ph=np.abs((u/step)%1-.5)*2;th=np.clip(1-t,0,1);return np.clip((th-ph)*step*.5+.5,0,1)*(th>.05)
+def mocban(k,g):
+    """Khắc gỗ nhiều bản: mảng màu phẳng lệch bản nhẹ, nét gạch mực nâu, thớ gỗ."""
+    im=warp(load(k),g,1.1,18);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w];paper=np.array([240,226,194.]);ink=np.array([44,26,20.])
+    L=nd.gaussian_filter(lum(im),2);sh=np.roll(im,(3,4),(0,1));col=paper*(sh/255)**.82;grain=nz(g,h,w,2)+.8*np.sin((yy+14*nz(g,h,w,120))/5.5);miss=np.clip((grain-1.55)*.7,0,1)*.5;col=col*(1-miss[...,None])+paper*miss[...,None]
+    f=((xx-.52*w)/(.24*w))**2+((yy-.40*h)/(.24*h))**2;side=1.10-.36*np.clip((.5*w-xx)/(.5*w),0,1)-.16*np.clip((yy-.6*h)/(.4*h),0,1);t=np.clip(L*side*1.12+.10,0,1);wob=5*nz(g,h,w,70)
+    a=hat(t,xx,yy,np.pi/2-.25,8.2,wob-((xx-.5*w)/60)**2*.6);b=hat(np.clip(t+.24,0,1),xx,yy,.7,8.6,wob)
+    ln=np.clip(np.maximum(a*np.where(f<.5,.42,.8),b*.8),0,1);ln*=.62*np.clip(1-(nz(g,h,w,2)-1.1),0,1)
+    ed=np.clip((grad(im,1.4)-120)/260,0,1)*.85;ln=np.maximum(ln,ed)[...,None];out=col*(1-ln)+ink*ln
+    bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy])+3*nz(g,h,w,14);out=np.where((bd<26)[...,None],paper,out);return np.where(((bd>=26)&(bd<32))[...,None],ink,out)
+def chai(im,ang,n,L):
+    """Kéo nhiễu dọc theo hướng nét (LIC) để ra vệt cọ."""
+    h,w=ang.shape;yy,xx=np.mgrid[0:h,0:w].astype(float);c,s=np.cos(ang),np.sin(ang);a=np.zeros((h,w));k=0
+    for d in range(-L,L+1,3): a+=nd.map_coordinates(n,[yy+s*d,xx+c*d],order=1,mode='reflect');k+=1
+    return a/k
+def huong(im,s=7):
+    G=nd.gaussian_filter(im.mean(2),2);gx,gy=nd.sobel(G,1),nd.sobel(G,0);a,b,c=[nd.gaussian_filter(v,s) for v in(gx*gx-gy*gy,2*gx*gy,gx*gx+gy*gy)];return .5*np.arctan2(b,a)+np.pi/2,a,b
+def sondau(k,g):
+    """Sơn dầu: lau mềm theo nét cọ, sáng tối mạnh, vân vải, rạn men nhẹ."""
+    im=load(k);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(float);f=((xx-.5*w)/(.2*w))**2+((yy-.38*h)/(.2*h))**2
+    ang,_,_=huong(im,9);ang=ang+.35*nz(g,h,w,90);sm=np.stack([chai(None,ang,nd.gaussian_filter(im[...,c],1.1),10) for c in range(3)],-1);kk=np.clip(1.25-f*.5,0,.72)[...,None];im=im*kk+sm*(1-kk)
+    st=chai(None,ang,g.randn(h,w),16);st=(st-st.mean())/st.std();st2=nz(g,h,w,26)
+    L=lum(im);key=np.exp(-(((xx-.60*w)/(.46*w))**2+((yy-.36*h)/(.42*h))**2));v=.50+.72*key;im=255*(np.clip(im/255,0,1)**1.12)*v[...,None];im=im*np.array([1.05,.985,.88])+np.array([7,4,0])
+    relief=np.clip(1-f*.35,.35,1)*0+.045;im*=(1+relief*st+.035*st2)[...,None];em=np.roll(st,2,0)-np.roll(st,-2,0);im+=(em*2.6)[...,None]
+    cv=np.sin(xx*2*np.pi/3.4)*np.sin(yy*2*np.pi/3.4);im+=(cv*2.2)[...,None]
+    from scipy.spatial import cKDTree
+    d,_=cKDTree(g.rand(2600,2)*[h,w]).query(np.stack([yy+4*nz(g,h,w,10),xx+4*nz(g,h,w,10)],-1),k=2,workers=2);cr=np.clip(1-(d[...,1]-d[...,0])/1.3,0,1)*np.clip(nz(g,h,w,140)*.5+.3,0,1);return im*(1-.15*cr[...,None])
+def khacdong(k,g):
+    """Khắc đồng tô màu tay: nét song song mảnh theo khối, màu nước loãng trên giấy ngà."""
+    im=warp(load(k,1350),g,1.2,24);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(float);paper=np.array([246,238,218.]);ink=np.array([52,38,40.])
+    L=nd.gaussian_filter(lum(im),3);f=((xx-.5*w)/(.2*w))**2+((yy-.38*h)/(.2*h))**2;side=1.10-.30*np.clip((.5*w-xx)/(.5*w),0,1);t=np.clip(L*side*.98+.12,0,1)
+    bl=nd.gaussian_filter(im,(3,3,0));m=bl.mean(2,keepdims=True);bl=np.clip(m+(bl-m)*1.5,0,255);wash=paper*(bl/255)**.66;wash=wash*(1+.016*nz(g,h,w,60)[...,None]+.01*nz(g,h,w,9)[...,None])
+    cur=10*nz(g,h,w,130)*.5-((xx-.5*w)/70)**2*1.0+26*(1-L);a=hat(t,xx,yy,np.pi/2-.12,7.0,cur);b_=hat(np.clip(t+.24,0,1),xx,yy,.62,7.0,-cur*.6);c=hat(np.clip(t+.46,0,1),xx,yy,2.3,7.0,cur*.5)
+    ln=np.clip(a*.78+b_*.6+c*.5,0,1)*np.where(f<.8,.55,.85);ed=np.clip((grad(im,1.5)-90)/230,0,1)*.85;ln=np.maximum(ln,ed)*np.clip(1.05-.1*nz(g,h,w,3),.6,1);out=wash*(1-ln[...,None])+ink*ln[...,None]
+    bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy]);out=np.where((bd<44)[...,None],paper*(1+.012*nz(g,h,w,5)[...,None]),out);rl=((bd>=44)&(bd<49))|((bd>=32)&(bd<34));return np.where(rl[...,None],ink,out)
+def catkhoi(k,g):
+    """Áp phích cắt khối: ít màu, mép sắc, bóng chấm in, lệch bản."""
+    im=load(k,1350);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(float)
+    bl=nd.median_filter(im,(7,7,1));q=Image.fromarray(bl.astype(np.uint8)).quantize(22,Image.MEDIANCUT,dither=Image.NONE);flat=np.asarray(q.convert('RGB')).astype(float);flat=np.stack([nd.gaussian_filter(nd.median_filter(flat[...,c],5),.7) for c in range(3)],-1)
+    m=flat.mean(2,keepdims=True);flat=np.clip(m+(flat-m)*1.16,0,255);f=((xx-.5*w)/(.3*w))**2+((yy-.52*h)/(.5*h))**2
+    s=9.0;u,v=(xx+yy)/s/1.414,(xx-yy)/s/1.414;dot=np.hypot(u%1-.5,v%1-.5);ton=np.clip((.52*w-xx)/(.5*w),0,1)*.55+np.clip((yy-.62*h)/(.4*h),0,1)*.35;rad_=.62*np.sqrt(np.clip(ton,0,1));dt=np.clip((rad_-dot)*s*.8+.5,0,1)*(ton>.03)
+    out=flat*(1-.20*dt[...,None]);gr=nz(g,h,w,2);out=out*(1+.018*gr[...,None]);miss=np.clip((gr*.6+nz(g,h,w,30)*.7-1.9),0,1)*.5;out=out*(1-miss[...,None])+np.array([246,238,220.])*miss[...,None];bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy])+2*nz(g,h,w,20);return np.where((bd<30)[...,None],np.array([246,238,220.]),out)
+BUST={}
+def save(k,im):
+    o=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGB').resize((900,1200),Image.LANCZOS);o.save(f'{H}/../img/pt-{k}.webp',quality=82,method=5)
+    cx,cy,r=BUST.get(k,(300,310,240));cx,cy,r=[v*1.5 for v in(cx,cy,r)];o.crop((int(cx-r),int(cy-r),int(cx+r),int(cy+r))).resize((640,640),Image.LANCZOS).save(f'{H}/../img/bust-{k}.webp',quality=82,method=5)
+if __name__=='__main__':
+    for k in sys.argv[2:]: save(k,globals()[sys.argv[1]](k,np.random.RandomState(zlib.crc32(k.encode())%2**31)));print(k,flush=True)
