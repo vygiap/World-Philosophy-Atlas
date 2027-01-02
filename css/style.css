@@ -34,6 +34,10 @@
 [data-art=sanchi] { --base: #f0dcba; --accent: #f2b04a; --black: #2a130c; --dark: #213d33; --white: #fdf2dc; --line: #7f9a72;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 5C17 8 17 16 12 19C7 16 7 8 12 5ZM0 5C5 8 5 16 0 19M24 5C19 8 19 16 24 19' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
 [data-art=sanchi] .clay { --wine: #a33d1c; --soft: #dcc093; } [data-art=sanchi] .glaze { --wine: #a8451f; --soft: #355a49; }
+/* Hán tới Đường: vữa vàng cát, son đỏ, lục lam của hang Đôn Hoàng */
+[data-art=dunhuang] { --base: #ead9b4; --accent: #edb256; --black: #1f1a1c; --dark: #20474f; --white: #faf1da; --line: #78a396;
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M2 17C2 12 6 11 8 13C8 8 16 8 16 13C19 11 23 13 22 17M5 17C5 15 8 15 8 17M12 15C12 12 15 13 14 15' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-art=dunhuang] .clay { --wine: #a2321f; --soft: #d6bd88; } [data-art=dunhuang] .glaze { --wine: #a8392a; --soft: #2f656a; }
 /* Ấn Độ thời kinh điển: vữa vàng đất, son nâu, lam ngọc của bích hoạ Ajanta */
 [data-art=ajanta] { --base: #ecd6ae; --accent: #eba247; --black: #241719; --dark: #1f444a; --white: #fbf0da; --line: #7fa5a0;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M0 12C4 4 8 4 12 12S20 20 24 12M6 11C7 8 9 8 9 10.500M18 13C17 16 15 16 15 13.500' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }

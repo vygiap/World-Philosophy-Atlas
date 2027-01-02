@@ -37,4 +37,5 @@ const P = {
     art: robe("#8f2c20", "#1f1a1c", 31) + face({ skin: "sang", w: -14, jaw: -2, fore: 2, chin: 4, tilt: 3, hairc: "#17110f", nose: { len: -2, bump: -8, tip: -13, w: -1 }, brow: { t: 10, a: 8 }, eye: { s: 0.987, lid: 6, slant: -4.5, look: 3, c: "#2e2018" }, mouth: { c: -3, w: -10, f: .8 }, front: top("#1b1412", 71) + l("M320 402Q334 397 344 401Q356 397 368 402", "#2a1e1a", 5) + l("M330 272L326 250M344 270L346 248", "#a8694c", 4) })
     + `<g transform="translate(486 540) rotate(14)">${l("M0 -150V60", "#c9a05c", 13)}${f("M-12 58H12C18 90 8 116 0 130C-8 116 -18 90 -12 58Z", INK)}${b(-8, 40, 16, 20, RED)}</g>` + arm(476, 590, 10, "nam", "#8f2c20", "sang", .9) }),
 };
-shoot(P);
+if (require.main === module) shoot(P);
+module.exports = { robe, top, cap, BD, MO, CAP };

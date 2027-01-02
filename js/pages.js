@@ -99,7 +99,7 @@ export function guidePages({ by, eraBy, eras }) {
 const words = glossary.flatMap((g, n) => [g.t, ...g.alt].map((w) => ({ w, n }))).sort((a, b) => b.w.length - a.w.length);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // "Ý niệm" viết hoa là của Plato; "ý niệm" viết thường là nghĩa thường ngày, nên không gắn
-const exact = new Set(["Ý niệm"]);
+const exact = new Set(["Ý niệm", "Thiền"]);
 // trang mà chữ ấy được dùng theo nghĩa khác
 const skip = { "Luật tự nhiên": ["pythagoras", "berkeley"], "Tự chủ": ["thales", "buddha"], "Nguyên tử": ["the-ky-20"], "Duy lý": ["sextus"], "Chủ nghĩa thực dụng": ["la-ma"] };
 const plato = ["hy-lap", "plato", "aristotle", "parmenides", "protagoras", "plotinus"];

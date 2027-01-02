@@ -1,5 +1,5 @@
 """Chuyển chân dung phẳng (portraits_*.js) sang lối mỹ thuật từng thời. python portraits.py LOI ten ...
-LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối), lua (tranh lụa nước Sở), phudieu (phù điêu sa thạch tô màu), bichhoa (bích hoạ hang Ajanta)
+LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối), lua (tranh lụa nước Sở), phudieu (phù điêu sa thạch tô màu), bichhoa (bích hoạ hang Ajanta), donhoang (bích hoạ hang Đôn Hoàng)
 Đọc out/pt-TÊN.png, ghi img/pt-TÊN.webp (900x1200) và img/bust-TÊN.webp (640x640, cắt quanh mặt)."""
 import os,sys,zlib
 import numpy as np
@@ -99,7 +99,16 @@ def bichhoa(k,g):
     from scipy.spatial import cKDTree
     d,_=cKDTree(g.rand(230,2)*[h,w]).query(np.stack([yy+16*nz(g,h,w,38)+4*nz(g,h,w,7),xx+16*nz(g,h,w,38)+4*nz(g,h,w,7)],-1),k=2,workers=2);ran=np.clip(1-(d[...,1]-d[...,0])/1.9,0,1)*np.clip(nz(g,h,w,110)*.7+.35,0,1)*np.where(f<1.1,.35,1);out*=(1-.5*ran)[...,None]
     bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy]);bong=nz(g,h,w,64)*.9+nz(g,h,w,13)*.35-1.55+1.5*np.exp(-bd/42);ho=np.clip(bong*5,0,1)*(f>1.9);vien=np.clip(1-np.abs(bong-.02)*9,0,1)*(f>1.9);out=out*(1-ho[...,None])+vua*(.93+.05*nz(g,h,w,3)[...,None])*ho[...,None];return out*(1-.3*vien[...,None])
-BUST={'yajnavalkya':(300,345,262),'gita':(300,350,268)}
+def donhoang(k,g):
+    """Bích hoạ Đôn Hoàng: vữa vàng nhạt, màu khoáng xỉn đặt thành mảng, nét sắt đều tay, son đỏ đã ngả đen, vữa bong từng vảy."""
+    im=warp(load(k,1350),g,1.4,55);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(float);vua=np.array([226,204,162.])*(1+.04*nz(g,h,w,120)+.03*nz(g,h,w,12))[...,None];ink=np.array([58,34,26.]);f=((xx-.5*w)/(.24*w))**2+((yy-.39*h)/(.22*h))**2
+    bl=nd.median_filter(im,(9,9,1));m=bl.mean(2,keepdims=True);bl=np.clip(m+(bl-m)*.96,0,255);bl=bl*.9+np.array([26,20,12.]);phu=np.clip(.80+.10*nz(g,h,w,48)+.08*nz(g,h,w,8)+.10*np.exp(-f),.35,.97)[...,None];out=vua*(1-phu)+bl*phu
+    a=lum(im);vien_=nd.gaussian_filter(a,4)-nd.gaussian_filter(a,26);out*=(1+.42*vien_)[...,None]
+    G=grad(im,1.3);ln=np.clip((G-80)/110,0,1)*np.clip(1+.12*nz(g,h,w,30),.6,1.1);ln=nd.gaussian_filter(ln,.7)[...,None]*.86;out=out*(1-ln)+ink*ln
+    th=nd.gaussian_filter1d(g.randn(h,w),9,axis=1);th/=th.std();out*=(1+.022*th+.03*nz(g,h,w,2.2))[...,None]
+    bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy]);v=nz(g,h,w,22)*.75+nz(g,h,w,6)*.45+nz(g,h,w,120)*.5-2.05+1.3*np.exp(-bd/30);ho=np.clip(v*6,0,1)*(f>1.7);out=out*(1-ho[...,None])+vua*(.96+.04*nz(g,h,w,3)[...,None])*ho[...,None]
+    den=np.clip(nz(g,h,w,90)*.5-.3,0,1)*np.clip(f*.3-.4,0,1);return out*(1-.30*den[...,None])
+BUST={'banzhao':(300,290,262),'dongzhongshu':(300,290,262),'yajnavalkya':(300,345,262),'gita':(300,350,268)}
 def save(k,im):
     o=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGB').resize((900,1200),Image.LANCZOS);o.save(f'{H}/../img/pt-{k}.webp',quality=82,method=5)
     cx,cy,r=BUST.get(k,(300,310,240));cx,cy,r=[v*1.5 for v in(cx,cy,r)];o.crop((int(cx-r),int(cy-r),int(cx+r),int(cy+r))).resize((640,640),Image.LANCZOS).save(f'{H}/../img/bust-{k}.webp',quality=82,method=5)

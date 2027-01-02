@@ -38,3 +38,4 @@ const P = {
       + o(478, 520, 92, 92, "#ffcf7a", 'opacity=".28"') + `<g transform="translate(478 560)">${f("M0 -96C26 -60 30 -34 0 -18C-30 -34 -22 -62 0 -96Z", "#f0902a") + f("M2 -68C14 -48 14 -34 0 -26C-14 -34 -10 -50 2 -68Z", "#fff0b0") + f("M-62 -18H62C54 20 30 34 0 34S-54 20 -62 -18Z", "#9a4a28") + o(0, -18, 62, 12, "#5a2a18")}</g>` + arm(486, 680, 0, "ngua", "#b5522a", "nau", .95) }),
 };
 if (require.main === module) shoot(P);
+module.exports = { casa, troc, HEAD };
