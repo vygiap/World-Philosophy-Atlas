@@ -11,12 +11,13 @@ const RIDER = {
   jasper: `<g class="bob"><path d="M75 -34C50 -34 40 -14 46 4C50 18 62 24 66 32H84C88 24 100 18 104 4C110 -14 100 -34 75 -34Z" fill="${A}"/><path d="M60 -30C52 -14 58 14 68 32M90 -30C98 -14 92 14 82 32M75 -34V32" stroke="#8a3240" stroke-width="3" fill="none"/><path d="M44 -6Q75 8 106 -6" stroke="#8a3240" stroke-width="5" fill="none"/><path d="M66 32L64 44M84 32L86 44" stroke="${W}" stroke-width="2"/><path d="M60 44H90L86 58H64Z" fill="${W}"/></g>`,
   litho: `<g class="steam"><circle cx="24" cy="10" r="6"/><circle cx="24" cy="10" r="6"/><circle cx="24" cy="10" r="6"/></g><path d="M14 46V26H58V14H84V46ZM18 26V14H30V26Z" fill="#1b1b1e"/><path d="M14 30H58" stroke="${A}" stroke-width="3"/><rect x="63" y="20" width="14" height="10" fill="#ffd98a"/><path d="M4 50L14 38V50Z" fill="${A}"/><path d="M92 20H146V46H92Z" fill="${A}"/><path d="M98 26h10v9H98ZM114 26h10v9h-10ZM130 26h10v9h-10Z" fill="#ffe7b8"/><path d="M84 42H92" stroke="#1b1b1e" stroke-width="4"/>${[24, 44, 72, 102, 136].map((x) => wheel(x, 50, 8, 2)).join("")}`,
   poster: `<g class="bob"><path d="M10 34L34 30L100 24C126 22 142 30 146 36C138 46 120 48 100 46L30 44Z" fill="${W}"/><path d="M8 34L2 10H16L34 32Z" fill="${A}"/><path d="M60 42L34 62H50L92 42ZM66 26L48 10H60L92 26Z" fill="#c93a22"/><path d="M118 26Q132 26 136 33L118 34Z" fill="#17324d"/>${[50, 62, 74, 86, 98].map((x) => `<circle cx="${x}" cy="35" r="3" fill="#17324d"/>`).join("")}</g>`,
+  silk: `<path d="M54 4V40" stroke="${W}" stroke-width="2.500"/><path d="M18 6Q54 -12 90 6L84 10H24Z" fill="${A}"/><path d="M24 30H78V42Q50 48 22 42Z" fill="${W}"/><path d="M28 34H44V39H28ZM52 34H70V39H52Z" fill="#b8341f"/><path d="M70 40Q92 44 102 26" stroke="${W}" stroke-width="3" fill="none"/>${wheel(48, 47, 14, 6)}<path d="M60 20L110 20" stroke="${W}" stroke-width="1.500"/><circle cx="54" cy="12" r="5" fill="${W}"/><path d="M46 30L50 17H59L64 30Z" fill="#b8341f"/><g class="trot"><path d="M92 28C100 22 112 25 120 21L130 6L133 10L144 20L140 24L132 22C130 34 126 38 123 41L134 52L130 56L117 44H104L94 58H89L96 42C92 38 90 34 92 28ZM92 30C84 30 82 40 76 42C86 44 92 40 95 35Z" fill="${W}"/><path d="M110 43L106 60M118 42L122 60" stroke="${W}" stroke-width="4"/><path d="M116 22L128 8" stroke="#b8341f" stroke-width="3"/></g>`,
 };
 export const rider = (art) => `<div class="rail" aria-hidden="true"><svg class="rider" viewBox="0 0 150 62">${RIDER[art]}</svg></div>`;
 
 // Lối vẽ chân dung, ghi dưới tranh trong trang triết gia
 export const PRINT = {
-  greek: "vẽ trên bình gốm", roman: "ghép mảnh khảm", gothic: "cửa kính màu", print: "khắc gỗ", oil: "sơn dầu", jasper: "khắc đồng tô màu", litho: "in thạch bản", poster: "áp phích cắt khối",
+  greek: "vẽ trên bình gốm", roman: "ghép mảnh khảm", gothic: "cửa kính màu", print: "khắc gỗ", oil: "sơn dầu", jasper: "khắc đồng tô màu", litho: "in thạch bản", poster: "áp phích cắt khối", silk: "tranh lụa thời Chiến Quốc",
 };
 // Cảnh đi kèm từng nguồn cơn trong mục "Vì sao là ở đây, vào lúc này?"
 export const originArt = {
@@ -28,4 +29,5 @@ export const originArt = {
   newton18: "enlight", salon: "voltaire", encyc: "kant", tired: "idea-voltaire", sugar: "idea-rousseau",
   logic20: "idea-russell", worldwars: "heidegger", exile: "idea-arendt", liberation: "idea-beauvoir", twocamps: "modern",
   factory: "marx", kantshadow: "kant", history: "hegel", faith19: "idea-nietzsche", romantic: "nietzsche",
+  zhou: "warring", courts: "idea-mencius", jixia: "xunzi", bamboo: "huishi", iron: "idea-mozi",
 };

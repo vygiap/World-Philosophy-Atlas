@@ -30,12 +30,19 @@
 [data-art=poster] { --base: #f4eedd; --accent: #ffcf33; --black: #12243a; --dark: #17324d; --white: #fbf7ea; --line: #7f97ad;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 18A6 6 0 0 1 12 18ZM12 6H24V18ZM0 0H24V2H0ZM0 22H24V24H0Z' fill='%23000'/%3E%3C/svg%3E"); }
 [data-art=poster] .clay { --wine: #b8301a; --soft: #dcd3bb; } [data-art=poster] .glaze { --wine: #c93a22; --soft: #2f5478; }
+/* Chiến Quốc: lụa vàng, sơn son, đồng xanh */
+[data-art=silk] { --base: #e6d2a4; --accent: #efb455; --black: #17110e; --dark: #15352f; --white: #faf0d8; --line: #5f8a7a;
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M2 18V6H11V14H6V10M22 6V18H13V10H18V14' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-art=silk] .clay { --wine: #b0301c; --soft: #cfb67e; } [data-art=silk] .glaze { --wine: #b8341f; --soft: #28574d; }
+/* Đối thoại: son của phương Đông, xanh men của phương Tây */
+body { --east: #b8341f; --west: #1f5f8a; }
+[data-art=meet] { --base: #efe3c8; --accent: #f0bd62; --black: #17110e; --dark: #1d1917; --white: #fbf2df; --line: #8a7a64; } [data-art=meet] .clay { --wine: #b8341f; --soft: #d8c8a4; } [data-art=meet] .glaze { --wine: #b8341f; --soft: #3a322c; }
 /* Thời kỳ có cảnh mở đầu tối: chữ sáng */
 .vista.night .in { color: var(--white); z-index: 1; } .vista.night::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(8 8 18 / .82) 0 18%, rgb(8 8 18 / .5) 42%, transparent 68%); }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--black); color: var(--white); font: 400 18px/1.55 "Alegreya Sans", "Segoe UI", sans-serif; overflow-x: clip; }
-h1, h2, h3, .brand, blockquote { font-family: Alegreya, Georgia, serif; text-wrap: balance; }
+body { margin: 0; background: var(--black); color: var(--white); font: 400 18px/1.55 "Alegreya Sans", Han, "Segoe UI", sans-serif; overflow-x: clip; }
+h1, h2, h3, .brand, blockquote { font-family: Alegreya, Han, Georgia, serif; text-wrap: balance; }
 h1 { font-weight: 800; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; margin: 0; letter-spacing: -.01em; }
 h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.08; margin: 0 0 .5rem; }
 h3 { font-weight: 700; font-size: 1.45rem; line-height: 1.2; margin: 0 0 .4rem; }
@@ -132,7 +139,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .who > .scene-img { position: absolute; inset: 0; animation: drift 24s ease-out both; }
 .who::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #16100deb 0 14%, #16100db8 32%, #16100d00 58%); }
 .who .in { position: relative; z-index: 1; width: 100%; padding: 2rem max(5vw, 16px); max-width: none; } .intro { max-width: 29rem; }
-.who .gr { font: 500 1.7rem/1.2 Alegreya, serif; color: var(--accent); margin: .3rem 0 1rem; }
+.who .gr { font: 500 1.7rem/1.2 Alegreya, Han, serif; color: var(--accent); margin: .3rem 0 1rem; }
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1.2rem; margin: 1.3rem 0 0; } .facts dt { color: var(--accent); } .facts dd { margin: 0; }
 .back { display: inline-flex; align-items: center; min-height: 44px; }
 .jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.6rem; }
@@ -176,7 +183,7 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 .two, .try { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .ask { display: grid; gap: .6rem; margin: 1.2rem 0; }
 .ask button { text-align: left; min-height: 52px; padding: .6rem 1rem; border: 2px solid var(--fg); font-weight: 700; line-height: 1.3; }
-.ask button:hover { background: var(--soft); } .ask [aria-pressed=true] { background: var(--fg); color: var(--bg); }
+.ask button:hover { background: var(--soft); } .ask [aria-pressed=true], .ask [aria-pressed=true]:hover { background: var(--fg); color: var(--bg); }
 .reply { min-height: 7rem; font-size: 1.15rem; }
 .src { font-size: 1rem; } .src li { margin-bottom: .3rem; overflow-wrap: anywhere; } .src ul { padding-left: 1.1rem; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; } .pager a { font: 700 1.4rem/1.2 Alegreya, serif; min-height: 44px; display: inline-flex; align-items: center; }
@@ -198,8 +205,8 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 .foot { background: var(--black); color: var(--white); padding-bottom: 2.5rem; } .foot .meander { -webkit-mask-image: var(--key); mask-image: var(--key); --ink: var(--accent); } .foot p { margin: 1.8rem max(5vw, 16px) 0; font-size: 1rem; max-width: 75ch; }
 
 /* Tám cánh cửa */
-[data-art=home] { --black: #17110e; --dark: #17110e; } [data-art=home] .inner { display: none; }
-.home { background: #17110e; min-height: calc(100vh - 56px); min-height: calc(100dvh - 56px); display: flex; flex-direction: column; } .home .gates { flex: 1 0 440px; height: auto; max-height: 900px; } .intro-home { padding: clamp(1.4rem, 3vw, 2.4rem) max(5vw, 16px) clamp(1.2rem, 2vw, 1.8rem); display: grid; grid-template-columns: auto minmax(0, 44ch); gap: .6rem clamp(1.5rem, 5vw, 5rem); align-items: end; } .intro-home p { margin: 0; } .intro-home h1:focus { outline: none; } @media (min-width: 861px) { .intro-home h1 { white-space: nowrap; font-size: clamp(2.4rem, 4.2vw, 4.5rem); } } @media (max-width: 1180px) { .intro-home { grid-template-columns: minmax(0, 1fr); } }
+[data-art=home] { --black: #17110e; --dark: #17110e; } [data-art=home] .inner, [data-art=meet] .inner { display: none; }
+.home { background: #17110e; min-height: calc(100vh - 56px); min-height: calc(100dvh - 56px); display: flex; flex-direction: column; } .intro-home { padding: clamp(1.4rem, 3vw, 2.4rem) max(5vw, 16px) clamp(1.2rem, 2vw, 1.8rem); display: grid; grid-template-columns: auto minmax(0, 44ch); gap: .6rem clamp(1.5rem, 5vw, 5rem); align-items: end; } .intro-home p { margin: 0; } .intro-home h1:focus { outline: none; } @media (min-width: 861px) { .intro-home h1 { white-space: nowrap; font-size: clamp(2.4rem, 4.2vw, 4.5rem); } } @media (max-width: 1180px) { .intro-home { grid-template-columns: minmax(0, 1fr); } }
 .gates { display: flex; gap: 3px; height: clamp(440px, calc(100vh - 230px), 900px); background: #000; }
 .gate { position: relative; flex: 1; overflow: hidden; color: #fdf3e2; text-decoration: none; transition: flex .7s cubic-bezier(.2, .7, .2, 1); background: #2a211c; }
 .gate.on { flex: 6; } .gate:focus-visible { outline: 4px solid #ffcf33; outline-offset: -4px; }
@@ -318,5 +325,4 @@ blockquote { margin: 0; font-weight: 500; font-style: italic; font-size: clamp(1
 @media (prefers-reduced-motion: reduce) { .lines .main { animation: none; } .asks img, .bridges img { transition: none; } }
 .ends { display: flex; justify-content: space-between; font-size: .95rem; margin: -.2rem 0 .8rem; }
 .saying blockquote i { font-style: normal; }
-@media (max-width: 900px) { .home .gates { flex: none; max-height: none; } }
 @media (max-width: 760px) { .top .inner { display: none; } }

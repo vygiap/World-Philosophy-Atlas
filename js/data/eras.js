@@ -1,5 +1,5 @@
-// Tám thời kỳ. Thời kỳ nào đã có nội dung thì được nối trong js/app.js (danh sách `ready`).
-// Truyền thống khác (Trung Quốc, Ấn Độ) thêm vào sau bằng trường `tradition`.
+// Tám thời kỳ phương Tây, rồi tới cánh Đông. Thời kỳ nào đã có nội dung thì được nối trong js/app.js (danh sách `ready`).
+// `tradition`: west hoặc east. Trang chủ, bản đồ và nút "cánh cửa tiếp theo" đều chia theo trường này.
 export const eras = [
   { id: "hy-lap", tradition: "west", name: "Hy Lạp cổ đại", span: "Thế kỷ 6 – 322 TCN" },
   { id: "la-ma", tradition: "west", name: "Hy Lạp hoá và La Mã", span: "323 TCN – thế kỷ 3" },
@@ -9,4 +9,5 @@ export const eras = [
   { id: "khai-sang", tradition: "west", name: "Khai sáng", span: "Thế kỷ 18" },
   { id: "the-ky-19", tradition: "west", name: "Thế kỷ 19", span: "1800 – 1900" },
   { id: "the-ky-20", tradition: "west", name: "Thế kỷ 20 đến nay", span: "Từ 1900" },
+  { id: "bach-gia", tradition: "east", name: "Bách gia Trung Hoa", span: "551 – 221 TCN" },
 ];

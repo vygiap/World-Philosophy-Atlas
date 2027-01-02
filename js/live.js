@@ -1,6 +1,9 @@
 // Chuyển động nhẹ trong cảnh: khói, hơi nước, lá, sao, đèn. Toạ độ tính theo ảnh (0 tới 1).
 const S = (x, y, o = {}) => ({ k: "smoke", x, y, ...o }), G = (x, y, r, c = "255,180,90") => ({ k: "glow", x, y, r, c });
 const LIVE = {
+  warring: [{ k: "birds", n: 7 }, { k: "mist", y: .4, a: .14, c: "240,226,196" }], confucius: [{ k: "birds", n: 4 }], laozi: [{ k: "mist", y: .45, a: .16, c: "246,222,190" }], mozi: [{ k: "birds", n: 5 }], mencius: [{ k: "birds", n: 5 }], huishi: [{ k: "birds", n: 5 }], zhuangzi: [{ k: "birds", n: 4 }], xunzi: [{ k: "stars", n: 40, h: .25 }], hanfei: [{ k: "dust", n: 60 }, G(.567, .69, .03)],
+  "idea-confucius": [{ k: "stars", n: 90, h: .5 }, G(.598, .105, .05, "255,246,214")], "idea-laozi": [{ k: "birds", n: 4 }, { k: "dust", n: 40 }], "idea-mozi": [{ k: "birds", n: 4 }], "idea-mencius": [{ k: "birds", n: 4 }], "idea-huishi": [{ k: "stars", n: 110, h: 1 }],
+  "idea-zhuangzi": [G(.655, .1, .1, "255,240,200"), { k: "stars", n: 60, h: .5 }, { k: "dust", n: 60 }], "idea-xunzi": [G(.26, .67, .07, "255,140,50"), { k: "dust", n: 60 }], "idea-hanfei": [G(.2, .69, .05), G(.8, .69, .05), G(.303, .575, .04), G(.695, .575, .04), { k: "dust", n: 40 }],
   baroque: [{ k: "dust", n: 70 }], bacon: [{ k: "dust", n: 40 }], descartes: [{ k: "dust", n: 50 }], spinoza: [{ k: "dust", n: 50 }], locke: [{ k: "dust", n: 40 }],
   "idea-bacon": [G(.445, .69, .06), { k: "dust", n: 60 }], "idea-hobbes": [{ k: "birds", n: 7 }], "idea-descartes": [G(.465, .71, .07), G(.465, .21, .04, "255,120,60"), G(.525, .21, .04, "255,120,60"), { k: "stars", n: 60, h: .4 }], "idea-spinoza": [{ k: "birds", n: 5 }, { k: "mist", y: .45, a: .1, c: "240,246,250" }], "idea-locke": [G(.565, .62, .05, "255,140,50")], "idea-leibniz": [{ k: "birds", n: 4 }, { k: "dust", n: 30 }],
   enlight: [{ k: "birds", n: 6 }], voltaire: [{ k: "dust", n: 40 }], rousseau: [{ k: "birds", n: 5 }], kant: [{ k: "stars", n: 50, h: .4 }],

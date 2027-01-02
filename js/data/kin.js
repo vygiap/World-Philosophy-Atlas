@@ -13,6 +13,7 @@ export const work = {
   hegel: [1807], schopenhauer: [1818], kierkegaard: [1843], mill: [1859], marx: [1867], nietzsche: [1887],
   james: [1907], husserl: [1900], russell: [1905], wittgenstein: [1921], heidegger: [1927], popper: [1934],
   sartre: [1943], beauvoir: [1949], arendt: [1958], rawls: [1971], foucault: [1975], nussbaum: [1986],
+  confucius: [-495, "Khoảng 500 TCN"], laozi: [-300, "Trước 300 TCN"], mozi: [-430, "Khoảng 430 TCN"], mencius: [-320, "Khoảng 320 TCN"], huishi: [-330, "Khoảng 330 TCN"], zhuangzi: [-319, "Khoảng 320 TCN"], xunzi: [-260, "Khoảng 260 TCN"], hanfei: [-240, "Khoảng 240 TCN"],
 };
 // Khi lời đáp không nằm ở tác phẩm chính thì ghi năm của chính lời đáp ấy
 export const reply = {
@@ -33,4 +34,5 @@ export const tone = {
   hegel: "ofof", schopenhauer: "ffnf", mill: "fnof", kierkegaard: "nfff", marx: "ffff", nietzsche: "ffff",
   james: "ffff", husserl: "ffff", russell: "ffff", wittgenstein: "fnfn", heidegger: "foff", popper: "oof", sartre: "ffof",
   arendt: "fnfn", beauvoir: "fofn", rawls: "ofof", foucault: "ffff", nussbaum: "nfnn",
+  confucius: "ffffo", laozi: "fffn", mozi: "ofof", mencius: "offf", huishi: "onof", zhuangzi: "offn", xunzi: "fffo", hanfei: "ffff",
 };

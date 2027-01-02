@@ -1,4 +1,4 @@
-/* Ba trang đứng ngoài tám thời kỳ: bắt đầu, bản đồ, từ điển; và nút chạm xem nghĩa dùng ở mọi trang */
+/* Ba trang đứng ngoài các thời kỳ: bắt đầu, bản đồ, từ điển; và nút chạm xem nghĩa dùng ở mọi trang */
 import { threads, bridges, tours } from "./data/guide.js";
 import { overview } from "./data/reading.js";
 import { glossary } from "./data/glossary.js";
@@ -22,11 +22,11 @@ export function guidePages({ by, eraBy, eras }) {
       <p>Gặp <b>chữ có gạch chấm</b>, chạm vào là hiện nghĩa. Mọi từ nằm trong <a href="#tu-dien">từ điển</a>.</p></div></div></section>
     <section class="band glaze"><div class="in"><h2>Chọn một đường đi</h2>
       <div class="tours">${tours.map(([t, d, ids]) => `<div><h3>${t}</h3><p>${d}</p><ol>${ids.map((id) => `<li><a href="#${id}">${face(id)}<span>${nm(id)}</span></a></li>`).join("")}</ol></div>`).join("")}</div>
-      <p class="also">Muốn đi theo thứ tự thời gian? <a href="#hy-lap">Bắt đầu từ Hy Lạp cổ đại</a>.</p></div></section>
+      <p class="also">Muốn đi theo thứ tự thời gian? <a href="#hy-lap">Bắt đầu từ Hy Lạp cổ đại</a>, hoặc <a href="#bach-gia">từ Bách gia Trung Hoa</a>.</p></div></section>
     <section class="band clay"><div class="in"><h2>Nếu chỉ mua một cuốn sách</h2>${books(overview)}</div></section>`;
 
   /* ---------- Bản đồ ---------- */
-  const map = () => `<section class="band glaze chart"><div class="in"><h1 tabindex="-1">Bản đồ tám thời kỳ</h1>
+  const map = () => `<section class="band glaze chart"><div class="in"><h1 tabindex="-1">Bản đồ tám thời kỳ phương Tây</h1>
       <p class="lede">Chọn một câu hỏi để xem nó đi qua hai nghìn sáu trăm năm như thế nào.</p>
       <div class="pick">${threads.map((t) => `<button data-id="${t.id}" aria-pressed="false" style="--c:${t.c}">${t.q}</button>`).join("")}</div></div>
       <svg class="lines" role="group" aria-label="Đường đi của câu hỏi qua tám thời kỳ"></svg>
@@ -87,7 +87,7 @@ export function guidePages({ by, eraBy, eras }) {
 
   return {
     "bat-dau": { title: "Triết học hỏi gì?", html: start },
-    "ban-do": { title: "Bản đồ tám thời kỳ", html: map, run: drawMap },
+    "ban-do": { title: "Bản đồ tám thời kỳ phương Tây", html: map, run: drawMap },
     "tu-dien": { title: "Từ điển", html: dict, run: search },
   };
 }

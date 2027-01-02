@@ -33,7 +33,7 @@ function sorter({ h, p, bins, items, end }) {
         if (i === want) same++;
         b.setAttribute("aria-pressed", true); btns.forEach((x) => { x.disabled = true; });
         about.textContent = `${i === want ? "Cùng ý." : `Triết gia xếp khác: ${bins[want].toLowerCase()}.`} ${say}`;
-        go.hidden = false; go.textContent = n + 1 < items.length ? "Món tiếp theo" : "Xem kết quả"; go.focus({ preventScroll: true });
+        go.hidden = false; go.textContent = n + 1 < items.length ? "Tiếp theo" : "Xem kết quả"; go.focus({ preventScroll: true });
       }));
       go.addEventListener("click", () => {
         if (++n < items.length) { show(); btns[0].focus({ preventScroll: true }); return; }
@@ -63,6 +63,34 @@ const weights = [
   ["Nhưng người khoẻ thì bình thường", "Cảm nhận của số đông đáng tin hơn."], ["Bình thường so với ai?", "Người ốm cũng đang ở trạng thái tự nhiên của người ốm. Lấy số đông làm chuẩn thì phải chứng minh cái chuẩn ấy trước."],
 ];
 export const demos = {
+  mohist: sorter({
+    h: "Có lợi cho mọi người không?", p: "Mặc Tử xét mọi việc bằng một câu hỏi: nó làm cho dân no hơn, ấm hơn, yên hơn không? Bạn thử cầm cái thước ấy.",
+    bins: ["Nên làm", "Nên bỏ"],
+    items: [["Đắp thành để nước nhỏ khỏi bị đánh", 0, "Ông chống đánh nước khác, nhưng rất ủng hộ việc giữ nước. Học trò ông là những kỹ sư giữ thành."], ["Đúc chuông lớn, nuôi dàn nhạc cho cung đình", 1, "Chuông làm vui tai vua, nhưng tiền lấy từ thóc gạo của dân. Tuân Tử sẽ cãi: không có nhạc, người ta không biết cùng vui với nhau."], ["Chôn cha mẹ với quan tài dày, vàng ngọc và ba năm để tang", 1, "Của cải nằm dưới đất, người sống thì kiệt sức. Nhà Nho coi lời này là bất hiếu."], ["Chọn một bác nông dân giỏi làm quan", 0, "Có tài thì cất lên, không kể nhà cao hay thấp. Đây là một trong mười chủ trương của ông."], ["Đánh nước láng giềng để lấy thêm đất trồng", 1, "Người chết và ruộng bỏ hoang luôn nhiều hơn đất giành được. Và đó vẫn là ăn cướp."]],
+    end: "Cái thước rất công bằng và hơi khô. Chỗ khó là những thứ quý mà không đong được bằng no, ấm, yên.",
+  }),
+  sprouts: sorter({
+    h: "Mầm nào đang nhú?", p: "Mạnh Tử kể ra bốn mầm có sẵn trong lòng. Với mỗi cảnh, hãy gọi tên cái mầm vừa động đậy.",
+    bins: ["Thương xót", "Hổ thẹn", "Nhường nhịn", "Biết phải trái"],
+    items: [["Thấy con chim non rơi khỏi tổ, bạn chùn bước", 0, "Mầm của nhân. Nó tới trước khi bạn kịp nghĩ mình nên làm gì."], ["Nhận lời khen cho việc người khác làm, bạn thấy nóng mặt", 1, "Mầm của nghĩa. Ông nói người ăn mày sắp chết đói cũng không nhận bát cơm bị ném cho."], ["Còn một miếng bánh, bạn tự nhiên nhìn sang người bên cạnh", 2, "Mầm của lễ. Trước khi thành khuôn phép, lễ là cái nhìn ấy."], ["Nghe một chuyện kể, bạn biết ngay là có ai đó bị xử oan", 3, "Mầm của trí. Trí ở đây không phải là giỏi tính toán, mà là nhận ra điều đúng sai."], ["Bạn nói dối mẹ, rồi cả tối không ngủ được", 1, "Lòng hổ thẹn. Với Mạnh Tử, khó chịu như thế là một tin tốt: cái mầm còn sống."]],
+    end: "Có mầm chưa phải là có cây. Ông ví người nóng vội với anh nông dân kéo lúa lên cho mau lớn, rồi lúa héo hết.",
+  }),
+  monkeys: {
+    html: `<div><h2>Sáng ba, chiều bốn</h2><p>Người nuôi khỉ chỉ còn bảy hạt dẻ một ngày cho mỗi con. Hãy đề nghị với bầy khỉ.</p><div class="ask"><button aria-pressed="false">Sáng ba hạt, chiều bốn hạt</button><button aria-pressed="false">Sáng bốn hạt, chiều ba hạt</button></div></div><div class="apes"><div class="row7"></div><p class="verdict" aria-live="polite">Bầy khỉ đang chờ.</p><p class="about" aria-live="polite">Chuyện kể trong thiên “Tề vật luận” của sách Trang Tử.</p></div>`,
+    run(el) {
+      const btns = [...el.querySelectorAll("button")], row = el.querySelector(".row7"), nut = `<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2C22 7 28 12 27 19C26 26 20 28 15 28S4 26 3 19C2 12 8 7 15 2Z" fill="#a8582a"/><path d="M4 21Q15 15 26 21C24 27 19 28 15 28S6 27 4 21Z" fill="#e6c48c"/></svg>`;
+      const show = (n) => { row.innerHTML = `<span>Sáng ${nut.repeat(n)}</span><span>Chiều ${nut.repeat(7 - n)}</span>`; };
+      const say = [["Bầy khỉ nổi giận!", "Ba hạt buổi sáng thì ít quá. Thử đề nghị cách kia xem."], ["Bầy khỉ vui mừng!", "Vẫn là bảy hạt. Tên gọi và con số không hề thiệt, chỉ có vui và giận là đổi. Trang Tử nói người khôn đi được cả hai lối: không cãi với khỉ, cũng không quên rằng tổng là bảy."]];
+      btns.forEach((b, i) => b.addEventListener("click", () => { btns.forEach((x) => x.setAttribute("aria-pressed", x === b)); show(3 + i); el.querySelector(".verdict").textContent = say[i][0]; el.querySelector(".about").textContent = say[i][1]; }));
+      show(3);
+    },
+  },
+  handles: sorter({
+    h: "Bạn ngồi trên ngai", p: "Mỗi tình huống đòi bạn thưởng hoặc phạt. Hàn Phi đứng sau lưng, và ông không quan tâm bạn có tốt bụng hay không.",
+    bins: ["Thưởng", "Phạt"],
+    items: [["Viên quan hứa xây mười dặm đê, và xây đúng mười dặm", 0, "Lời khớp với việc. Thưởng ngay, và thưởng đúng mức đã nói trước."], ["Viên quan hứa năm dặm, rồi xây được tám dặm", 1, "Nghe lạ, nhưng ông phạt cả người làm hơn lời. Hại của lời không khớp việc lớn hơn lợi của ba dặm đê."], ["Vua ngủ quên, quan giữ mũ thấy lạnh nên đắp áo cho vua", 1, "Chuyện của Chiêu hầu nước Hàn. Vua phạt người giữ áo vì bỏ việc, và phạt cả người giữ mũ vì làm việc không phải của mình."], ["Viên quan được dân yêu vì tự ý mở kho phát gạo", 1, "Ông ta đang cầm cái cán thưởng của bạn. Dân sẽ nhớ ơn ông ta, không nhớ bạn."], ["Người lính xuất thân nô lệ lập công lớn", 0, "Luật không nể người sang. Thưởng theo công, không theo dòng dõi."]],
+    end: "Bộ máy chạy rất êm. Giờ hãy thử ngồi vào chỗ viên quan đắp áo, và hỏi lần sau mình có còn đắp nữa không.",
+  }),
   games: sorter({
     h: "Đang chơi trò gì?", p: "Cùng là lời nói, nhưng việc nó làm thì khác. Với mỗi câu, hãy nghĩ xem nó đang làm gì, đừng chỉ xem nó nói về gì.",
     bins: ["Mô tả", "Làm một việc", "Chạm vào nhau"],

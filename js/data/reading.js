@@ -72,6 +72,14 @@ export const reading = {
   rawls: [["Justice as Fairness: A Restatement", `${EN}, Harvard University Press`, "Ông tự tóm tắt và sửa lại lý thuyết của mình, ngắn hơn nhiều so với cuốn lớn năm 1971."]],
   foucault: [["Discipline and Punish", EN, "Bắt đầu bằng hai cảnh trừng phạt cách nhau tám mươi năm. Chương về Panopticon là trung tâm."], ["Dẫn luận về Foucault, Gary Gutting", "Tiếng Việt", "Một cuốn mỏng để biết ông quan tâm điều gì trước khi đọc chính ông."]],
   nussbaum: [["Creating Capabilities", `${EN}, Harvard University Press`, "Mở đầu bằng câu chuyện của Vasanti ở Ấn Độ, viết cho người đọc phổ thông."]],
+  confucius: [["Luận ngữ, Nguyễn Hiến Lê dịch chú", "Tiếng Việt, Nxb Văn học, 2003", "Đọc mỗi ngày vài câu, như đọc thư của một người bạn già."], ["The Analects of Confucius, James Legge dịch", FREE, "Bản dịch cũ nhưng kỹ, có phần giải thích từng thiên.", G(3330)]],
+  laozi: [["Đạo đức kinh, Thu Giang Nguyễn Duy Cần dịch", "Tiếng Việt, Nxb Văn học, 2001", "Tám mươi mốt chương rất ngắn. Nên đọc vài bản dịch cạnh nhau, vì mỗi bản là một cách hiểu."]],
+  mozi: [["Mặc học (Mặc Tử và Biệt Mặc), Nguyễn Hiến Lê", "Tiếng Việt, Nxb Văn hoá, 1995", "Trình bày cả Mặc Tử lẫn các nhà logic về sau của phái Mặc."]],
+  mencius: [["Tứ Thư, Trần Trọng Sâm và Kiều Bách Vũ Thuận", "Tiếng Việt, Nxb Quân đội nhân dân, 2003", "Có trọn sách *Mạnh Tử*. Bắt đầu từ thiên đầu, cuộc gặp với Lương Huệ vương."]],
+  huishi: [["Disputers of the Tao, A. C. Graham", `${EN}, Open Court`, "Kể cả thời Bách gia như một cuộc tranh luận dài. Phần về Danh gia gỡ từng mệnh đề của Huệ Thi."]],
+  zhuangzi: [["Trang Tử Nam Hoa kinh", "Tiếng Việt, Nxb Văn hoá, 2006", "Chỉ cần bảy thiên đầu là đủ cho nhiều năm."], ["Zhuangzi: The Inner Chapters, Robert Eno dịch", "Tiếng Anh, đọc miễn phí trên trang Indiana University", "Bản dịch có chú giải, viết cho sinh viên năm đầu.", "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/5dc89a23-c6bf-4190-a1e4-6762dc5359cc/content"]],
+  xunzi: [["Tuân Tử, Giản Chi và Nguyễn Hiến Lê", "Tiếng Việt, Nxb Văn hoá, 1994", "Có phần giới thiệu dài và bản dịch các thiên chính. Nên đọc thiên “Tính ác” và “Thiên luận” trước."]],
+  hanfei: [["Hàn Phi tử, Phan Ngọc dịch", "Tiếng Việt, Nxb Văn học, 1990", "Mở thiên “Hai cái cán” và “Năm loại mọt” trước. Ông kể chuyện rất có duyên."]],
 };
 
 /* Sách đọc cho cả hành trình, hiện ở trang bắt đầu */

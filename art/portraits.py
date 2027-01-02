@@ -1,5 +1,5 @@
 """Chuyển chân dung phẳng (portraits_*.js) sang lối mỹ thuật từng thời. python portraits.py LOI ten ...
-LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối)
+LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối), lua (tranh lụa nước Sở)
 Đọc out/pt-TÊN.png, ghi img/pt-TÊN.webp (900x1200) và img/bust-TÊN.webp (640x640, cắt quanh mặt)."""
 import os,sys,zlib
 import numpy as np
@@ -70,6 +70,16 @@ def catkhoi(k,g):
     m=flat.mean(2,keepdims=True);flat=np.clip(m+(flat-m)*1.16,0,255);f=((xx-.5*w)/(.3*w))**2+((yy-.52*h)/(.5*h))**2
     s=9.0;u,v=(xx+yy)/s/1.414,(xx-yy)/s/1.414;dot=np.hypot(u%1-.5,v%1-.5);ton=np.clip((.52*w-xx)/(.5*w),0,1)*.55+np.clip((yy-.62*h)/(.4*h),0,1)*.35;rad_=.62*np.sqrt(np.clip(ton,0,1));dt=np.clip((rad_-dot)*s*.8+.5,0,1)*(ton>.03)
     out=flat*(1-.20*dt[...,None]);gr=nz(g,h,w,2);out=out*(1+.018*gr[...,None]);miss=np.clip((gr*.6+nz(g,h,w,30)*.7-1.9),0,1)*.5;out=out*(1-miss[...,None])+np.array([246,238,220.])*miss[...,None];bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy])+2*nz(g,h,w,20);return np.where((bd<30)[...,None],np.array([246,238,220.]),out)
+def lua(k,g):
+    """Tranh lụa nước Sở: màu khoáng loãng, nét bút nâu đen, sợi lụa, vết ố và chỗ sờn theo năm tháng."""
+    im=warp(load(k,1350),g,1.5,40);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(float);silk_=np.array([214,176,120.]);ink=np.array([38,24,18.])
+    bl=nd.median_filter(im,(5,5,1));m=bl.mean(2,keepdims=True);bl=np.clip(m+(bl-m)*1.12,0,255);f=((xx-.5*w)/(.24*w))**2+((yy-.38*h)/(.22*h))**2;wet=np.clip(.78+.06*nz(g,h,w,70)+.05*nz(g,h,w,14)+.14*np.exp(-f),.5,1)[...,None]
+    out=silk_*(bl/255)**.8*(1-wet)+bl*wet;out=out*.90+silk_*.10
+    G=grad(im,1.5);ln=np.clip((G-95)/190,0,1)*np.clip(1.0+.16*nz(g,h,w,26),.5,1.1);ln=nd.gaussian_filter(ln,.7)[...,None];ln=np.clip(ln*.85,0,.9);out=out*(1-ln)+ink*ln
+    we=np.sin(yy*2*np.pi/3.2)*(.7+.3*np.sin(xx/2.1+nz(g,h,w,50)))+.55*np.sin(xx*2*np.pi/3.6);th=nd.gaussian_filter1d(g.randn(h,w),14,axis=1);th/=th.std();tv=nd.gaussian_filter1d(g.randn(h,w),18,axis=0);tv/=tv.std();k_=np.where(f<1,.55,1);out=out*(1+(.022*we+.028*th+.018*tv)*k_)[...,None]
+    st=np.clip(nz(g,h,w,170)*.5+.32*nz(g,h,w,45)-.45,0,1)*np.clip(f*.35-.35,0,1);out=out*(1-.34*st[...,None])+np.array([120,78,40.])*.16*st[...,None]
+    bd=np.minimum.reduce([xx,w-1-xx,yy,h-1-yy])+7*nz(g,h,w,40)+3*nz(g,h,w,7);fr=np.clip((bd-20)/3,0,1)[...,None];out=out*fr+np.array([232,212,168.])*(1+.02*th[...,None])*(1-fr)
+    ho=(nz(g,h,w,60)*.7+nz(g,h,w,9)*.5-2.0);ho=np.clip(ho*3,0,1)*(f>2.4);return out*(1-ho[...,None])+np.array([226,202,154.])*ho[...,None]
 BUST={}
 def save(k,im):
     o=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGB').resize((900,1200),Image.LANCZOS);o.save(f'{H}/../img/pt-{k}.webp',quality=82,method=5)

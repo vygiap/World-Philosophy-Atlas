@@ -38,4 +38,6 @@ export const tours = [
   ["Khi lòng không yên", "Những người coi triết học là cách chữa lành.", ["epicurus", "epictetus", "marcus", "montaigne", "kierkegaard"]],
   ["Vì sao xã hội như thế này", "Từ hang động của Plato tới câu hỏi ai bị bỏ quên.", ["plato", "hobbes", "rousseau", "marx", "rawls", "nussbaum"]],
   ["Khoa học đến từ đâu", "Từ giọt nước của Thales tới tiêu chuẩn của Popper.", ["thales", "aristotle", "copernicus", "bacon", "hume", "popper"]],
+  ["Sang phương Đông", "Một câu hỏi, thiên hạ loạn thì làm gì, và năm câu trả lời.", ["confucius", "mozi", "laozi", "zhuangzi", "hanfei"]],
+  ["Đông gặp Tây", "Ba cặp đôi, đọc xong từng cặp thì mở trang <a href=\"#doi-thoai\">đối thoại</a> của họ.", ["confucius", "aristotle", "zhuangzi", "descartes", "hanfei", "machiavelli"]],
 ];

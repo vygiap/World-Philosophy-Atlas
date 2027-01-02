@@ -58,4 +58,13 @@ export const stories = {
   james: { idea: 0, img: "idea-james", cams: [[0.5,0.5,1],[0.22,0.66,2.2],[0.42,0.68,2],[0.56,0.55,2.1],[0.58,0.42,1.7]], caps: ["Lạc trong rừng, và một vệt đường bò đi","Ý tưởng là bản đồ để bước","Kinh nghiệm trả lời","Đúng là đi tới được nơi"] },
   popper: { idea: 0, img: "idea-popper", cams: [[0.5,0.5,1],[0.3,0.55,1.8],[0.66,0.55,2.4],[0.84,0.72,2.4],[0.5,0.5,1.15]], caps: ["Một nghìn con thiên nga trắng","Chỉ cần một con đen","Đi tìm chỗ sai của chính mình","Còn đứng vững thì tạm giữ"] },
   nussbaum: { idea: 0, img: "idea-nussbaum", cams: [[0.5,0.5,1],[0.5,0.55,1.1],[0.24,0.72,2.2],[0.72,0.62,2.1],[0.5,0.33,1.5]], caps: ["Cửa mở cho mọi người như nhau","Nhưng giữa đường có bậc thềm","Hỏi: người này thật sự làm được gì?","Mười ô cửa, ai cũng tới được"] },
+
+  confucius: { idea: 0, img: "idea-confucius", cams: [[.5, .5, 1], [.22, .6, 2], [.2, .45, 2.5], [.48, .68, 1.9], [.64, .3, 1.7]], caps: ["Dân chỉ lo tránh phạt", "Khi không còn ai canh", "Gió thổi, cỏ rạp", "Đứng yên như sao Bắc Đẩu"] },
+  laozi: { idea: 0, img: "idea-laozi", cams: [[.5, .5, 1], [.22, .54, 2.1], [.49, .6, 2.5], [.73, .5, 1.9], [.5, .5, 1.15]], caps: ["Lỗ trống giữa bánh xe", "Chỗ rỗng trong chiếc bình", "Khoảng không giữa bốn vách", "Cái không làm nên công dụng"] },
+  mozi: { idea: 0, img: "idea-mozi", cams: [[.5, .5, 1], [.2, .5, 1.9], [.82, .5, 1.9], [.5, .47, 2.8], [.5, .5, 1.1]], caps: ["Loạn từ đâu ra?", "Chỉ thương nhà mình", "Coi nhà người như nhà mình", "Cho đi thì nhận lại"] },
+  mencius: { idea: 0, img: "idea-mencius", cams: [[.5, .5, 1], [.54, .5, 2.6], [.75, .47, 2], [.6, .5, 1.4], [.23, .68, 2.7]], caps: ["Ai cũng giật mình", "Không vì một lợi ích nào", "Có sẵn như tay chân", "Mới chỉ là một cái mầm"] },
+  huishi: { idea: 0, img: "idea-huishi", cams: [[.5, .5, 1], [.31, .56, 2.6], [.5, .25, 1.25], [.5, .5, 2.2], [.75, .58, 2.4]], caps: ["Ai cũng thấy mình ở giữa", "Cái lớn nhất không có mép", "Chỗ nào cũng làm tâm được", "Xa hay gần là tuỳ người nói"] },
+  zhuangzi: { idea: 0, img: "idea-zhuangzi", cams: [[.5, .5, 1], [.65, .35, 1.9], [.32, .63, 2.5], [.5, .5, 1.5], [.5, .45, 1.1]], caps: ["Trong mơ, ông là con bướm", "Tỉnh dậy, ông là Trang Chu", "Ai đang mơ thấy ai?", "Muôn vật biến đổi"] },
+  xunzi: { idea: 0, img: "idea-xunzi", cams: [[.5, .5, 1], [.14, .62, 2.5], [.42, .6, 2], [.82, .62, 2.1], [.5, .55, 1.15]], caps: ["Thuận theo thì sinh tranh giành", "Nẹp, hấp rồi nắn", "Người cũng cần thầy, cần lễ", "Thiện là một công trình"] },
+  hanfei: { idea: 0, img: "idea-hanfei", cams: [[.5, .5, 1], [.4, .42, 1.5], [.5, .38, 2.6], [.64, .4, 2.4], [.34, .8, 2.1]], caps: ["Thích thưởng, sợ phạt", "Ai nắm cán, người ấy điều khiển", "Đừng cho ai mượn", "So lời với việc"] },
 };
