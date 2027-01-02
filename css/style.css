@@ -34,6 +34,10 @@
 [data-art=sanchi] { --base: #f0dcba; --accent: #f2b04a; --black: #2a130c; --dark: #213d33; --white: #fdf2dc; --line: #7f9a72;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 5C17 8 17 16 12 19C7 16 7 8 12 5ZM0 5C5 8 5 16 0 19M24 5C19 8 19 16 24 19' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
 [data-art=sanchi] .clay { --wine: #a33d1c; --soft: #dcc093; } [data-art=sanchi] .glaze { --wine: #a8451f; --soft: #355a49; }
+/* Gặp phương Tây: nhãn diêm, mực đỏ, vàng nghệ và xanh cổ vịt trên giấy ngà */
+[data-art=matchbox] { --base: #f3e6c6; --accent: #f2b93f; --black: #1d1a1c; --dark: #1c4f57; --white: #fbf3dc; --line: #7fada8;
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M12 5L14 10L19 12L14 14L12 19L10 14L5 12L10 10ZM0 6V18M24 6V18' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+[data-art=matchbox] .clay { --wine: #b8301a; --soft: #dccda4; } [data-art=matchbox] .glaze { --wine: #c8371f; --soft: #2f6f78; }
 /* Tống, Minh, Thanh: giấy bản, mực, lam chì của núi xa, son của con dấu */
 [data-art=shanshui] { --base: #e9e2cd; --accent: #edb98c; --black: #1c2023; --dark: #2c3b41; --white: #f8f2e2; --line: #8fa5a2;
   --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 1.5H24M0 22.5H24M0 18L6 8L10 14L15 5L20 13L24 9M4 18H20' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }

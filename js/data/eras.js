@@ -15,4 +15,5 @@ export const eras = [
   { id: "han-duong", tradition: "east", name: "Hán tới Đường", span: "206 TCN – 907" },
   { id: "vedanta", tradition: "east", name: "Vedānta và Tân luận lý", span: "Khoảng 700 – 1400" },
   { id: "tong-minh-thanh", tradition: "east", name: "Tống, Minh, Thanh", span: "960 – 1800" },
+  { id: "gap-phuong-tay", tradition: "east", name: "Gặp phương Tây", span: "1850 – 2000" },
 ];

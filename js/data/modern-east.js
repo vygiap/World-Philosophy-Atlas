@@ -301,7 +301,7 @@ const people = [
 ];
 
 export const era = {
-  id: "gap-phuong-tay", title: "Gặp phương Tây", scene: "print", art: "poster", min: 1850, max: 2000,
+  id: "gap-phuong-tay", title: "Gặp phương Tây", scene: "harbor", art: "matchbox", min: 1850, max: 2000,
   lede: "Hiện đại hoá có phải là Tây hoá không? Súng, tàu hoả và trường học mới tới cùng một lúc. Bảy người ở Ấn Độ và Trung Hoa phải tự trả lời: nhận gì, giữ gì, bỏ gì, và ai được quyết định.",
   people,
   events: [
@@ -320,11 +320,11 @@ export const era = {
   origins: {
     h: "Vì sao ai cũng phải trả lời cùng một câu hỏi?", p: "Ấn Độ bị cai trị trực tiếp, Trung Hoa bị xâu xé từng phần. Hoàn cảnh khác nhau, nhưng năm điều dưới đây đặt lên bàn của mọi người.",
     items: [
-      { id: "guns", label: "Thua trận", p: "Chiến tranh nha phiến, rồi những cuộc thua nối nhau. Ở Ấn Độ, một công ty buôn bán nuốt dần cả tiểu lục địa.", so: "Người có học không còn được phép nghĩ truyền thống của mình là đủ. Câu hỏi *ta sai ở đâu* trở thành câu hỏi triết học.", but: "Thua về súng không có nghĩa là thua về mọi thứ. Lương Thấu Minh và Gandhi nhắc điều đó, mỗi người một cách." },
-      { id: "school", label: "Trường học mới", p: "Kolkata, London, Tokyo, New York. Hầu hết những người trên trang này học bằng tiếng nước ngoài.", so: "Họ cầm trong tay hai kho sách, và có thể dùng kho này để hỏi kho kia.", but: "Trường mới cũng dạy họ coi thường cha mẹ mình. Nhiều người mất nửa đời để học lại." },
-      { id: "print", label: "Báo chí", p: "Báo in rẻ đưa một bài viết tới hàng vạn người trong vài ngày.", so: "Triết học rời thư phòng. Gandhi, Hà Ân Chấn, Hồ Thích đều nổi tiếng nhờ báo do mình viết và in.", but: "Báo thích khẩu hiệu. Ý nghĩ phức tạp đi chậm hơn nhiều." },
+      { id: "gunboats", label: "Thua trận", p: "Chiến tranh nha phiến, rồi những cuộc thua nối nhau. Ở Ấn Độ, một công ty buôn bán nuốt dần cả tiểu lục địa.", so: "Người có học không còn được phép nghĩ truyền thống của mình là đủ. Câu hỏi *ta sai ở đâu* trở thành câu hỏi triết học.", but: "Thua về súng không có nghĩa là thua về mọi thứ. Lương Thấu Minh và Gandhi nhắc điều đó, mỗi người một cách." },
+      { id: "newschool", label: "Trường học mới", p: "Kolkata, London, Tokyo, New York. Hầu hết những người trên trang này học bằng tiếng nước ngoài.", so: "Họ cầm trong tay hai kho sách, và có thể dùng kho này để hỏi kho kia.", but: "Trường mới cũng dạy họ coi thường cha mẹ mình. Nhiều người mất nửa đời để học lại." },
+      { id: "newsprint", label: "Báo chí", p: "Báo in rẻ đưa một bài viết tới hàng vạn người trong vài ngày.", so: "Triết học rời thư phòng. Gandhi, Hà Ân Chấn, Hồ Thích đều nổi tiếng nhờ báo do mình viết và in.", but: "Báo thích khẩu hiệu. Ý nghĩ phức tạp đi chậm hơn nhiều." },
       { id: "inside", label: "Người bị gạt ra ngay trong nhà", p: "Người Dalit, phụ nữ, nông dân nghèo không đợi người ngoài tới mới biết mình khổ.", so: "Khi trật tự cũ lung lay, họ có chỗ để lên tiếng. Ambedkar và Hà Ân Chấn hỏi: độc lập cho *ai*?", but: "Phong trào giải phóng nào cũng dễ bảo họ: hãy chờ, việc nước trước đã." },
-      { id: "war", label: "Châu Âu tự giết mình", p: "Chiến tranh 1914 – 1918 giết hàng chục triệu người bằng chính khoa học mà châu Á đang ngưỡng mộ.", so: "Người thầy không còn hoàn hảo. Tagore và Lương Thấu Minh bắt đầu hỏi lại cái đích đến.", but: "Nói *tinh thần của ta cao hơn* có thể chỉ là cách tự an ủi. Hồ Thích rất ghét câu ấy." },
+      { id: "ww1", label: "Châu Âu tự giết mình", p: "Chiến tranh 1914 – 1918 giết hàng chục triệu người bằng chính khoa học mà châu Á đang ngưỡng mộ.", so: "Người thầy không còn hoàn hảo. Tagore và Lương Thấu Minh bắt đầu hỏi lại cái đích đến.", but: "Nói *tinh thần của ta cao hơn* có thể chỉ là cách tự an ủi. Hồ Thích rất ghét câu ấy." },
     ],
   },
   explorer: {

@@ -1,5 +1,5 @@
 """Chuyển chân dung phẳng (portraits_*.js) sang lối mỹ thuật từng thời. python portraits.py LOI ten ...
-LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối), lua (tranh lụa nước Sở), phudieu (phù điêu sa thạch tô màu), bichhoa (bích hoạ hang Ajanta), donhoang (bích hoạ hang Đôn Hoàng), dong (phù điêu đồng đúc thời Chola), thuymac (thuỷ mặc điểm màu trên lụa)
+LOI: kham (tranh khảm), kinh (kính màu), mocban (khắc gỗ), sondau (sơn dầu), khacdong (khắc đồng tô màu), catkhoi (áp phích cắt khối), lua (tranh lụa nước Sở), phudieu (phù điêu sa thạch tô màu), bichhoa (bích hoạ hang Ajanta), donhoang (bích hoạ hang Đôn Hoàng), dong (phù điêu đồng đúc thời Chola), thuymac (thuỷ mặc điểm màu trên lụa), diem (nhãn diêm in vài màu)
 Đọc out/pt-TÊN.png, ghi img/pt-TÊN.webp (900x1200) và img/bust-TÊN.webp (640x640, cắt quanh mặt)."""
 import os,sys,zlib
 import numpy as np
@@ -131,6 +131,19 @@ def thuymac(k,g):
     s=92;x0,y0=(w-s-64) if k in('zhuxi','lizhi','daizhen') else 64,h-s-70;son=np.zeros((h,w));son[y0:y0+s,x0:x0+s]=1;t=np.zeros((s,s));u=s/10
     for a_,b_,c_,d_ in((1.2,1.2,4.4,2),(1.2,3.2,4.4,4),(1.2,5.2,4.4,6),(2.4,1.2,3.2,8.6),(5.6,1.2,8.8,2),(5.6,1.2,6.4,8.8),(8,1.2,8.8,8.8),(5.6,4.4,8.8,5.2),(5.6,8,8.8,8.8),(1.2,7.8,4.4,8.6)): t[int(b_*u):int(d_*u),int(a_*u):int(c_*u)]=1
     son[y0:y0+s,x0:x0+s]-=t;son=nd.gaussian_filter(son,.8)*np.clip(.92+.16*nz(g,h,w,5),.35,1);return out*(1-.9*son[...,None])+np.array([178,44,32.])*.9*son[...,None]
+def diem(k,g):
+    """Nhãn diêm đầu thế kỷ 20: vài màu mực phẳng chồng lệch nhau, bóng đổ bằng chấm in, giấy ngà thô, mực chỗ no chỗ thiếu."""
+    im=load(k,1350);h,w=im.shape[:2];yy,xx=np.mgrid[0:h,0:w].astype(float);giay=np.array([243,229,196.])*(1+.03*nz(g,h,w,90)+.02*nz(g,h,w,3))[...,None];bl=nd.median_filter(im,(9,9,1))
+    M=np.array([[245,232,200],[239,179,54],[200,55,31],[31,111,120],[29,26,28],[230,160,112],[176,104,62],[47,95,154],[95,138,74],[150,146,140],[138,90,48]],float)
+    sm=np.stack([nd.gaussian_filter(bl[...,c],2.2) for c in range(3)],-1);d=((sm[...,None,:]-M)**2*np.array([.8,1.1,.7])).sum(-1);i=nd.median_filter(d.argmin(-1),7);ph=M[i];a=lum(sm);am=lum(ph);bong=np.clip((am-a)*3.2,0,.62)*(i!=4)*(i!=0)+np.clip((am-a)*1.6,0,.3)*(i==0)
+    c,s_=np.cos(.6),np.sin(.6);t=11.;u=np.cos(2*np.pi*(xx*c+yy*s_)/t)*np.cos(2*np.pi*(-xx*s_+yy*c)/t)*.5+.5;cham=np.clip((bong-(1-u)*.98+.03)*9,0,1)[...,None]
+    lech=lambda q,dy,dx:nd.shift(q,(dy,dx),order=1,mode='nearest');out=giay.copy();th=np.clip(.94+.06*nz(g,h,w,26)-.55*np.clip(nz(g,h,w,2.4)*.7+nz(g,h,w,9)*.5-1.35,0,1),.3,1)
+    for j,(dy,dx) in enumerate(((0,0),(3,-4),(-3,4),(4,3),(0,0),(-2,-3),(-2,-3),(3,4),(-4,2),(2,2),(-2,-3))):
+        if j in(0,4): continue
+        q=np.clip(lech(nd.gaussian_filter((i==j).astype(float),.8),dy,dx)*1.0*th,0,1)[...,None];out=out*(1-q)+np.minimum(M[j],out*1.25)*q
+    out=out*(1-.55*cham)+np.array([70,34,30.])*.55*cham
+    G=grad(im,1.5);ln=np.clip((G-85)/80,0,1);ln=np.maximum(nd.gaussian_filter(ln,.9),nd.gaussian_filter((i==4).astype(float),.8));ln=np.clip(ln*(th+.04),0,1)[...,None]*.96;out=out*(1-ln)+np.array([30,25,28.])*ln
+    gap=np.exp(-((xx-.5*w-5*nz(g,h,w,120))/2.2)**2)*.16+np.clip(nz(g,h,w,70)*.5-.75,0,1)*.25;return out*(1-gap[...,None])+giay*gap[...,None]
 BUST={'banzhao':(300,290,262),'dongzhongshu':(300,290,262),'yajnavalkya':(300,345,262),'gita':(300,350,268)}
 def save(k,im):
     o=Image.fromarray(np.clip(im,0,255).astype(np.uint8)).convert('RGB').resize((900,1200),Image.LANCZOS);o.save(f'{H}/../img/pt-{k}.webp',quality=82,method=5)

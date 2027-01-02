@@ -12,6 +12,7 @@ import { era as classicalIndia } from "./data/classical-india.js";
 import { era as hanTang } from "./data/han-tang.js";
 import { era as vedanta } from "./data/vedanta.js";
 import { era as songQing } from "./data/song-qing.js";
+import { era as modernEast } from "./data/modern-east.js";
 import { era as hundred } from "./data/hundred.js";
 import { figure, portrait, mark } from "./art.js";
 import { scene } from "./scenes.js";
@@ -29,14 +30,14 @@ import { rider, originArt, PRINT } from "./look.js";
 const main = document.querySelector("main");
 const $ = (s, el = main) => el.querySelector(s);
 const $$ = (s, el = main) => [...el.querySelectorAll(s)];
-const ready = [greek, roman, medieval, renaissance, baroque, enlightenment, nineteenth, twentieth, earlyIndia, hundred, classicalIndia, hanTang, vedanta, songQing];
+const ready = [greek, roman, medieval, renaissance, baroque, enlightenment, nineteenth, twentieth, earlyIndia, hundred, classicalIndia, hanTang, vedanta, songQing, modernEast];
 const wing = (t) => eras.filter((e) => e.tradition === t), sideOf = (id) => eras.find((e) => e.id === id).tradition;
 const headOf = (t) => wing(t).reduce((n, e) => n + eraBy[e.id].people.length, 0);
 const eraBy = Object.fromEntries(ready.map((e) => [e.id, e]));
 const by = Object.fromEntries(ready.flatMap((e) => e.people.map((p) => [p.id, { ...p, era: e }])));
 const allLinks = ready.flatMap((e) => e.links);
 const shortName = (id) => by[id].short ?? by[id].name;
-const eastSpan = `${wing("east").length} thời kỳ`, eastNote = `${wing("east").map((e) => e.name).join(", ").replace(/, ([^,]+)$/, " và $1")} đã mở. Các thời sau sẽ mở dần.`;
+const eastSpan = `${wing("east").length} thời kỳ`, eastNote = `${wing("east").map((e) => e.name).join(", ").replace(/, ([^,]+)$/, " và $1")} đều đã mở.`;
 let era = greek;
 // Năm âm là trước Công nguyên
 const yr = (y) => y < 0 ? `${-y} <small>TCN</small>` : `${y}`;
@@ -102,7 +103,7 @@ const netBand = (next, east = sideOf(era.id) === "east") => `<section class="ban
 
   <section class="band clay" id="thoi-ky"><div class="in">
     <h2>${east ? meetOpen ? "Trong lúc ấy ở phương Tây" : "Các thời kỳ của triết học phương Đông" : "Tám thời kỳ của triết học phương Tây"}</h2>
-    <p>${east ? meetOpen ? "Khi Khổng Tử dạy học trò, Heraclitus đang viết về dòng sông. Hai bên không biết nhau, nhưng nhiều lần cùng chạm một câu hỏi." : (next ? `Cánh cửa tiếp theo là ${next.name}. ` : "Bạn đang ở cánh cửa mới nhất. ") + "Các thời sau sẽ mở dần." : next ? `Cánh cửa tiếp theo là ${next.name}.` : `Bạn đã tới cánh cửa cuối cùng của phương Tây. Còn <a href="#phuong-dong">cánh Đông</a>.`}</p>
+    <p>${east ? meetOpen ? "Khi Khổng Tử dạy học trò, Heraclitus đang viết về dòng sông. Hai bên không biết nhau, nhưng nhiều lần cùng chạm một câu hỏi." : next ? `Cánh cửa tiếp theo là ${next.name}.` : "Bạn đã tới cánh cửa cuối cùng của phương Đông." : next ? `Cánh cửa tiếp theo là ${next.name}.` : `Bạn đã tới cánh cửa cuối cùng của phương Tây. Còn <a href="#phuong-dong">cánh Đông</a>.`}</p>
   </div>${east && meetOpen ? `<div class="meet-band"><div class="in">${meetCards(by)}</div></div>` : doors((next ?? era).id)}</section>`;
 
 /* ---------- Phong cách mới: mỗi thời kỳ một bố cục (bắt đầu từ Thế kỷ 19) ---------- */
