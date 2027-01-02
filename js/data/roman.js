@@ -32,7 +32,7 @@ const people = [
           why: "Ông dùng vật lý để chữa lành tâm trí. Hiểu thế giới vận hành thế nào không phải chuyện riêng của nhà bác học. Nó giúp một người bình thường ngủ yên.",
           doubt: "Có thể ta không sợ *đã* chết, mà tiếc những gì cái chết lấy mất: những năm chưa sống, những người thân ở lại. Triết học ngày nay vẫn tranh luận xem một người có thể bị thiệt vì một điều mà họ không hề trải qua hay không." },
         { h: "Niềm vui có điểm dừng", p: "Ông nói thẳng rằng niềm vui là điều tốt. Nhưng ông hiểu niềm vui theo một cách khiến người ham ăn chơi phải thất vọng.",
-          steps: ["Đói thì khổ. Ăn no thì hết khổ.", "Hết đói rồi, món ăn sang hơn chỉ làm niềm vui khác đi, không làm nó lớn hơn.", "Vậy niềm vui lớn nhất là trạng thái không đau trong người và không lo trong lòng, gọi là *ataraxia*.", "Ham muốn giàu sang và danh tiếng thì không có điểm dừng, nên không bao giờ thoả mãn được."],
+          steps: ["Đói thì khổ. Ăn no thì hết khổ.", "Hết đói rồi, món ăn sang hơn chỉ làm niềm vui khác đi, không làm nó lớn hơn.", "Vậy niềm vui lớn nhất là trạng thái không đau trong người (*aponia*) và không lo trong lòng (*ataraxia*).", "Ham muốn giàu sang và danh tiếng thì không có điểm dừng, nên không bao giờ thoả mãn được."],
           why: "Ông tách điều ta *cần* khỏi điều ta bị dạy là phải *muốn*. Trong một thế giới đầy quảng cáo, phân biệt ấy chưa bao giờ cũ.",
           doubt: "Nếu mục đích chỉ là yên ổn, ai sẽ chịu khổ để chống bất công, sinh con hay viết một cuốn sách khó? Người La Mã như Cicero chê đây là triết lý của kẻ rút lui." },
         { h: "Cú lệch của nguyên tử", p: "Ông nhận nguyên tử luận của Democritus nhưng sửa một chỗ quan trọng.",

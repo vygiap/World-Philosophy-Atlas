@@ -7,7 +7,7 @@ const people = [
     dates: "1561 – 1626", place: "London (Anh)", school: "Triết học thực nghiệm",
     tag: "Hỏi thiên nhiên cho đúng cách", demo: "idols",
     lead: "Ông leo tới chức đại pháp quan nước Anh, mất tất cả vì tội nhận hối lộ, rồi dành năm năm còn lại cho giấc mơ lớn hơn: thay lại cách con người tìm hiểu thế giới.",
-    quote: { text: "Hiểu biết và quyền năng của con người gặp nhau làm một, vì không biết nguyên nhân thì không tạo ra được kết quả.", note: "*Novum Organum*, quyển I, mục 3. Câu “tri thức là sức mạnh” là cách nói gọn của người đời sau." },
+    quote: { text: "Hiểu biết và quyền năng của con người gặp nhau làm một, vì không biết nguyên nhân thì không tạo ra được kết quả.", note: "*Novum Organum*, quyển I, mục 3. Năm 1597 ông từng viết “bản thân tri thức là sức mạnh” (*ipsa scientia potestas est*), trong một đoạn bàn về Thượng đế. Câu gọn “tri thức là sức mạnh” thì gặp ở Hobbes." },
     think: { q: "Muốn biết vì sao bánh mì mốc, bạn bắt đầu từ đâu?", a: [
       ["Để nhiều ổ bánh ở nhiều chỗ rồi so sánh", "Đó là cách của Bacon. Ông còn dặn thêm: hãy chú ý nhất tới những ổ không mốc. Một trường hợp trái ngược dạy ta nhiều hơn mười trường hợp thuận."],
       ["Đoán một nguyên nhân rồi đi kiểm tra", "Nhiều nhà khoa học ngày nay làm vậy, và họ chê Bacon coi nhẹ vai trò của phỏng đoán. Nhưng ông sẽ nhắc: coi chừng, khi đã yêu một phỏng đoán, mắt bạn chỉ thấy thứ ủng hộ nó."],
@@ -111,7 +111,7 @@ const people = [
         { h: "Nghi ngờ tới đáy", p: "Khi giỏ táo có vài quả thối, cách chắc nhất là đổ hết ra rồi nhặt lại từng quả. Ông làm vậy với các niềm tin của mình.",
           steps: ["Giác quan đã từng lừa ta, nên không thể tin hoàn toàn.", "Ngay cả điều đang thấy rõ cũng có thể là mơ.", "Ngay cả toán học cũng có thể sai, nếu có một kẻ rất mạnh và rất xảo quyệt đang lừa ta.", "Nhưng muốn bị lừa thì phải có tôi để mà lừa. Mỗi lần tôi nghĩ “tôi tồn tại”, điều đó đúng."],
           why: "Chỗ bắt đầu của tri thức chuyển từ thế giới, từ Thiên Chúa, từ sách vở sang cái tôi đang suy nghĩ. Nhiều người lấy đây làm mốc mở đầu của triết học hiện đại.",
-          doubt: "Lichtenberg, thế kỷ 18, hỏi: sao không chỉ nói “có một ý nghĩ đang diễn ra”, như ta nói “trời đang mưa”? Từ ý nghĩ sang một cái “tôi” vẫn là một bước nhảy. Augustine cũng đã có lý lẽ tương tự từ hơn nghìn năm trước." },
+          doubt: "Lichtenberg, thế kỷ 18, hỏi: sao không chỉ nói “có một ý nghĩ đang diễn ra”, như ta nói “trời chớp”? Từ ý nghĩ sang một cái “tôi” vẫn là một bước nhảy. Augustine cũng đã có lý lẽ tương tự từ hơn nghìn năm trước." },
         { h: "Đi ra khỏi cái tôi", p: "Chắc chắn mình tồn tại thì tốt, nhưng cô đơn. Làm sao lấy lại thế giới bên ngoài?",
           steps: ["Trong tôi có ý niệm về một Đấng hoàn hảo.", "Tôi không hoàn hảo, nên không thể tự tạo ra ý niệm ấy. Nó phải đến từ chính Đấng hoàn hảo.", "Đấng hoàn hảo thì không lừa dối.", "Vậy điều gì tôi thấy thật rõ ràng và rành mạch thì tin được, kể cả toán học và thế giới vật chất."],
           why: "Ông bảo đảm cho khoa học bằng Thiên Chúa, rồi để khoa học tự chạy bằng toán học và cơ học. Ông cũng là người ghép hình học với đại số, để từ đó một đường cong viết được thành phương trình.",
@@ -226,7 +226,7 @@ const people = [
   },
   {
     id: "leibniz", name: "G. W. Leibniz", short: "Leibniz", native: "Gottfried Wilhelm Leibniz", lang: "de", born: 1646, died: 1716, fuzzy: "",
-    dates: "1646 – 1716", place: "Leipzig, Paris, Hanover", school: "Duy lý",
+    dates: "1646 – 1716", place: "Leipzig, Paris, Hannover", school: "Duy lý",
     tag: "Không gì không có lý do",
     lead: "Ông tìm ra phép vi tích phân, chế máy tính biết nhân chia, mơ hoà giải các giáo hội, viết hàng chục nghìn trang, và khi mất thì hầu như không ai tới đưa tang.",
     quote: { text: "Vì sao có một cái gì đó, chứ không phải là không có gì?", note: "*Các nguyên lý của tự nhiên và ân sủng* (1714), mục 7." },
@@ -240,9 +240,9 @@ const people = [
         h: "Nhặt lại những mảnh vỡ",
         p: [
           "Leibniz ra đời hai năm trước khi Chiến tranh Ba mươi năm kết thúc. Nước Đức vỡ thành hàng trăm xứ nhỏ, nhiều vùng mất một phần ba dân số. Cha ông là giáo sư triết ở Leipzig và để lại một thư viện. Cậu bé tự học tiếng Latin từ đó.",
-          "Ông làm nhà ngoại giao, luật gia, thủ thư, kỹ sư hầm mỏ. Bốn năm ở Paris (1672 đến 1676) cho ông gặp những nhà toán học giỏi nhất. Sau đó ông phục vụ nhà Hanover suốt bốn mươi năm. Những năm cuối đời chìm trong cuộc cãi vã với Newton xem ai tìm ra vi tích phân trước. Ngày nay người ta cho rằng hai ông tìm ra độc lập với nhau.",
+          "Ông làm nhà ngoại giao, luật gia, thủ thư, kỹ sư hầm mỏ. Bốn năm ở Paris (1672 đến 1676) cho ông gặp những nhà toán học giỏi nhất. Sau đó ông phục vụ nhà Hannover suốt bốn mươi năm. Những năm cuối đời chìm trong cuộc cãi vã với Newton xem ai tìm ra vi tích phân trước. Ngày nay người ta cho rằng hai ông tìm ra độc lập với nhau.",
         ],
-        ev: [[1648, "Hoà ước Westphalia chấm dứt Chiến tranh Ba mươi năm."], [1672, "Ông tới Paris trong một chuyến đi ngoại giao, rồi ở lại học toán."], [1675, "Ông tìm ra phép vi tích phân. Newton đã có cách của mình từ trước đó nhưng chưa in."], [1676, "Ông tới Den Haag gặp Spinoza, rồi về Hanover."], [1710, "*Théodicée* được in, cuốn sách triết học lớn duy nhất của ông ra mắt lúc sinh thời."], [1714, "Ông viết *Monadologie*."]],
+        ev: [[1648, "Hoà ước Westphalia chấm dứt Chiến tranh Ba mươi năm."], [1672, "Ông tới Paris trong một chuyến đi ngoại giao, rồi ở lại học toán."], [1675, "Ông tìm ra phép vi tích phân. Newton đã có cách của mình từ trước đó nhưng chưa in."], [1676, "Ông tới Den Haag gặp Spinoza, rồi về Hannover."], [1710, "*Théodicée* được in, cuốn sách triết học lớn duy nhất của ông ra mắt lúc sinh thời."], [1714, "Ông viết *Monadologie*."]],
         so: "Đất nước ông, giáo hội của ông, và cả triết học thời ông đều vỡ thành mảnh. Ở đâu ông cũng đi tìm một sự hài hoà nằm bên dưới: giữa các giáo hội, giữa Aristotle và khoa học mới, giữa hồn và xác.",
       },
       ideas: [
@@ -284,7 +284,7 @@ export const era = {
     { y: 1672, t: "Năm thảm hoạ của Hà Lan", d: "Pháp và Anh cùng tấn công. Anh em nhà de Witt bị đám đông sát hại." },
     { y: 1685, t: "Vua Louis XIV cấm đạo Tin Lành ở Pháp", d: "Khoảng hai trăm nghìn người bỏ nước ra đi." },
     { y: 1687, t: "Newton xuất bản *Principia*", d: "Quả táo và mặt trăng cùng theo một định luật." },
-    { y: 1688, t: "Cách mạng Vinh quang ở Anh", d: "Quyền của Nghị viện được khẳng định, mở đường cho Tuyên ngôn Nhân quyền Anh năm 1689." },
+    { y: 1688, t: "Cách mạng Vinh quang ở Anh", d: "Quyền của Nghị viện được khẳng định, mở đường cho Đạo luật về Quyền (Bill of Rights) năm 1689." },
   ],
   origins: {
     h: "Vì sao cần xây lại từ đầu?", p: "Chưa bao giờ người ta có nhiều hiểu biết mới tới thế, và chưa bao giờ họ thấy ít chắc chắn tới thế. Dưới đây là năm lực đẩy, kèm lý do để dè dặt.",

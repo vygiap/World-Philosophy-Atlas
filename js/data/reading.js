@@ -40,7 +40,7 @@ export const reading = {
   copernicus: [["The Copernican Revolution, Thomas S. Kuhn", `${EN}, Harvard University Press`, "Kể vì sao dời Trái Đất khỏi tâm vũ trụ lại khó đến thế."]],
   montaigne: [["Essays", FREE, "Mở ở đâu cũng được. Hãy thử bài về những người ăn thịt người.", G(3600)]],
 
-  bacon: [["The New Organon", EN, "Đọc các đoạn 38 đến 68 của quyển I, chỗ ông nói về bốn loại thần tượng."]],
+  bacon: [["The New Organon", EN, "Đọc các đoạn 38 đến 68 của quyển I, chỗ ông nói về bốn loại ngẫu tượng."]],
   hobbes: [["Leviathan", FREE, "Chương 13 tả cuộc sống khi không có nhà nước. Chương 17 là khế ước.", G(3207)]],
   descartes: [["Discourse on the Method", FREE, "Ông tự kể con đường nghi ngờ của mình. Câu *Tôi tư duy, nên tôi tồn tại* nằm ở phần IV.", G(59)], ["Meditations on First Philosophy", EN, "Sáu buổi suy ngẫm, đi lại con đường ấy kỹ hơn."]],
   spinoza: [["Ethics", FREE, "Viết như sách hình học nên khó. Thử đọc phần phụ lục của quyển I trước.", G(3800)]],
@@ -61,7 +61,7 @@ export const reading = {
   marx: [["C. Mác và Ph. Ăng-ghen toàn tập", "Tiếng Việt, Nxb Chính trị quốc gia", "Nên đọc *Tuyên ngôn Cộng sản* trước, rồi bản thảo năm 1844 về lao động bị tha hoá."]],
   nietzsche: [["Zarathustra đã nói như thế", "Tiếng Việt, Nxb Văn học, 2008", "Viết như thơ. Đẹp, nhưng khó nếu đọc đầu tiên."], ["Beyond Good and Evil", FREE, "Những đoạn ngắn và sắc, nói thẳng hơn *Zarathustra*.", G(4363)]],
 
-  james: [["Pragmatism", "Tiếng Anh, đọc miễn phí ở Standard Ebooks", "Tám bài giảng cho người không chuyên, mở đầu bằng con sóc chạy quanh cây.", "https://standardebooks.org/ebooks/william-james/pragmatism"]],
+  james: [["Pragmatism", "Tiếng Anh, đọc miễn phí ở Standard Ebooks", "Tám bài giảng cho người không chuyên, bài thứ hai mở đầu bằng chuyện con sóc chạy quanh cây.", "https://standardebooks.org/ebooks/william-james/pragmatism"]],
   husserl: [["Husserl’s Phenomenology, Dan Zahavi", `${EN}, Stanford University Press`, "Một cuốn dẫn nhập ngắn, nên đọc trước khi mở sách của chính Husserl."]],
   russell: [["The Problems of Philosophy", FREE, "Một trong những cuốn nhập môn triết học hay nhất từng viết. Chương cuối nói triết học để làm gì.", G(5827)]],
   wittgenstein: [["Philosophical Investigations", EN, "Các đoạn 1 đến 80 có những trò chơi ngôn ngữ."], ["Wittgenstein: A Very Short Introduction, A. C. Grayling", `${EN}, Oxford University Press`, "Giải thích cả hai giai đoạn tư tưởng của ông."]],

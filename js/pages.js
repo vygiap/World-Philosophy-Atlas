@@ -102,7 +102,7 @@ export function guidePages({ by, eraBy, west, east }) {
   const dict = () => `<section class="band glaze dict"><div class="in"><h1 tabindex="-1">Từ điển</h1>
       <p class="lede">${glossary.length} từ hay gặp, giải thích bằng lời thường.</p>
       <label>Tìm một từ <input type="search" autocomplete="off" placeholder="ví dụ: logos"></label><p class="none" hidden>Chưa có từ này. Thử gõ ngắn hơn.</p>
-      <dl>${[...glossary].sort((a, b) => a.t.localeCompare(b.t, "vi")).map((g) => `<div data-k="${plain([g.t, g.en, ...g.alt].join(" "))}"><dt>${g.t}<small lang="en">${g.en}</small></dt><dd>${g.d}<span>Gặp ở ${g.who.map((id) => `<a href="#${id}">${nm(id)}</a>`).join(", ")}</span></dd></div>`).join("")}</dl></div></section>`;
+      <dl>${[...glossary].sort((a, b) => a.t.localeCompare(b.t, "vi")).map((g) => `<div data-k="${plain([g.t, g.en, ...g.alt].join(" "))}"><dt>${g.t}<small lang="en">${g.en}</small></dt><dd>${md(g.d)}<span>Gặp ở ${g.who.map((id) => `<a href="#${id}">${nm(id)}</a>`).join(", ")}</span></dd></div>`).join("")}</dl></div></section>`;
   function search() {
     const box = document.querySelector(".dict input"), rows = [...document.querySelectorAll(".dict dl > div")], none = document.querySelector(".dict .none");
     box.addEventListener("input", () => { const k = plain(box.value.trim()); rows.forEach((r) => { r.hidden = !r.dataset.k.includes(k); }); none.hidden = rows.some((r) => !r.hidden); });
@@ -157,7 +157,7 @@ addEventListener("click", (e) => {
   if (b === owner) return shut();
   shut(); owner = b; b.setAttribute("aria-expanded", true);
   const g = glossary[b.dataset.n];
-  tip.innerHTML = `<b>${g.t}</b> <small lang="en">${g.en}</small><p>${g.d}</p><a href="#tu-dien">Mở từ điển</a>`;
+  tip.innerHTML = `<b>${g.t}</b> <small lang="en">${g.en}</small><p>${md(g.d)}</p><a href="#tu-dien">Mở từ điển</a>`;
   tip.hidden = false;
   const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, wide = document.documentElement.clientWidth;
   const below = r.bottom + 10 + h < innerHeight || r.top < h + 70;

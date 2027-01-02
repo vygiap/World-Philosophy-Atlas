@@ -149,7 +149,7 @@ export const events = [
   { y: 447, t: "Athens khởi công đền Parthenon", d: "Thành phố thành nơi thu hút nghệ sĩ, sophist và triết gia khắp nơi." },
   { y: 431, t: "Chiến tranh Peloponnesus giữa Athens và Sparta bắt đầu", d: "Nó kéo dài 27 năm và lôi cả thế giới Hy Lạp vào." },
   { y: 430, t: "Dịch bệnh ở Athens", d: "Thầy thuốc bó tay, người chăm người bệnh cũng chết. Nhiều niềm tin cũ lung lay." },
-  { y: 404, t: "Athens đầu hàng, nhóm Ba mươi bạo chúa lên nắm quyền", d: "Hai người trong nhóm là họ hàng của Plato, và từng quen biết Socrates." },
+  { y: 404, t: "Athens đầu hàng, nhóm Ba mươi bạo chúa lên nắm quyền", d: "Critias, người cầm đầu, là họ hàng của Plato và từng theo học Socrates." },
   { y: 399, t: "Socrates bị xử tử", d: "Nền dân chủ vừa phục hồi kết án ông. Plato dành phần đời còn lại để hỏi vì sao chuyện ấy có thể xảy ra." },
   { y: 387, t: "Plato lập Học viện, khoảng năm này", d: "Triết học có một mái trường, và ngôi trường ấy tồn tại khoảng ba thế kỷ." },
   { y: 347, t: "Plato mất, Aristotle rời Athens", d: "Người học trò giỏi nhất không kế tục ngôi trường." },

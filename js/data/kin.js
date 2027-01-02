@@ -22,7 +22,7 @@ export const reply = {
   "descartes>hobbes": [1641], "spinoza>leibniz": [1676], "spinoza>hegel": [1825, "Thập niên 1820"], "locke>leibniz": [1704], "augustine>erasmus": [1528, "1528 – 1529"],
   "voltaire>rousseau": [1756], "hume>mill": [1843], "hume>russell": [1912], "hume>james": [1890], "kant>arendt": [1970],
   "hegel>schopenhauer": [1841], "hegel>popper": [1945], "mill>nietzsche": [1889], "james>russell": [1908, "Khoảng 1908"],
-  "james>wittgenstein": [1912, "Từ 1912"], "wittgenstein>popper": [1946], "rawls>nussbaum": [2006], "aristotle>nussbaum": [1986, "Từ 1986"],
+  "james>wittgenstein": [1912, "Từ 1912"], "wittgenstein>popper": [1946], "rawls>nussbaum": [2006], "aristotle>nussbaum": [1986, "Từ 1986"], "tagore>hushi": [1924],
 };
 // Loại quan hệ của từng dòng trong `ripples`, theo thứ tự: f tiếp nối, o phản bác hoặc đổi hướng, n gần nhau hoặc chỉ là một sự kiện.
 // Nếu hai người đã nối với nhau trên sơ đồ thời kỳ thì lấy loại ở sơ đồ.

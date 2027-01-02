@@ -166,7 +166,7 @@ function carriage() {
 /* Một tư tưởng kể bằng cảnh: máy quay đi theo đoạn đang đọc */
 const storyBand = (p) => {
   const s = stories[p.id], d = p.depth.ideas[s.idea];
-  return `<section class="story" id="tu-tuong"><div class="stage"><div class="cam live" data-live="${s.img}">${scene(s.img).replace('loading="lazy"', 'fetchpriority="low"')}</div></div>
+  return `<section class="story" id="tu-tuong"><div class="stage"><div class="cam live" data-live="${s.img}">${scene(s.img).replace('loading="lazy"', 'fetchpriority="low"')}</div><div class="dots" aria-hidden="true">${"<i></i>".repeat(d.steps.length + 1)}</div></div>
     <div class="beats"><div><article><h2>${d.h}</h2><p>${md(d.p)}</p></article></div>${d.steps.map((t, i) => `<div><article><h3>${s.caps[i]}</h3><p>${md(t)}</p></article></div>`).join("")}</div></section>
   <section class="band glaze verdicts"><div class="in two"><div><h3>Vì sao quan trọng</h3><p class="lede">${md(d.why)}</p></div><div><h3>Chỗ còn tranh cãi</h3><p class="lede">${md(d.doubt)}</p></div></div></section>`;
 };
@@ -181,6 +181,7 @@ function runStory(p) {
   const aim = () => {
     let n = 0; shots.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .55) n = i; });
     if (n === cur) return; cur = n;
+    $$(".dots i").forEach((d, i) => d.classList.toggle("on", i === n));
     const wide = innerWidth > 860, w = cam.parentElement.clientWidth, h = cam.parentElement.clientHeight * (wide ? 1 : .64), W = Math.max(w, h * 1.6), H = W / 1.6;
     cam.style.width = `${W}px`; cam.style.height = `${H}px`;
     // điện thoại: cảnh nằm ở hai phần ba trên, chữ ở dưới
@@ -204,9 +205,11 @@ function runStory(p) {
 
 function timeline() {
   const { people, events } = era;
-  const input = $("#year"), ticks = $$(".ticks button");
+  const input = $("#year"), ticks = $$(".ticks button"); let was = +input.value;
   const show = () => {
-    const y = +input.value;
+    // lịch sử không có năm 0: đi thẳng từ 1 TCN sang năm 1
+    if (+input.value === 0) input.value = was < 0 ? 1 : -1;
+    const y = was = +input.value;
     $(".now output").innerHTML = yr(y);
     const alive = people.filter((p) => p.born <= y && p.died >= y);
     $$(".row").forEach((r) => r.classList.toggle("on", alive.some((p) => p.id === r.dataset.id)));

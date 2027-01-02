@@ -15,7 +15,7 @@ const people = [
     lead: "Khổng Tử đi qua nhiều nước xin được làm việc lớn, và hầu như không ai dùng ông. Ông về nhà dạy học, rồi lời dạy ấy đi xa hơn mọi ông vua đã từ chối ông.",
     quote: { text: "Học mà không nghĩ thì mờ mịt. Nghĩ mà không học thì nguy.", note: "*Luận ngữ* (論語), thiên 2, chương 15: 學而不思則罔，思而不學則殆。" },
     think: { q: "Cha bạn lấy trộm một con cừu. Người ta hỏi bạn có biết không. Bạn có khai ra không?", a: [
-      ["Có, luật là luật", "Ông quan nước Diệp cũng khoe với Khổng Tử rằng quê mình có người ngay thẳng như thế. Khổng Tử đáp rằng ở quê ông, ngay thẳng nghĩa khác: cha giấu cho con, con giấu cho cha. Ông sợ một xã hội mà con cái tố cha sẽ mất luôn nơi người ta học cách thương nhau."],
+      ["Có, luật là luật", "Ông quan cai quản đất Diệp của nước Sở cũng khoe với Khổng Tử rằng quê mình có người ngay thẳng như thế. Khổng Tử đáp rằng ở quê ông, ngay thẳng nghĩa khác: cha giấu cho con, con giấu cho cha. Ông sợ một xã hội mà con cái tố cha sẽ mất luôn nơi người ta học cách thương nhau."],
       ["Không, tôi sẽ giấu cho cha", "Khổng Tử đứng về phía bạn. Nhưng hơn hai trăm năm sau, Hàn Phi đưa đúng chuyện này ra để chê: một người con hiếu thảo có thể là một người dân tồi. Nếu nhà nào cũng giấu cho nhau, ai sẽ bảo vệ người mất cừu?"],
     ] },
     sources: [sep("confucius", "Confucius")],
@@ -111,7 +111,7 @@ const people = [
           "Các nước lớn đang nuốt các nước nhỏ. Chiến tranh không còn là trò của quý tộc trên xe ngựa, mà là những đạo quân nông dân đông đảo đi vây thành. Người trả giá là dân cày, dân thợ. Mặc Tử nói bằng giọng của họ: thước, dây dọi, com-pa, cơm ăn, áo mặc.",
           "Một thiên sách kể rằng khi nghe Công Thâu Ban làm thang mây cho nước Sở đánh nước Tống, ông đi bộ mười ngày mười đêm tới kinh đô Sở. Ông cởi dây lưng làm thành, lấy thẻ gỗ làm máy móc, cho Công Thâu Ban tấn công chín lần, và chặn được cả chín. Vua Sở thôi không đánh. Trên đường về, trời mưa, ông xin trú dưới cổng thành Tống, và người gác không cho vào.",
         ],
-        ev: [[-440, "Khoảng năm này, theo sách kể, ông ngăn nước Sở đánh nước Tống. Chuyện có thể đã được tô thêm."], [-432, "Sở Huệ vương mất. Trước đó có chuyện vua này từ chối gặp ông vì ông địa vị thấp."], [-381, "Theo *Lã thị Xuân Thu*, thủ lĩnh Mạnh Thắng cùng hơn một trăm tám mươi học trò chết vì đã hứa giữ một toà thành. Năm này là suy ra từ các sự kiện ở nước Sở."], [-221, "Tần thống nhất. Phái Mặc gần như biến mất khỏi sử sách."]],
+        ev: [[-440, "Khoảng năm này, theo sách kể, ông ngăn nước Sở đánh nước Tống. Chuyện có thể đã được tô thêm."], [-432, "Sở Huệ vương mất. Trước đó vua lấy cớ già yếu để không gặp ông. Viên quan ra tiếp thì ngại rằng vua sẽ chê đó là lời của kẻ hèn."], [-381, "Theo *Lã thị Xuân Thu*, thủ lĩnh Mạnh Thắng cùng hơn một trăm tám mươi học trò chết vì đã hứa giữ một toà thành. Năm này là suy ra từ các sự kiện ở nước Sở."], [-221, "Tần thống nhất. Phái Mặc gần như biến mất khỏi sử sách."]],
         so: "Với người sống giữa nạn đói và binh lửa, câu hỏi “lễ này có đúng khuôn không” nghe thật xa xỉ. Câu hỏi đáng hỏi là: việc này có giúp ai no hơn, ấm hơn, yên hơn không? Mặc Tử biến câu hỏi ấy thành một thước đo cho mọi chuyện, kể cả những thứ ai cũng coi là thiêng.",
       },
       ideas: [
@@ -218,7 +218,7 @@ const people = [
   },
   {
     id: "zhuangzi", name: "Trang Tử", native: "莊子 · Zhuāngzǐ", lang: "zh-Hant", born: -369, died: -286, fuzzy: "bd",
-    dates: "Nửa sau thế kỷ 4 TCN. Thường ghi khoảng 369 – 286", place: "Theo truyền thống: người đất Mông, nước Tống", school: "Đạo gia (道家)",
+    dates: "Nửa sau thế kỷ 4 TCN. Thường ghi khoảng 369 – 286 TCN", place: "Theo truyền thống: người đất Mông, nước Tống", school: "Đạo gia (道家)",
     tag: "Phải trái tuỳ chỗ đứng",
     lead: "Trang Tử không viết luận văn. Ông kể chuyện con bướm, con khỉ, con cá, người mổ bò, rồi để ta tự ngã vào trong đó.",
     demo: "monkeys",

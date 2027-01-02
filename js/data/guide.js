@@ -27,7 +27,7 @@ export const bridges = [
   ["Từ vườn và cổng vòm vào tu viện", "Plotinus đọc lại Plato, rồi Augustine đọc các nhà Plato. Cái Một trở thành một cách nghĩ về Thiên Chúa. Trong khi đó, phần lớn Aristotle được giữ và bàn tiếp bằng tiếng Syria, tiếng Ả Rập, rồi mới trở lại châu Âu."],
   ["Từ trường học về lại sách gốc", "Người ta chán lối tranh luận của kinh viện và đi tìm bản Hy Lạp, Latin nguyên gốc. Máy in đưa sách ra khỏi tu viện. Con người, không chỉ linh hồn, trở thành đề tài."],
   ["Từ sách cũ sang nền móng mới", "Bản in cho thấy các bậc thầy cổ đại cãi nhau. Trái Đất rời khỏi tâm vũ trụ. Chiến tranh tôn giáo tàn phá châu Âu. Nếu không còn ai để tin, phải bắt đầu lại từ điều chắc chắn."],
-  ["Từ phòng làm việc ra quảng trường", "Newton cho thấy lý trí và quan sát giải được bầu trời. Người thế kỷ 18 hỏi: vậy sao không dùng chúng cho luật pháp, tôn giáo và trường học? Khế ước của Hobbes và Locke thành vũ khí chống vua."],
+  ["Từ phòng làm việc ra quảng trường", "Newton cho thấy lý trí và quan sát giải được bầu trời. Người thế kỷ 18 hỏi: vậy sao không dùng chúng cho luật pháp, tôn giáo và trường học? Khế ước, thứ Hobbes từng dùng để bênh vua, qua tay Locke và Rousseau thành vũ khí chống vua."],
   ["Từ lý trí sang lịch sử", "Cách mạng Pháp hứa tự do rồi dựng máy chém. Kant nói trí óc định hình thế giới. Hegel thêm rằng chính trí óc ấy cũng có lịch sử. Sau ông, Marx, Kierkegaard và Nietzsche mỗi người phá hệ thống một kiểu."],
   ["Từ những hệ thống lớn sang công cụ", "Hai cuộc thế chiến, trại tập trung và bom nguyên tử làm người ta nghi ngờ mọi lời hứa lớn. Logic mới, khoa học mới và những tiếng nói trước đây bị bỏ ngoài buộc triết học đi vào từng vấn đề cụ thể."],
 ];

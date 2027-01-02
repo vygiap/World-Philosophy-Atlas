@@ -4,6 +4,7 @@ import { scene as image } from "./scenes.js";
 let audio;
 function pluck(freq) {
   audio ??= new AudioContext();
+  if (audio.state !== "running") audio.resume(); // Safari tạm dừng âm thanh khi rời trang
   const t = audio.currentTime, out = audio.createGain();
   out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.28, t + 0.01); out.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
   out.connect(audio.destination);
@@ -26,8 +27,8 @@ function sorter({ h, p, bins, items, end }) {
     html: `<div><h2>${h}</h2><p>${p}</p></div><div class="sorter"><p class="verdict" aria-live="polite"></p><div class="ask">${bins.map((b) => `<button>${b}</button>`).join("")}</div><p class="about" aria-live="polite"></p><p><button class="btn go" hidden>Món tiếp theo</button></p></div>`,
     run(el) {
       let n = 0, same = 0;
-      const btns = [...el.querySelectorAll(".ask button")], go = el.querySelector(".go"), title = el.querySelector(".verdict"), about = el.querySelector(".about");
-      const show = () => { title.textContent = items[n][0]; about.textContent = `${n + 1} trong ${items.length}. Bạn xếp vào đâu?`; btns.forEach((b) => { b.disabled = false; b.removeAttribute("aria-pressed"); }); go.hidden = true; };
+      const btns = [...el.querySelectorAll(".ask button")], go = el.querySelector(".go"), title = el.querySelector(".verdict"), about = el.querySelector(".about"), ask = el.querySelector(".ask");
+      const show = () => { ask.hidden = false; title.textContent = items[n][0]; about.textContent = `${n + 1} trong ${items.length}. Bạn xếp vào đâu?`; btns.forEach((b) => { b.disabled = false; b.removeAttribute("aria-pressed"); }); go.hidden = true; };
       btns.forEach((b, i) => b.addEventListener("click", () => {
         const [, want, say] = items[n];
         if (i === want) same++;
@@ -37,8 +38,8 @@ function sorter({ h, p, bins, items, end }) {
       }));
       go.addEventListener("click", () => {
         if (++n < items.length) { show(); btns[0].focus({ preventScroll: true }); return; }
-        if (n === items.length) { title.textContent = `Bạn nghĩ giống triết gia ${same} trên ${items.length} lần`; about.textContent = end; go.textContent = "Làm lại"; return; }
-        n = same = 0; show();
+        if (n === items.length) { ask.hidden = true; title.textContent = `Bạn nghĩ giống triết gia ${same} trên ${items.length} lần`; about.textContent = end; go.textContent = "Làm lại"; return; }
+        n = same = 0; show(); btns[0].focus({ preventScroll: true });
       });
       show();
     },
@@ -247,7 +248,7 @@ export const demos = {
         el.querySelectorAll(".w").forEach((c) => { c.style.opacity = c.dataset.n < n ? 1 : 0; });
         const done = n > weights.length;
         el.querySelector(".verdict").textContent = !n ? "Cân đang trống" : done ? "Cân đứng yên" : weights[n - 1][0];
-        el.querySelector(".about").textContent = !n ? "Chưa có lý lẽ nào." : done ? "Ta có thể nói mật ong *có vẻ* ngọt. Còn bản chất nó ngọt hay không, người hoài nghi ngưng phán đoán, và thấy nhẹ người.".replaceAll("*", "") : weights[n - 1][1];
+        el.querySelector(".about").innerHTML = !n ? "Chưa có lý lẽ nào." : done ? "Ta có thể nói mật ong <i>có vẻ</i> ngọt. Còn bản chất nó ngọt hay không, người hoài nghi ngưng phán đoán, và thấy nhẹ người." : weights[n - 1][1];
         go.textContent = !n ? "Đặt lý lẽ đầu tiên" : done ? "Làm lại" : n === weights.length ? "Kết luận" : n % 2 ? "Tìm lý lẽ bên kia" : "Thêm lý lẽ bên này";
       };
       go.addEventListener("click", () => { n = n > weights.length ? 0 : n + 1; show(); });
