@@ -109,7 +109,7 @@ function eraHtml() {
   const { people, origins, explorer } = era, next = eras[eras.findIndex((e) => e.id === era.id) + 1];
   return `
   <section class="hero fresh" id="${era.id}">
-    <div class="vista night"><div class="live" data-live="${era.scene}">${scene(era.scene, true)}</div><div class="in"><h1>${era.title}</h1><p class="lede">${era.lede}</p></div></div>
+    <div class="vista night"><div class="live" data-live="${era.scene}">${scene(era.scene, true)}</div><div class="in"><h1 tabindex="-1">${era.title}</h1><p class="lede">${era.lede}</p></div></div>
     <div class="wall" style="--count:${people.length}" role="group" aria-label="Chọn một triết gia">${people.map((p) => `<a href="#${p.id}">${poster(p.id, true)}<span><b>${p.name}</b>${p.tag}</span></a>`).join("")}</div>
   </section>
 
@@ -137,7 +137,7 @@ function carriage() {
     press(buttons, b);
     if (move) strip.scrollTo({ left: b.offsetLeft - (strip.clientWidth - b.clientWidth) / 2, behavior: "smooth" });
   };
-  buttons.forEach((b) => b.addEventListener("click", () => show(b, true)));
+  buttons.forEach((b) => b.addEventListener("click", () => { show(b, true); tagTerms($(".say"), era.id); }));
   show(buttons[0]);
 }
 
@@ -170,13 +170,14 @@ function runStory(p) {
   addEventListener("scroll", aim, { passive: true }); addEventListener("resize", again); aim();
   dropStory = () => { removeEventListener("scroll", aim); removeEventListener("resize", again); };
   const box = $(".cards"), all = $$(".cards > article"), [back, on] = $$(".turner button");
+  if (!all.length) return;
   const at = () => all.reduce((m, c, i) => Math.abs(c.offsetLeft - all[0].offsetLeft - box.scrollLeft) < Math.abs(all[m].offsetLeft - all[0].offsetLeft - box.scrollLeft) ? i : m, 0);
   const end = () => box.scrollLeft + box.clientWidth > box.scrollWidth - 8;
-  const mark = () => { const n = end() ? all.length - 1 : at(); $(".turner span").textContent = `${n + 1} / ${all.length}`; back.disabled = box.scrollLeft < 8; on.disabled = end(); };
+  const mark = () => { const n = end() ? all.length - 1 : at(); $(".turner span").textContent = `${n + 1} / ${all.length}`; back.disabled = box.scrollLeft < 8; on.disabled = end(); $(".turner").hidden = box.scrollWidth <= box.clientWidth + 8; };
   const go = (d) => box.scrollTo({ left: all[Math.max(0, Math.min(all.length - 1, at() + d))].offsetLeft - all[0].offsetLeft, behavior: "smooth" });
   back.addEventListener("click", () => go(-1)); on.addEventListener("click", () => go(1));
   box.addEventListener("keydown", (e) => { if (e.target === box && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); } });
-  box.addEventListener("scroll", mark, { passive: true }); mark();
+  box.addEventListener("scroll", mark, { passive: true }); new ResizeObserver(() => box.isConnected && mark()).observe(box);
 }
 
 function timeline() {
@@ -196,7 +197,8 @@ function timeline() {
     $(".now p").innerHTML = md(`${ev ? `<b>${ev.t}.</b> ${ev.d}` : prev ? `Sau năm ${prev.y < 0 ? `${-prev.y} TCN` : prev.y}: ${prev.t}.` : "Thời kỳ này sắp bắt đầu."}${who.length ? `<br>${who.join(", ")}.` : ""}`);
     const left = `calc(var(--n) + (100% - var(--n)) * ${pct(y) / 100})`, ride = $(".rider");
     $(".needle").style.left = left;
-    if (ride) { ride.style.left = left; $$(".wheel").forEach((w) => { w.style.transform = `rotate(${pct(y) * 40}deg)`; }); }
+    // xe lùi dần theo thanh năm để đầu xe không chạy ra ngoài mép phải
+    if (ride) { ride.style.left = left; ride.style.transform = `translateX(${-1.19 * pct(y)}px)`; $$(".wheel").forEach((w) => { w.style.transform = `rotate(${pct(y) * 40}deg)`; }); }
     input.setAttribute("aria-valuetext", y < 0 ? `${-y} trước Công nguyên` : `năm ${y}`);
     press(ticks, ticks.find((b) => +b.dataset.y === y));
   };
@@ -213,7 +215,7 @@ function whyHere() {
     $$(".forces .art > div").forEach((d) => d.classList.toggle("on", d.dataset.id === o.id));
     press(buttons, b);
   };
-  buttons.forEach((b) => b.addEventListener("click", () => show(b)));
+  buttons.forEach((b) => b.addEventListener("click", () => { show(b); tagTerms($(".why"), era.id); }));
   show(buttons[0]);
 }
 
@@ -271,7 +273,8 @@ function personPage(p) {
   const { people } = era, i = people.findIndex((x) => x.id === p.id), prev = people[i - 1], next = people[i + 1];
   const before = allLinks.filter((l) => l.to === p.id);
   const { ctx, impact, src } = p.depth;
-  const age = (y) => `${p.fuzzy.includes("b") ? "khoảng " : ""}${y - p.born} tuổi`;
+  // không ghi tuổi cho việc xảy ra trước khi sinh hoặc sau khi mất
+  const age = (y) => p.noAge || y < p.born || (!p.alive && y > p.died) ? "" : `<em>${p.name} ${y === p.born ? "ra đời" : `${p.fuzzy.includes("b") ? "khoảng " : ""}${y - p.born} tuổi`}</em>`;
   const sources = [...p.sources, ...src, ...(second[p.id] ? [second[p.id]] : [])].filter((s, n, all) => all.findIndex((x) => x.url === s.url) === n);
   main.innerHTML = `
   <section class="glaze who"><div class="live" data-live="${p.id}">${scene(p.id, true)}</div><div class="in">
@@ -284,7 +287,7 @@ function personPage(p) {
   <section class="band clay setting" id="boi-canh"><div class="in">
     <div class="sit">${poster(p.id)}<p class="hint">Chân dung tưởng tượng, theo lối ${PRINT[era.art]}.</p></div><h2>${ctx.h}</h2>
     <div class="ctx"><div>${ctx.p.map((t) => `<p>${md(t)}</p>`).join("")}</div>
-      <ol class="life" aria-label="Các sự kiện trong đời ${p.name}">${ctx.ev.map(([y, t]) => `<li><b>${yr(y)}</b><span>${p.noAge ? "" : `<em>${p.name} ${age(y)}</em>`}${md(t)}</span></li>`).join("")}</ol></div>
+      <ol class="life" aria-label="Các sự kiện trong đời ${p.name}">${ctx.ev.map(([y, t]) => `<li><b>${yr(y)}</b><span>${age(y)}${md(t)}</span></li>`).join("")}</ol></div>
     <div class="so"><h3>Bối cảnh ấy gợi ra điều gì?</h3><p>${md(ctx.so)}</p></div>
   </div></section>
   ${storyBand(p)}${deckBand(p)}
@@ -297,7 +300,7 @@ function personPage(p) {
     <ol class="ripples">${heirs(p)}</ol>
   </div></section>
   <section class="band glaze core" id="cot-loi"><div class="in"><h2>Nhớ ba điều về ${p.short ?? p.name}</h2><ol>${core[p.id].map((t) => `<li><p>${md(t)}</p></li>`).join("")}</ol></div></section>
-  <section class="band glaze loud"><div class="in saying"><blockquote>“${p.quote.text}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></section>
+  <section class="band glaze loud"><div class="in saying"><blockquote>“${md(p.quote.text)}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></section>
   <section class="band clay" id="thu-nghi"><div class="in try">
     <div><h2>Thử nghĩ</h2><p class="lede">${md(p.think.q)}</p>
       <div class="ask">${p.think.a.map(([t]) => `<button aria-pressed="false">${t}</button>`).join("")}</div></div>
@@ -324,14 +327,14 @@ function route() {
   // các mục nằm trong trang thời kỳ; mọi địa chỉ lạ đều về trang chủ
   const part = ["dong-thoi-gian", "vi-sao", "cot-loi-thoi-ky", "anh-huong", "thoi-ky"].includes(id), home = !p && !eraBy[id] && !part && !g;
   if (eraBy[id]) era = eraBy[id];
-  const want = home ? "trang-chu" : g ? g : p ? p.id : era.id, first = !view, changed = want !== view;
+  const want = home ? "trang-chu" : g ? id : p ? p.id : era.id, first = !view, changed = want !== view;
   document.body.dataset.art = home || g ? "home" : (p ? p.era : era).art;
   document.body.classList.toggle("fresh", !home);
   if (changed) { netWatch?.disconnect(); dropStory?.(); dropStory = null; view = want; if (g) { main.innerHTML = guides[g].html(); guides[g].run?.(id.slice(g.length + 1)); } else home ? homePage() : p ? personPage(p) : eraPage(); live(main); tagTerms(main, want); }
   document.title = home ? "Atlas Triết Học - Phương Tây" : `${g ? guides[g].title : p ? p.name : era.title} · Atlas Triết Học - Phương Tây`;
   if (part) document.getElementById(id).scrollIntoView();
   else if (changed || eraBy[id]) scrollTo({ top: 0, behavior: changed ? "instant" : "smooth" });
-  if (changed && !first && (p || home || g)) $("h1").focus({ preventScroll: true });
+  if (changed && !first && !part) $("h1").focus({ preventScroll: true });
 }
 addEventListener("hashchange", route);
 route();

@@ -40,7 +40,8 @@ const LIVE = {
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const R = (a, b) => a + Math.random() * (b - a);
 let running = new Set(), raf = 0;
-const loop = (t) => { for (const s of running) if (s.seen) s.draw(t / 1000); raf = running.size ? requestAnimationFrame(loop) : 0; };
+// chỉ chạy khi có ít nhất một cảnh đang nằm trong màn hình
+const loop = (t) => { let any = false; for (const s of running) if (s.seen) { any = true; s.draw(t / 1000); } raf = any ? requestAnimationFrame(loop) : 0; };
 const puffs = {};
 const puff = (c) => puffs[c] ??= (() => { const v = document.createElement("canvas"); v.width = v.height = 64; const g = v.getContext("2d"), d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, `rgba(${c},1)`); d.addColorStop(.5, `rgba(${c},.45)`); d.addColorStop(1, `rgba(${c},0)`); g.fillStyle = d; g.fillRect(0, 0, 64, 64); return v; })();
 
@@ -79,7 +80,6 @@ export function live(root) {
     const size = () => { w = box.clientWidth; h = box.clientHeight; const d = Math.min(devicePixelRatio, 1.5); v.width = w * d; v.height = h * d; g.setTransform(d, 0, 0, d, 0, 0); W = Math.max(w, h * 1.6); H = W / 1.6; const [a, b] = getComputedStyle(img).objectPosition.split(" ").map(parseFloat); ox = (w - W) * a / 100; oy = (h - H) * b / 100; };
     const ro = new ResizeObserver(size); ro.observe(box);
     const s = { seen: false, draw(t) { g.clearRect(0, 0, w, h); for (const [e, a] of parts) PAINT[e.k](g, e, a, t, (x) => ox + x * W, (y) => oy + y * H, W); }, stop() { ro.disconnect(); io.disconnect(); } };
-    const io = new IntersectionObserver(([x]) => { s.seen = x.isIntersecting; }); io.observe(box); running.add(s);
+    const io = new IntersectionObserver(([x]) => { s.seen = x.isIntersecting; if (s.seen && !raf) raf = requestAnimationFrame(loop); }); io.observe(box); running.add(s);
   });
-  if (running.size && !raf) raf = requestAnimationFrame(loop);
 }

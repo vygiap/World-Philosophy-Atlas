@@ -168,7 +168,7 @@ const people = [
     id: "montaigne", name: "Michel de Montaigne", short: "Montaigne", native: "Michel de Montaigne", lang: "fr", born: 1533, died: 1592, fuzzy: "",
     dates: "1533 – 1592", place: "Lâu đài Montaigne, gần Bordeaux (Pháp)", school: "Hoài nghi và nhân văn",
     tag: "Tôi biết gì?",
-    lead: "Ba mươi bảy tuổi, ông bỏ việc, lên tháp ngồi với một nghìn cuốn sách, và bắt đầu viết về đề tài mình rành nhất: chính mình.",
+    lead: "Ba mươi bảy tuổi, ông bán chức quan toà. Năm sau, ông lên tháp ngồi với một nghìn cuốn sách, và bắt đầu viết về đề tài mình rành nhất: chính mình.",
     demo: "custom",
     quote: { text: "Nếu cứ bắt tôi nói vì sao tôi yêu anh ấy, tôi thấy chỉ có thể trả lời: vì đó là anh ấy, vì đó là tôi.", note: "*Tiểu luận* (Essais), quyển I, “Về tình bạn”. Ông viết về Étienne de La Boétie, người bạn mất sớm." },
     think: { q: "Khi bạn chơi với con mèo của mình, ai đang chơi với ai?", a: [
@@ -210,7 +210,7 @@ const people = [
 ];
 
 export const era = {
-  id: "phuc-hung", art: "print", scene: "florence", night: true, title: "Phục hưng",
+  id: "phuc-hung", art: "print", scene: "florence", title: "Phục hưng",
   lede: "Con người là gì, khi tự nhìn lại chính mình? Sách cổ sống lại, máy in chạy suốt ngày, bản đồ phải vẽ lại, và châu Âu vỡ làm đôi vì đức tin.",
   people, min: 1440, max: 1605,
   events: [

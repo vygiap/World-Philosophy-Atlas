@@ -1,3 +1,4 @@
+const NOW = new Date().getFullYear(); // triết gia còn sống thì thanh năm kéo tới năm nay
 // Thế kỷ 20 đến nay. Ý nghĩa các trường: xem đầu tệp greek-depth.js.
 const sep = (slug, title) => ({ title: `${title} (Stanford Encyclopedia of Philosophy)`, url: `https://plato.stanford.edu/entries/${slug}/` });
 
@@ -107,9 +108,9 @@ const people = [
         h: "Cháu một thủ tướng, khách của nhà tù",
         p: [
           "Ông nội ông hai lần làm thủ tướng Anh. Cha đỡ đầu của ông, không theo nghi thức tôn giáo, là John Stuart Mill. Cha mẹ mất sớm, ông lớn lên cô độc trong ngôi nhà của bà nội nghiêm khắc, và năm mười một tuổi gặp hình học Euclid. Ông kể nó rực rỡ như mối tình đầu, chỉ buồn là các tiên đề phải chấp nhận mà không được chứng minh.",
-          "Thế chiến thứ nhất kéo ông ra khỏi toán học. Ông chống chiến tranh, mất việc ở Cambridge, rồi ngồi tù năm tháng. Gần nửa thế kỷ sau, ở tuổi tám mươi chín, ông lại vào tù một tuần vì biểu tình chống bom hạt nhân. Giữa hai lần ấy là một giải Nobel Văn học.",
+          "Thế chiến thứ nhất kéo ông ra khỏi toán học. Ông chống chiến tranh, mất việc ở Cambridge, rồi ngồi tù bốn tháng rưỡi. Gần nửa thế kỷ sau, ở tuổi tám mươi chín, ông lại vào tù một tuần vì biểu tình chống bom hạt nhân. Giữa hai lần ấy là một giải Nobel Văn học.",
         ],
-        ev: [[1901, "Ông phát hiện nghịch lý mang tên mình."], [1905, "*Bàn về cách biểu thị* ra đời."], [1910, "Tập đầu *Principia Mathematica*, viết cùng Whitehead."], [1916, "Trinity College đuổi ông vì hoạt động chống chiến tranh."], [1918, "Năm tháng tù. Trong tù ông viết sách về triết học toán."], [1950, "Nobel Văn học."], [1955, "Tuyên ngôn Russell và Einstein kêu gọi thế giới từ bỏ chiến tranh hạt nhân."], [1961, "Ông bị tù một tuần ở tuổi tám mươi chín."]],
+        ev: [[1901, "Ông phát hiện nghịch lý mang tên mình."], [1905, "*Bàn về cách biểu thị* ra đời."], [1910, "Tập đầu *Principia Mathematica*, viết cùng Whitehead."], [1916, "Trinity College đuổi ông vì hoạt động chống chiến tranh."], [1918, "Bốn tháng rưỡi tù. Trong tù ông viết sách về triết học toán."], [1950, "Nobel Văn học."], [1955, "Tuyên ngôn Russell và Einstein kêu gọi thế giới từ bỏ chiến tranh hạt nhân."], [1961, "Ông bị tù một tuần ở tuổi tám mươi chín."]],
         so: "Ông sống từ thời xe ngựa tới thời người lên Mặt Trăng. Hai lần thế giới phát điên trước mắt ông. Nghĩ rõ ràng, với ông, là một cách làm người tử tế.",
       },
       ideas: [
@@ -247,7 +248,7 @@ const people = [
           "Năm 1919, Vienna là thủ đô đói khát của một đế quốc vừa tan. Popper mười bảy tuổi, theo Marx được ít lâu. Rồi ông chứng kiến cảnh sát bắn chết những người biểu tình trẻ tay không. Các đồng chí của ông bảo cách mạng phải có hy sinh. Ông tự hỏi mình lấy quyền gì mà chắc chắn tới mức coi mạng người là cái giá chấp nhận được.",
           "Cũng năm ấy, các nhà thiên văn chụp ảnh nhật thực để thử thuyết của Einstein. Nếu ánh sao không bị bẻ cong đúng như dự đoán, cả lý thuyết sụp đổ. Popper thấy ở đây một thái độ khác hẳn. Ông rời Áo năm 1937, trước khi Hitler chiếm nước này. Mười sáu người trong họ hàng ông chết dưới tay Đức Quốc xã.",
         ],
-        ev: [[1919, "Ông bỏ chủ nghĩa Marx, và nghe Einstein giảng ở Vienna."], [1934, "*Logic của nghiên cứu khoa học* ra đời bằng tiếng Đức."], [1937, "Ông sang dạy ở New Zealand."], [1945, "*Xã hội mở và những kẻ thù của nó* ra đời. Ông viết nó suốt những năm chiến tranh."], [1946, "Ông dạy ở Trường Kinh tế London. Ở Cambridge, ông cãi nhau với Wittgenstein, người đang cầm một cây cời lò."], [1965, "Ông được phong tước hiệp sĩ."]],
+        ev: [[1919, "Ông bỏ chủ nghĩa Marx. Ảnh chụp nhật thực xác nhận dự đoán của Einstein."], [1934, "*Logic của nghiên cứu khoa học* ra đời bằng tiếng Đức."], [1937, "Ông sang dạy ở New Zealand."], [1945, "*Xã hội mở và những kẻ thù của nó* ra đời. Ông viết nó suốt những năm chiến tranh."], [1946, "Ông dạy ở Trường Kinh tế London. Ở Cambridge, ông cãi nhau với Wittgenstein, người đang cầm một cây cời lò."], [1965, "Ông được phong tước hiệp sĩ."]],
         so: "Hai chuyện năm 1919 dạy ông cùng một bài học. Nhà khoa học nói trước điều gì sẽ khiến mình chịu thua. Người cuồng tín thì luôn có cách giải thích cho mọi thất bại. Cả triết học khoa học lẫn triết học chính trị của ông lớn lên từ đó.",
       },
       ideas: [
@@ -486,7 +487,7 @@ const people = [
           steps: ["Lấy một điều ai cũng thấy tự nhiên: tội phạm thì phải vào tù.", "Lần về: trước khoảng năm 1800, nhà tù không phải là hình phạt thông thường.", "Nó thắng không hẳn vì nhân đạo hơn, mà nhờ nhiều tình cờ và nhiều kỹ thuật nhỏ gộp lại.", "Đã có bắt đầu thì có thể khác đi."],
           why: "Nó cho sử học và xã hội học một kiểu hỏi mới. Chỉ ra rằng một điều không tất yếu đã là một cách mở cửa.",
           doubt: "Nhiều nhà sử học cho rằng ông chọn chứng cứ theo ý mình, nhất là chuyện “giam nhốt lớn” ở thế kỷ 17. Mà biết một điều sinh ra lúc nào cũng chưa cho biết nó đúng hay sai." },
-        { h: "Nhà tù nhìn suốt", p: "Jeremy Bentham, thầy của cha con nhà Mill, từng vẽ một nhà tù tròn có tháp canh ở giữa: panopticon. Foucault dùng nó làm hình ảnh cho cả xã hội.",
+        { h: "Nhà tù nhìn suốt", p: "Jeremy Bentham, bạn của James Mill và người thầy của John Stuart Mill, từng vẽ một nhà tù tròn có tháp canh ở giữa: panopticon. Foucault dùng nó làm hình ảnh cho cả xã hội.",
           steps: ["Phòng giam quanh vòng tròn đều sáng. Trong tháp thì tối.", "Người tù luôn có thể bị nhìn, và không bao giờ biết chắc mình có đang bị nhìn không.", "Nên họ tự canh mình. Tháp có thể bỏ trống.", "Trường học, trại lính, nhà máy, bệnh viện dùng những kỹ thuật họ hàng: thời khoá biểu, điểm số, hồ sơ, hàng lối."],
           why: "Ta hiểu rằng một xã hội ít roi vọt hơn chưa chắc đã ít kiểm soát hơn. Trong thời của điện thoại và dữ liệu, hình ảnh này càng quen.",
           doubt: "Trường học có thật giống nhà tù không? Người phê bình thấy ông bỏ qua điều mà kỷ luật cũng mang lại: biết đọc, được chữa bệnh, được an toàn." },
@@ -508,7 +509,7 @@ const people = [
     },
   },
   {
-    id: "nussbaum", name: "Martha Nussbaum", short: "Nussbaum", native: "Martha Craven Nussbaum", lang: "en", born: 1947, died: 2027, alive: true, fuzzy: "",
+    id: "nussbaum", name: "Martha Nussbaum", short: "Nussbaum", native: "Martha Craven Nussbaum", lang: "en", born: 1947, died: NOW, alive: true, fuzzy: "",
     dates: "Sinh năm 1947", place: "New York, Harvard, Brown, Chicago", school: "Cách tiếp cận năng lực (Capabilities approach)",
     tag: "Người này thật sự làm được gì?",
     lead: "Bà học kịch, rồi học tiếng Hy Lạp cổ, và đem Aristotle tới những người phụ nữ nghèo ở Ấn Độ để hỏi: thế nào là một đời sống xứng với con người?",
@@ -525,7 +526,7 @@ const people = [
           "Suốt nửa sau thế kỷ 20, người ta đo sự phát triển bằng tổng sản phẩm quốc nội. Một nước có thể giàu lên nhanh trong khi con gái vẫn không được đi học. Nhà kinh tế Ấn Độ Amartya Sen hỏi: đo như thế thì bỏ sót điều gì? Cuối thập niên 1980, Nussbaum làm việc cùng ông trong một viện nghiên cứu của Liên Hợp Quốc ở Helsinki.",
           "Bà tới Ấn Độ nhiều lần. Ở Ahmedabad, bà gặp Vasanti, người đã bỏ người chồng nghiện rượu hay đánh vợ. Nhờ khoản vay của một hội phụ nữ tự làm nghề, Vasanti trả được nợ cho các anh em, học thêm, rồi đi giúp những người khác. Con số thu nhập trung bình của cả bang không nói gì về đời chị.",
         ],
-        ev: [[1971, "Rawls in *Một lý thuyết về công lý*. Bà đang học ở Harvard."], [1986, "Cuốn sách đầu tiên của bà, *Sự mong manh của điều tốt*, viết về bi kịch Hy Lạp và may rủi."], [1990, "Liên Hợp Quốc công bố Chỉ số Phát triển Con người đầu tiên, dựa nhiều vào ý của Sen."], [1995, "Bà về dạy ở Đại học Chicago, vừa ở trường luật vừa ở khoa triết."], [2000, "*Phụ nữ và sự phát triển của con người* ra đời."], [2011, "Bà viết *Tạo dựng năng lực* cho người đọc phổ thông."]],
+        ev: [[1971, "Rawls in *Một lý thuyết về công lý*. Bà đang học ở Harvard."], [1986, "*Sự mong manh của điều tốt*, viết về bi kịch Hy Lạp và may rủi, làm bà nổi tiếng."], [1990, "Liên Hợp Quốc công bố Chỉ số Phát triển Con người đầu tiên, dựa nhiều vào ý của Sen."], [1995, "Bà về dạy ở Đại học Chicago, vừa ở trường luật vừa ở khoa triết."], [2000, "*Phụ nữ và sự phát triển của con người* ra đời."], [2011, "Bà viết *Tạo dựng năng lực* cho người đọc phổ thông."]],
         so: "Bà mang theo hai điều từ Aristotle: con người sống tốt khi được *hoạt động*, không chỉ khi có của cải, và con người mong manh, cần nhau. Gặp những người như Vasanti, hai ý ấy thành một câu hỏi cho chính phủ.",
       },
       ideas: [
@@ -552,9 +553,9 @@ const people = [
 ];
 
 export const era = {
-  id: "the-ky-20", art: "poster", scene: "modern", night: true, title: "Thế kỷ 20 đến nay",
+  id: "the-ky-20", art: "poster", scene: "modern", title: "Thế kỷ 20 đến nay",
   lede: "Ý nghĩa nằm ở đâu: trong ngôn ngữ, trong sự hiện hữu, hay trong quyền lực? Hai cuộc thế chiến, những trại tử thần và một thế giới nối mạng buộc triết học hỏi lại từ đầu.",
-  people, min: 1840, max: 2027,
+  people, min: 1840, max: NOW,
   events: [
     { y: 1879, t: "Logic hiện đại ra đời", d: "Gottlob Frege in một cuốn sách mỏng đầy ký hiệu lạ. Hầu như không ai đọc. Máy tính sau này nợ nó rất nhiều." },
     { y: 1900, t: "Freud viết về giấc mơ", d: "Ý thức không còn là chủ trong chính ngôi nhà của mình." },
@@ -576,7 +577,7 @@ export const era = {
       { id: "logic20", label: "Logic mới", p: "Frege và Russell làm ra một thứ logic mạnh hơn hẳn logic Aristotle đã dùng hai nghìn năm.", so: "Triết học có một chiếc kính hiển vi cho câu chữ. Nhiều người tin rằng phân tích ngôn ngữ sẽ giải quyết, hoặc giải tán, các câu hỏi cũ.", but: "Chính Wittgenstein, người dùng kính giỏi nhất, rồi bảo rằng đời sống của ngôn ngữ nằm ngoài ống kính." },
       { id: "worldwars", label: "Hai cuộc thế chiến", p: "Những nước có nhiều nhạc viện và đại học nhất tổ chức giết người theo dây chuyền.", so: "Văn minh, khoa học, học vấn đều không đủ để ngăn. Hiện sinh, lý thuyết về toàn trị và về nhân quyền đều viết trong bóng của câu hỏi này.", but: "Nhìn từ các thuộc địa thì sự tàn bạo ấy không mới. Điều mới là nó quay về châu Âu, như Aimé Césaire nhận xét." },
       { id: "exile", label: "Những người phải chạy", p: "Đức Quốc xã đẩy cả một thế hệ trí thức ra khỏi Đức, Áo và Ba Lan, nhiều người sang Anh và Mỹ.", so: "Trung tâm triết học dời đi. Arendt, Carnap, Popper viết lại mình bằng một thứ tiếng khác.", but: "Ta hay kể về người nổi tiếng thoát được. Rất nhiều người không thoát, và sách của họ không bao giờ được viết." },
-      { id: "liberation", label: "Ai được tính là con người?", p: "Phụ nữ đi bầu, thuộc địa độc lập, người Mỹ da đen đòi dân quyền, người đồng tính thôi im lặng.", so: "Chữ “con người” của triết học bị hỏi: lâu nay nó vẽ theo ai? Beauvoir, Fanon và Foucault mỗi người hỏi một kiểu.", but: "Danh sách chín người ở đây vẫn chủ yếu là người châu Âu và Mỹ. Đó là giới hạn của phần này, không phải của thế kỷ." },
+      { id: "liberation", label: "Ai được tính là con người?", p: "Phụ nữ đi bầu, thuộc địa độc lập, người Mỹ da đen đòi dân quyền, người đồng tính thôi im lặng.", so: "Chữ “con người” của triết học bị hỏi: lâu nay nó vẽ theo ai? Beauvoir, Fanon và Foucault mỗi người hỏi một kiểu.", but: "Danh sách mười hai người ở đây vẫn chủ yếu là người châu Âu và Mỹ. Đó là giới hạn của phần này, không phải của thế kỷ." },
       { id: "twocamps", label: "Hai bờ eo biển", p: "Triết học nói tiếng Anh đi theo phân tích. Triết học lục địa đi theo Husserl và Heidegger.", so: "Hai bên có lúc không đọc nhau, có lúc chế nhau. Sự chia đôi này định hình các khoa triết học tới nay.", but: "Ranh giới mờ hơn người ta kể. Frege và Husserl viết thư cho nhau, Wittgenstein là người Vienna, và ngày nay nhiều người đi lại cả hai bờ." },
     ],
   },

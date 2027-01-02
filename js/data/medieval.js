@@ -170,8 +170,8 @@ const people = [
     },
   },
   {
-    id: "maimonides", name: "Maimonides", native: "משה בן מימון", lang: "he", born: 1138, died: 1204, fuzzy: "",
-    dates: "1138 – 1204", place: "Córdoba, Fez, rồi Fustat (Cairo cổ)", school: "Triết học Do Thái, theo Aristotle",
+    id: "maimonides", name: "Maimonides", native: "משה בן מימון", lang: "he", born: 1138, died: 1204, fuzzy: "b",
+    dates: "Khoảng 1138 – 1204", place: "Córdoba, Fez, rồi Fustat (Cairo cổ)", school: "Triết học Do Thái, theo Aristotle",
     tag: "Biết Thượng đế bằng những chữ “không”",
     lead: "Thầy thuốc ở triều đình Ai Cập, người đứng đầu cộng đồng Do Thái, và tác giả của một cuốn sách viết cho những ai vừa tin vừa nghĩ nên bị kẹt ở giữa.",
     quote: { text: "Hãy nhận lấy sự thật, dù nó đến từ đâu.", note: "Lời mở đầu *Tám chương*, tập sách nhỏ về đạo đức. Ông giải thích vì sao mình học cả các triết gia không theo đạo." },
@@ -299,7 +299,7 @@ const people = [
 ];
 
 export const era = {
-  id: "trung-co", art: "gothic", scene: "gothic", night: true, title: "Trung cổ",
+  id: "trung-co", art: "gothic", scene: "gothic", title: "Trung cổ",
   lede: "Đức tin và lý trí có đi cùng nhau được không? Trong một nghìn năm, những người theo đạo Kitô, đạo Hồi và đạo Do Thái cùng đọc Plato và Aristotle để trả lời.",
   people, min: 340, max: 1360,
   events: [

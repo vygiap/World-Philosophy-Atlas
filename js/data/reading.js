@@ -43,7 +43,7 @@ export const reading = {
   hobbes: [["Leviathan", FREE, "Chương 13 tả cuộc sống khi không có nhà nước. Chương 17 là khế ước.", G(3207)]],
   descartes: [["Discourse on the Method", FREE, "Ông tự kể con đường nghi ngờ của mình. Câu *Tôi tư duy, nên tôi tồn tại* nằm ở phần IV.", G(59)], ["Meditations on First Philosophy", EN, "Sáu buổi suy ngẫm, đi lại con đường ấy kỹ hơn."]],
   spinoza: [["Ethics", FREE, "Viết như sách hình học nên khó. Thử đọc phần phụ lục của quyển I trước.", G(3800)]],
-  locke: [["Khảo luận thứ hai về chính quyền", "Tiếng Việt, Lê Tuấn Huy dịch, Nxb Tri thức", "Quyền tự nhiên, tài sản và lý do người dân được thay chính quyền."], ["An Essay Concerning Human Understanding", FREE, "Chương II.27 là chỗ ông hỏi điều gì làm tôi vẫn là tôi.", G(10615)]],
+  locke: [["Khảo luận thứ hai về chính quyền", "Tiếng Việt, Lê Tuấn Huy dịch, Nxb Tri thức", "Quyền tự nhiên, tài sản và lý do người dân được thay chính quyền."], ["An Essay Concerning Human Understanding, tập 1", FREE, "Chương II.27 là chỗ ông hỏi điều gì làm tôi vẫn là tôi.", G(10615)]],
   leibniz: [["Philosophical Essays", `${EN}, Roger Ariew và Daniel Garber dịch, Hackett`, "Có *Monadology*, chín mươi đoạn ngắn tóm cả hệ thống của ông."]],
 
   berkeley: [["Three Dialogues between Hylas and Philonous", EN, "Hai người bạn đi dạo trong vườn và cãi nhau xem vật chất có tồn tại không. Dễ đọc và vui."]],
