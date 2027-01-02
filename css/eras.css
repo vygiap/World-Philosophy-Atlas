@@ -109,5 +109,4 @@
 .gist .left { border-top: 3px solid var(--accent); padding-top: 1.3rem; } .gist .left h3 { margin: 0 0 .5rem; color: var(--accent); } .gist .left p { margin: 0; max-width: 62ch; }
 @media (max-width: 860px) { .core ol { grid-template-columns: 1fr; } .core li { grid-template-columns: 3rem 1fr; grid-template-rows: auto; } }
 
-.kin { margin-top: clamp(2.4rem, 5vw, 4rem); } .kin ~ .rel { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); margin-bottom: 2.6rem; } .ripples b a { text-decoration-thickness: 1px; text-underline-offset: .18em; } .kin + .lede { margin-bottom: 2.4rem; }
 .try { align-items: end; } .try .reply { margin: 0 0 1.2rem; border-left: 4px solid var(--fg); padding-left: 1.3rem; }

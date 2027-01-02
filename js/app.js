@@ -15,6 +15,7 @@ import { sketch } from "./sketches.js";
 import { stories } from "./data/stories.js";
 import { core, eraCore } from "./data/core.js";
 import { reading, second } from "./data/reading.js";
+import { kinBand, kinLines } from "./kin.js";
 import { guidePages, books, tagTerms } from "./pages.js";
 import { rider, originArt, PRINT } from "./look.js";
 
@@ -255,24 +256,10 @@ function network() {
 }
 
 /* ---------- Trang triết gia ---------- */
-// Một danh sách ảnh hưởng về sau: người đã có trong `ripples` thì thêm đường dẫn, người chỉ có trên sơ đồ thì chèn theo thời gian
-const when = (w) => {
-  if (!/\d/.test(w) || /về sau/.test(w)) return 3000;
-  const n = +w.match(/\d+/)[0], y = /hế kỷ/.test(w) ? n * 100 - 50 : n;
-  return /TCN/.test(w) ? -y : y;
-};
-function heirs(p) {
-  const list = p.depth.impact.ripples.map(([w, who, t]) => ({ w, who, t, at: when(w), ids: Object.keys(by).filter((id) => id !== p.id && ` ${who},`.match(new RegExp(` ${shortName(id)}[ ,]`))) }));
-  const named = new Set(list.flatMap((r) => r.ids));
-  allLinks.filter((l) => l.from === p.id && !named.has(l.to)).forEach((l) => { const o = by[l.to]; list.push({ w: o.dates, who: o.name, t: l.note, ids: [o.id], at: Math.min(o.born + 45, o.died) }); });
-  const link = (r) => r.ids.length === 1 && !/,| và /.test(r.who) ? `<a href="#${r.ids[0]}">${r.who}</a>` : r.ids.reduce((s, id) => s.replace(shortName(id), `<a href="#${id}">$&</a>`), r.who);
-  return list.sort((a, b) => a.at - b.at).map((r) => `<li><em>${r.w}</em><b>${link(r)}</b><span>${md(r.t)}</span></li>`).join("");
-}
 function personPage(p) {
   era = p.era;
   const { people } = era, i = people.findIndex((x) => x.id === p.id), prev = people[i - 1], next = people[i + 1];
-  const before = allLinks.filter((l) => l.to === p.id);
-  const { ctx, impact, src } = p.depth;
+  const { ctx, src } = p.depth;
   // không ghi tuổi cho việc xảy ra trước khi sinh hoặc sau khi mất
   const age = (y) => p.noAge || y < p.born || (!p.alive && y > p.died) ? "" : `<em>${p.name} ${y === p.born ? "ra đời" : `${p.fuzzy.includes("b") ? "khoảng " : ""}${y - p.born} tuổi`}</em>`;
   const sources = [...p.sources, ...src, ...(second[p.id] ? [second[p.id]] : [])].filter((s, n, all) => all.findIndex((x) => x.url === s.url) === n);
@@ -293,11 +280,7 @@ function personPage(p) {
   ${storyBand(p)}${deckBand(p)}
   ${p.demo ? `<section class="band glaze"><div class="in demo">${demos[p.demo].html}</div></section>` : ""}
   <section class="band clay" id="thay-doi"><div class="in">
-    <h2>Điều đã thay đổi</h2>
-    <div class="shift"><div><h3>Trước ${p.name}</h3><p>${md(impact.before)}</p></div><div><h3>Sau ${p.name}</h3><p>${md(impact.after)}</p></div></div>
-    <h2 class="kin">Ai đi trước, ai theo sau?</h2>
-    ${before.length ? `<ul class="rel">${before.map((l) => `<li>${portrait(l.from)}<span><a href="#${l.from}">${by[l.from].name}</a><br>${md(l.note)}</span></li>`).join("")}</ul>` : era.lone?.[p.id] ? `<p class="lede">${era.lone[p.id]}</p>` : ""}
-    <ol class="ripples">${heirs(p)}</ol>
+    ${kinBand(p, by, allLinks)}
   </div></section>
   <section class="band glaze core" id="cot-loi"><div class="in"><h2>Nhớ ba điều về ${p.short ?? p.name}</h2><ol>${core[p.id].map((t) => `<li><p>${md(t)}</p></li>`).join("")}</ol></div></section>
   <section class="band glaze loud"><div class="in saying"><blockquote>“${md(p.quote.text)}”</blockquote><p class="cite">${md(p.quote.note)}</p></div></section>
@@ -316,6 +299,7 @@ function personPage(p) {
   asks.forEach((b, n) => b.addEventListener("click", () => { press(asks, b); $(".try .reply").innerHTML = md(p.think.a[n][1]); }));
   if (p.demo) demos[p.demo].run($(".demo"));
   runStory(p);
+  kinLines(main);
 }
 
 /* ---------- Điều hướng bằng #ten ---------- */
